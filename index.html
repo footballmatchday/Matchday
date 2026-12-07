@@ -236,7 +236,19 @@ function crestResultMarkup(items,side){return items.map((item,i)=>{const url=saf
 function crestSearchTerms(name){
  const key=crestKey(name);
  const aliases={
-  'barca':['FC Barcelona','Barcelona football club'],
+  'tropezon':['Club Deportivo Tropezón','CD Tropezón','Tropezón de Tanos'],
+  'cd tropezon':['Club Deportivo Tropezón','Tropezón de Tanos'],
+  'compostela':['SD Compostela','Sociedad Deportiva Compostela'],
+  'sd compostela':['Sociedad Deportiva Compostela'],
+  'barcelona':['FC Barcelona','Futbol Club Barcelona','Barça'],
+  'barca':['FC Barcelona','Barcelona football club','Futbol Club Barcelona'],
+  'fcb':['FC Barcelona','Futbol Club Barcelona'],
+  'psg':['Paris Saint-Germain','Paris Saint Germain FC'],
+  'paris':['Paris Saint-Germain','Paris Saint Germain FC'],
+  'espanyol':['RCD Espanyol','Real Club Deportivo Espanyol','Reial Club Deportiu Espanyol'],
+  'rcd espanyol':['Real Club Deportivo Espanyol','Reial Club Deportiu Espanyol'],
+  'celta':['RC Celta de Vigo','Real Club Celta de Vigo','Celta Vigo'],
+  'celta de vigo':['RC Celta de Vigo','Real Club Celta de Vigo'],
   'atleti':['Atletico Madrid','Atletico de Madrid'],
   'atletico':['Atletico Madrid','Atletico de Madrid'],
   'man utd':['Manchester United'],
@@ -245,7 +257,6 @@ function crestSearchTerms(name){
   'spurs':['Tottenham Hotspur'],
   'bvb':['Borussia Dortmund'],
   'juve':['Juventus FC'],
-  'psg':['Paris Saint-Germain'],
   'inter':['Inter Milan','FC Internazionale'],
   'milan':['AC Milan'],
   'depor':['Deportivo La Coruna'],
@@ -291,7 +302,7 @@ async function searchTeamCrest(side,automatic=false){
   const variants=crestSearchTerms(name);
   const queries=[];
   variants.forEach(term=>queries.push('"'+term+'" (crest OR badge OR logo OR emblem)',term+' football club crest',term+' soccer club badge'));
-  const uniqueQueries=[...new Set(queries)].slice(0,12);
+  const uniqueQueries=[...new Set(queries)].slice(0,18);
   const found=new Map();
   for(const q of uniqueQueries){
    const params=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',generator:'search',gsrsearch:q,gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url',iiurlwidth:'160'});
