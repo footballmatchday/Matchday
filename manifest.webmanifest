@@ -1,0 +1,25 @@
+{
+  "name": "MATCHDAY - Mi diario futbolístico",
+  "short_name": "MATCHDAY",
+  "description": "Guarda los partidos que ves en directo, los estadios que visitas y tus recuerdos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

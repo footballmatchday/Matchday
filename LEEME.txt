@@ -1,0 +1,16 @@
+MATCHDAY PWA
+============
+
+Esta carpeta contiene la versión instalable como aplicación web (PWA).
+
+IMPORTANTE:
+- No se instala abriendo index.html como archivo local.
+- Para instalarla desde Chrome debe publicarse en una dirección HTTPS.
+- Una vez publicada, abre la dirección en Chrome Android, pulsa ⋮ y elige
+  "Instalar aplicación" o "Añadir a pantalla de inicio".
+- El mapa y la búsqueda de ubicaciones requieren internet.
+- Los partidos se guardan en el almacenamiento local de esa instalación.
+- Exporta copias de seguridad desde MATCHDAY con regularidad.
+
+El service worker guarda los archivos principales para permitir abrir la app
+sin conexión después de la primera visita. Los mapas no funcionarán offline.
