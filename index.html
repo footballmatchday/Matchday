@@ -137,31 +137,53 @@ async function activateSession(user){
  let hasLocal=false;
  try{
   const cached=localStorage.getItem(KEY);
-  if(cached){const parsed=JSON.parse(cached);data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[]};hasLocal=true;}
-  else data={matches:[],plans:[]};
+  if(cached){
+   const parsed=JSON.parse(cached);
+   data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[]};
+   hasLocal=data.matches.length>0||data.plans.length>0;
+  }else data={matches:[],plans:[]};
  }catch(e){console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
+ // Si aún queda una copia antigua en la clave compartida, ofrecerla sin borrarla.
+ if(!hasLocal){
+  try{
+   const legacyRaw=localStorage.getItem(LEGACY_KEY);
+   if(legacyRaw){
+    const legacy=JSON.parse(legacyRaw);
+    const legacyData={matches:Array.isArray(legacy.matches)?legacy.matches:[],plans:Array.isArray(legacy.plans)?legacy.plans:[]};
+    if(legacyData.matches.length||legacyData.plans.length){
+     const doImport=confirm('Hemos encontrado datos guardados anteriormente en este móvil. ¿Quieres recuperarlos en esta cuenta? La copia original no se borrará.');
+     if(doImport){data=legacyData;hasLocal=true;}
+    }
+   }
+  }catch(e){console.warn('No se pudo leer la copia antigua',e);}
+ }
  document.body.classList.add('authenticated');
  renderAll();
- setAuthMessage(hasLocal?'Mostrando tus partidos guardados. Comprobando la sincronización…':'Conectando con tu cuenta para cargar tus partidos…');
+ setAuthMessage(hasLocal?'Mostrando tus datos guardados en este móvil. Comprobando la nube sin sustituirlos por datos vacíos…':'Conectando con tu cuenta para cargar tus partidos…');
  try{
   const [m,p]=await Promise.all([
    supabaseClient.from('matches').select('id,data').eq('user_id',user.id),
    supabaseClient.from('plans').select('id,data').eq('user_id',user.id)
   ]);
   if(m.error)throw m.error;if(p.error)throw p.error;
-  const hasCloud=(m.data&&m.data.length)||(p.data&&p.data.length);
-  if(hasCloud){
-   data={matches:Array.isArray(m.data?.[0]?.data)?m.data[0].data:[],plans:Array.isArray(p.data?.[0]?.data)?p.data[0].data:[]};
-   localStorage.setItem(KEY,JSON.stringify(data));cloudReady=true;renderAll();
-   setAuthMessage('Tus partidos están actualizados.');
-  }else{
-   if(!hasLocal&&localStorage.getItem(LEGACY_KEY)){
-    const doImport=confirm('Hemos encontrado datos guardados anteriormente en este móvil. ¿Quieres importarlos a esta cuenta? La copia original no se borrará.');
-    if(doImport){const parsed=JSON.parse(localStorage.getItem(LEGACY_KEY));data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[]};}
-   }
-   localStorage.setItem(KEY,JSON.stringify(data));cloudReady=true;renderAll();await syncCloud();
-   setAuthMessage('Tus datos están guardados y sincronizados.');
-  }
+  const cloudMatches=(m.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
+  const cloudPlans=(p.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
+  // Combinar por ID: se conservan registros locales que falten en la nube.
+  const mergeRecords=(cloudRows,localRows)=>{
+   const records=new Map();
+   localRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'local:'+JSON.stringify(item),item));
+   cloudRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'cloud:'+JSON.stringify(item),item));
+   return [...records.values()];
+  };
+  data={
+   matches:mergeRecords(cloudMatches,data.matches||[]),
+   plans:mergeRecords(cloudPlans,data.plans||[])
+  };
+  // Guardar primero en el móvil; después sincronizar la unión con la nube.
+  localStorage.setItem(KEY,JSON.stringify(data));
+  cloudReady=true;renderAll();
+  await syncCloud();
+  setAuthMessage('Tus datos están guardados en este móvil y sincronizados con tu cuenta.');
  }catch(error){
   console.error('Error sincronizando datos de Supabase',error);cloudReady=false;
   setAuthMessage('Mostrando tus datos guardados en este móvil. No se pudo conectar con la nube; volveremos a intentarlo cuando haya conexión.');
