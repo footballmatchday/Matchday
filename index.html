@@ -91,14 +91,14 @@ const LEGACY_KEY='matchday_collection_v8';
 const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false;
+let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,activatingUserId=null;
 let data={matches:[],plans:[]}, map=null, markers=[];
 const $=id=>document.getElementById(id);
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)data=JSON.parse(raw);else{for(const k of ['matchday_collection_v7','matchday_collection_v6','matchday_collection_v5','matchday_collection_v4','matchday_collection_v3']){const old=localStorage.getItem(k);if(old){let x=JSON.parse(old);data.matches=Array.isArray(x)?x:(x.matches||x.partidos||[]);break}}}}catch(e){data={matches:[],plans:[]}}if(!Array.isArray(data.matches))data.matches=[];if(!Array.isArray(data.plans))data.plans=[]}
 function save(){
- if(!currentUser||!cloudReady)return;
- try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('No se pudo guardar la copia local',e);}
- renderAll();scheduleCloudSync();
+ try{if(currentUser)localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('No se pudo guardar la copia local',e);}
+ renderAll();
+ if(currentUser&&cloudReady)scheduleCloudSync();
 }
 function scheduleCloudSync(){
  if(!currentUser||!cloudReady)return;
@@ -129,10 +129,20 @@ function showAuth(message=''){
  setAuthMessage(message);
 }
 async function activateSession(user){
- if(!user||currentUser?.id===user.id&&cloudReady)return;
+ if(!user)return;
+ if(currentUser?.id===user.id&&(cloudReady||activatingUserId===user.id))return;
+ activatingUserId=user.id;
  cloudReady=false;currentUser=user;KEY='matchday_collection_v8_user_'+user.id;
- setAuthMessage('Cargando tus datos…');
  $('accountEmail').textContent=user.email||'Cuenta conectada';
+ let hasLocal=false;
+ try{
+  const cached=localStorage.getItem(KEY);
+  if(cached){const parsed=JSON.parse(cached);data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[]};hasLocal=true;}
+  else data={matches:[],plans:[]};
+ }catch(e){console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
+ document.body.classList.add('authenticated');
+ renderAll();
+ setAuthMessage(hasLocal?'Mostrando tus partidos guardados. Comprobando la sincronización…':'Conectando con tu cuenta para cargar tus partidos…');
  try{
   const [m,p]=await Promise.all([
    supabaseClient.from('matches').select('id,data').eq('user_id',user.id),
@@ -142,28 +152,20 @@ async function activateSession(user){
   const hasCloud=(m.data&&m.data.length)||(p.data&&p.data.length);
   if(hasCloud){
    data={matches:Array.isArray(m.data?.[0]?.data)?m.data[0].data:[],plans:Array.isArray(p.data?.[0]?.data)?p.data[0].data:[]};
-   localStorage.setItem(KEY,JSON.stringify(data));
+   localStorage.setItem(KEY,JSON.stringify(data));cloudReady=true;renderAll();
+   setAuthMessage('Tus partidos están actualizados.');
   }else{
-   const cached=localStorage.getItem(KEY);
-   if(cached){const parsed=JSON.parse(cached);data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[]};}
-   else if(localStorage.getItem(LEGACY_KEY)){
+   if(!hasLocal&&localStorage.getItem(LEGACY_KEY)){
     const doImport=confirm('Hemos encontrado datos guardados anteriormente en este móvil. ¿Quieres importarlos a esta cuenta? La copia original no se borrará.');
     if(doImport){const parsed=JSON.parse(localStorage.getItem(LEGACY_KEY));data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[]};}
-    else data={matches:[],plans:[]};
-   }else data={matches:[],plans:[]};
-   cloudReady=true;
-   localStorage.setItem(KEY,JSON.stringify(data));
-   await syncCloud();
+   }
+   localStorage.setItem(KEY,JSON.stringify(data));cloudReady=true;renderAll();await syncCloud();
+   setAuthMessage('Tus datos están guardados y sincronizados.');
   }
-  cloudReady=true;
-  document.body.classList.add('authenticated');
-  renderAll();
-  setAuthMessage('Tus datos están listos.');
  }catch(error){
-  console.error('Error cargando datos de Supabase',error);
-  currentUser=null;cloudReady=false;
-  showAuth('No se pudieron cargar los datos. Comprueba las tablas, las políticas RLS y tu conexión. No se han borrado tus datos locales.');
- }
+  console.error('Error sincronizando datos de Supabase',error);cloudReady=false;
+  setAuthMessage('Mostrando tus datos guardados en este móvil. No se pudo conectar con la nube; volveremos a intentarlo cuando haya conexión.');
+ }finally{if(activatingUserId===user.id)activatingUserId=null;}
 }
 async function logout(){
  clearTimeout(syncTimer);
