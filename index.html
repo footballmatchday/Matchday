@@ -171,8 +171,9 @@ async function activateSession(user){
   // Combinar por ID: se conservan registros locales que falten en la nube.
   const mergeRecords=(cloudRows,localRows)=>{
    const records=new Map();
-   localRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'local:'+JSON.stringify(item),item));
    cloudRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'cloud:'+JSON.stringify(item),item));
+   // En caso de conflicto, conservar la copia local que el usuario acaba de recuperar.
+   localRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'local:'+JSON.stringify(item),item));
    return [...records.values()];
   };
   data={
