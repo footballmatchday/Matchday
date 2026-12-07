@@ -237,6 +237,8 @@ async function searchTeamCrest(side,automatic=false){
  const name=$(side+'Team').value.trim(), box=$(side+'CrestResults'), hidden=$(side+'CrestUrl');
  if(!name){if(!automatic)box.textContent='Escribe primero el nombre del equipo.';return;}
  const key=crestKey(name), cache=crestCache();
+ const previous=(data.matches||[]).find(m=>(crestKey(m.homeTeam)===key&&safeCrestUrl(m.homeCrest))||(crestKey(m.awayTeam)===key&&safeCrestUrl(m.awayCrest)));
+ if(!cache[key]&&previous){cache[key]=crestKey(previous.homeTeam)===key?previous.homeCrest:previous.awayCrest;try{localStorage.setItem(CREST_CACHE_KEY,JSON.stringify(cache))}catch(e){}}
  if(cache[key]&&safeCrestUrl(cache[key])){hidden.value=cache[key];box.innerHTML='<div style="font-size:12px;margin:6px 0">Escudo guardado para '+esc(name)+'. <button type="button" class="secondary" onclick="searchTeamCrest(\''+side+'\',false)">Buscar otro</button></div><img src="'+cache[key]+'" alt="Escudo encontrado" style="width:54px;height:54px;object-fit:contain">';return;}
  box.textContent='Buscando escudos…';
  try{
