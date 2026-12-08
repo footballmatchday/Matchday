@@ -405,7 +405,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 </section>
 <section class="page" id="categories">
  <div class="page-heading"><div><div class="eyebrow">FÚTBOL INTERNACIONAL</div><h1>Catálogo de ligas</h1><p class="muted">Competiciones de fútbol disponibles en países de todo el mundo. El catálogo está precargado y aparece completo al abrirlo.</p></div></div>
- <div class="stat-strip" id="leagueCatalogStats"><div class="stat-tile"><strong>—</strong><span>PAÍSES</span></div><div class="stat-tile"><strong>—</strong><span>LIGAS</span></div><div class="stat-tile"><strong>—</strong><span>GRUPOS ESPAÑOLES</span></div><div class="stat-tile"><strong>—</strong><span>FUENTE</span></div></div>
+ <div class="stat-strip" id="leagueCatalogStats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat-tile"><strong>—</strong><span>PAÍSES</span></div><div class="stat-tile"><strong>—</strong><span>COMPETICIONES</span></div><div class="stat-tile"><strong>—</strong><span>FUENTE</span></div></div>
  <div class="team-history-search">
   <label for="leagueCatalogSearch">Buscar país o competición</label>
   <input id="leagueCatalogSearch" type="search" placeholder="Buscar país, por ejemplo Inglaterra o España…" oninput="filterLeagueCatalog()">
@@ -416,7 +416,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
   <div class="toolbar"><button class="secondary" type="button" onclick="showLeagueCatalogCountries()">← Todos los países</button><span class="eyebrow" id="leagueCatalogCountryTitle"></span></div>
   <div id="leagueCatalogLeagues" class="league-catalog-grid"></div>
  </div>
- <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba los países de todo el mundo, no solo España, y muestra aquellos con ligas disponibles. Los datos se preparan previamente y se muestran juntos al abrir esta sección. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación configurados en el buscador.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
+ <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba los países de todo el mundo, no solo España, y muestra aquellos con ligas disponibles. Los datos se preparan previamente y se muestran juntos al abrir esta sección. En España se agrupan las competiciones disponibles en Primera División, Segunda División, Primera Federación, Segunda Federación y Tercera Federación, cuando la fuente las incluye.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
 </section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
 <button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
@@ -698,8 +698,15 @@ function renderLeagueCatalog(){
  if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES CON LIGAS'],[leagueCatalogSelected?(leagueCatalogLeaguesByCountry.get(leagueCatalogSelected)?.length||0):total,'COMPETICIONES'],['TheSportsDB','FUENTE']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
  const host=$('leagueCatalogCountries');if(!host)return;
  const q=String($('leagueCatalogSearch')?.value||'').trim().toLocaleLowerCase();
- const filtered=leagueCatalogCountries.filter(country=>!q||country.toLocaleLowerCase().includes(q));
- host.innerHTML=filtered.length?filtered.map(country=>'<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">Ver divisiones →</span></button>').join(''):'<div class="empty">No hay países con ligas que coincidan con la búsqueda.</div>';
+ const filtered=leagueCatalogCountries.filter(country=>{
+  if(!q)return true;
+  const leagues=leagueCatalogLeaguesByCountry.get(country)||[];
+  return country.toLocaleLowerCase().includes(q)||leagues.some(row=>row.name.toLocaleLowerCase().includes(q));
+ });
+ host.innerHTML=filtered.length?filtered.map(country=>{
+  const count=(leagueCatalogLeaguesByCountry.get(country)||[]).length;
+  return '<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">'+count+' competiciones · Ver →</span></button>';
+ }).join(''):'<div class="empty">No hay países o competiciones que coincidan con la búsqueda.</div>';
 }
 async function loadLeagueCatalog(){
  if(leagueCatalogLoading||leagueCatalogLoaded)return;
