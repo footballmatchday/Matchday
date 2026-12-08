@@ -2983,6 +2983,58 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 #calendarMonthGrid .calendar-planned-match.played>small{color:#58a987!important}
 #calendarMonthGrid .calendar-planned-match.played .calendar-match-vs{color:#58a987!important}
 </style>
+
+<style id="matchday-calendar-final-layout">
+/* Diseño único y coherente del calendario: cabecera y fechas comparten siete columnas. */
+.calendar-month-view{width:100%;min-width:0;overflow:visible}
+.calendar-weekdays,#calendarMonthGrid{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ width:100%!important;min-width:0!important;
+ gap:clamp(3px,1vw,8px)!important;
+}
+.calendar-weekdays{margin:0 0 8px!important}
+.calendar-weekdays span{min-width:0;text-align:center;white-space:nowrap;font-size:clamp(8px,1.1vw,11px)!important;letter-spacing:0!important}
+#calendarMonthGrid{grid-auto-rows:minmax(108px,auto)!important;align-items:stretch!important;align-content:start!important}
+#calendarMonthGrid>.calendar-day{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ width:100%!important;height:100%!important;min-width:0!important;min-height:108px!important;
+ aspect-ratio:auto!important;box-sizing:border-box!important;border-radius:12px!important;
+ padding:7px 5px!important;gap:6px!important;overflow:hidden!important;
+}
+#calendarMonthGrid>.calendar-day-empty{visibility:hidden!important;pointer-events:none!important}
+#calendarMonthGrid .calendar-day-number{
+ align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:25px!important;height:25px!important;min-height:25px!important;flex:none!important;border-radius:50%!important;
+}
+#calendarMonthGrid .calendar-circle-content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;min-width:0!important;width:100%!important;min-height:0!important;gap:4px!important}
+#calendarMonthGrid .calendar-planned-match{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;width:100%!important;min-width:0!important;gap:4px!important}
+#calendarMonthGrid .calendar-planned-match>small{font-size:9px!important;text-align:center!important;color:var(--muted)!important}
+#calendarMonthGrid .calendar-matchup{display:grid!important;grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr)!important;align-items:center!important;gap:2px!important;width:100%!important;min-width:0!important}
+#calendarMonthGrid .calendar-match-side{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+#calendarMonthGrid .calendar-match-side img,#calendarMonthGrid .calendar-match-crest-fallback{width:clamp(18px,2.2vw,28px)!important;height:clamp(18px,2.2vw,28px)!important;object-fit:contain!important;flex:none!important}
+#calendarMonthGrid .calendar-match-side b{display:block!important;width:100%!important;min-width:0!important;font-size:clamp(7px,.85vw,10px)!important;line-height:1.12!important;text-align:center!important;overflow-wrap:anywhere!important}
+#calendarMonthGrid .calendar-match-vs{font-size:8px!important;text-align:center!important;color:var(--muted)!important;font-weight:900!important}
+#calendarMonthGrid .calendar-matchup-pending{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:3px!important}
+#calendarMonthGrid .calendar-matchup-pending b{font-size:9px!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+#calendarMonthGrid .calendar-day.has-events{background:var(--surface-2,var(--panel))!important;border:1px solid var(--border,var(--line))!important}
+#calendarMonthGrid .calendar-day.has-events.is-selected{border:2px solid var(--accent)!important}
+#calendarMonthGrid .calendar-circle-more{align-self:center!important;font-size:9px!important}
+@media(max-width:700px){
+ .calendar-weekdays,#calendarMonthGrid{gap:4px!important}
+ .calendar-weekdays span{font-size:clamp(8px,2.2vw,10px)!important;padding:5px 0!important}
+ #calendarMonthGrid{grid-auto-rows:minmax(82px,auto)!important}
+ #calendarMonthGrid>.calendar-day{min-height:82px!important;padding:5px 2px!important;border-radius:9px!important;gap:4px!important}
+ #calendarMonthGrid .calendar-day-number{width:21px!important;height:21px!important;min-height:21px!important;font-size:11px!important}
+ #calendarMonthGrid .calendar-matchup{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr)!important;gap:1px!important}
+ #calendarMonthGrid .calendar-match-side img,#calendarMonthGrid .calendar-match-crest-fallback{width:clamp(13px,3.8vw,18px)!important;height:clamp(13px,3.8vw,18px)!important}
+ #calendarMonthGrid .calendar-match-side b{font-size:clamp(6px,1.8vw,8px)!important;line-height:1.05!important}
+ #calendarMonthGrid .calendar-match-vs{font-size:7px!important}
+ #calendarMonthGrid .calendar-planned-match>small{font-size:8px!important}
+ #calendarMonthGrid .calendar-matchup-pending b{font-size:7px!important}
+}
+</style>
+
 </head>
 <body>
 <section class="auth-gate" id="authGate">
