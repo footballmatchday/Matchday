@@ -3711,10 +3711,12 @@ function matchHTML(m){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function deleteMatch(id){if(confirm('¿Eliminar este partido?')){data.deletedMatches=[...new Set([...(data.deletedMatches||[]).map(String),String(id)])];data.matches=data.matches.filter(x=>String(x.id)!==String(id));save()}}
 let matchCrestHydrationRunning=false;
+const matchCrestHydrationAttempted=new Set();
 async function hydrateMissingMatchCrests(){
  if(matchCrestHydrationRunning||!currentUser)return;
- const targets=(data.matches||[]).filter(m=>m&&m.homeTeam&&m.awayTeam&&(!m.homeCrest||!m.awayCrest));
+ const targets=(data.matches||[]).filter(m=>m&&m.homeTeam&&m.awayTeam&&(!m.homeCrest||!m.awayCrest)&&!matchCrestHydrationAttempted.has(String(m.id)));
  if(!targets.length)return;
+ targets.forEach(m=>matchCrestHydrationAttempted.add(String(m.id)));
  matchCrestHydrationRunning=true;
  let changed=false;
  try{
