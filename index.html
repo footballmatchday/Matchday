@@ -409,7 +409,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <div class="team-history-search">
   <label for="leagueCatalogSearch">Buscar país o competición</label>
   <input id="leagueCatalogSearch" type="search" placeholder="Buscar país, por ejemplo Inglaterra o España…" oninput="filterLeagueCatalog()">
-  <div class="meta" id="leagueCatalogStatus" role="status">Cargando las competiciones disponibles…</div>
+  <div class="meta" id="leagueCatalogStatus" role="status">Cargando las competiciones disponibles…</div>\n  <button class="secondary" type="button" onclick="loadLeagueCatalog(true)">↻ Reintentar comprobación</button>
  </div>
  <div id="leagueCatalogCountries" class="league-catalog-grid"></div>
  <div id="leagueCatalogCountryView" hidden>
@@ -696,14 +696,28 @@ function renderLeagueCatalog(){
 }
 async function fetchCatalogLeagues(country){
  const params=new URLSearchParams({c:country,s:'Soccer'});
- const response=await fetch('https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?'+params.toString(),{headers:{Accept:'application/json'}});
- if(!response.ok)throw new Error('HTTP '+response.status);
- const payload=await response.json();
- const raw=Array.isArray(payload.countries)?payload.countries:Array.isArray(payload.leagues)?payload.leagues:Array.isArray(payload.league)?payload.league:[];
- return raw.map(row=>({name:String(row.strLeague||row.name||'').trim(),source:'TheSportsDB'})).filter(row=>row.name);
+ const url='https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?'+params.toString();
+ let lastError;
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const response=await fetch(url,{headers:{Accept:'application/json'}});
+   if(!response.ok){
+    const error=new Error('HTTP '+response.status);
+    if(attempt===0&&(response.status===429||response.status>=500)){lastError=error;await new Promise(resolve=>setTimeout(resolve,1400));continue;}
+    throw error;
+   }
+   const payload=await response.json();
+   const raw=Array.isArray(payload.countries)?payload.countries:Array.isArray(payload.leagues)?payload.leagues:Array.isArray(payload.league)?payload.league:[];
+   return raw.map(row=>({name:String(row.strLeague||row.name||'').trim(),source:'TheSportsDB'})).filter(row=>row.name);
+  }catch(error){
+   lastError=error;
+   if(attempt===0){await new Promise(resolve=>setTimeout(resolve,900));continue;}
+  }
+ }
+ throw lastError||new Error('No se pudo consultar el país');
 }
-async function loadLeagueCatalog(){
- if(leagueCatalogLoading||leagueCatalogLoaded)return;
+async function loadLeagueCatalog(force=false){
+ if(leagueCatalogLoading||(!force&&leagueCatalogLoaded))return;
  leagueCatalogLoading=true;
  const status=$('leagueCatalogStatus');
  if(status)status.textContent='Comprobando qué países tienen ligas de fútbol disponibles…';
@@ -712,31 +726,52 @@ async function loadLeagueCatalog(){
   if(!response.ok)throw new Error('HTTP '+response.status);
   const payload=await response.json();
   const countries=[...new Set((Array.isArray(payload.countries)?payload.countries:[]).map(leagueCountryName).filter(Boolean))];
-  const available=[];
+  const available=[],failed=[];
   for(let i=0;i<countries.length;i+=5){
    const batch=countries.slice(i,i+5);
    const results=await Promise.all(batch.map(async country=>{
-    try{return {country,leagues:await fetchCatalogLeagues(country)};}catch(error){return {country,leagues:[],failed:true};}
+    try{return {country,leagues:await fetchCatalogLeagues(country)};}
+    catch(error){return {country,leagues:[],failed:true};}
    }));
    results.forEach(result=>{
-    if(result.leagues.length||/^(spain|españa)$/i.test(result.country)){
-     const leagues=result.leagues.slice();
-     if(/^(spain|españa)$/i.test(result.country)){
-      spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>leagues.push({name:league.name+' · '+group,source:'MATCHDAY'})));
+    const isSpain=/^(spain|españa)$/i.test(result.country);
+    // Una consulta fallida nunca se interpreta como que el país no tenga ligas.
+    // Se conservan sus datos anteriores si ya se habían cargado.
+    if(result.failed){
+     failed.push(result.country);
+     if(leagueCatalogLeaguesByCountry.has(result.country))available.push(result.country);
+     if(isSpain){
+      const leagues=spanishConfiguredLeagues.flatMap(league=>league.groups.map(group=>({name:league.name+' · '+group,source:'MATCHDAY'})));
+      leagueCatalogLeaguesByCountry.set('España',leagues);
+      available.push('España');
      }
-     const seen=new Set();
-     const unique=leagues.filter(row=>{const key=row.name.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>a.name.localeCompare(b.name,'es'));
-     const displayCountry=/^(spain|españa)$/i.test(result.country)?'España':result.country;
+     return;
+    }
+    const leagues=result.leagues.slice();
+    if(isSpain){
+     spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>leagues.push({name:league.name+' · '+group,source:'MATCHDAY'})));
+    }
+    const seen=new Set();
+    const unique=leagues.filter(row=>{const key=row.name.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+    if(unique.length){
+     const displayCountry=isSpain?'España':result.country;
      leagueCatalogLeaguesByCountry.set(displayCountry,unique);
      available.push(displayCountry);
+    }else if(isSpain){
+     leagueCatalogLeaguesByCountry.set('España',[]);
+     available.push('España');
     }
    });
    if(status)status.textContent='Comprobando países… '+Math.min(i+5,countries.length)+' de '+countries.length;
   }
-  leagueCatalogCountries=[...new Set(available)].sort((a,b)=>a.localeCompare(b,'es'));
-  leagueCatalogLoaded=true;
+  // No borrar países ya conocidos por una consulta fallida en esta actualización.
+  leagueCatalogCountries=[...new Set([...available,...leagueCatalogCountries.filter(country=>failed.length&&leagueCatalogLeaguesByCountry.has(country))])].sort((a,b)=>a.localeCompare(b,'es'));
+  leagueCatalogLoaded=failed.length===0;
   renderLeagueCatalog();
-  if(status)status.textContent=leagueCatalogCountries.length?'Solo se muestran países con al menos una liga de fútbol disponible en MATCHDAY.':'No se han encontrado países con ligas disponibles.';
+  if(status){
+   if(failed.length)status.textContent='No se pudieron comprobar '+failed.length+' países por un fallo temporal. No se han tomado como países sin ligas. Pulsa «Reintentar comprobación».';
+   else status.textContent=leagueCatalogCountries.length?'Solo aparecen países con ligas disponibles; se conservan las competiciones configuradas en MATCHDAY.':'No se han encontrado países con ligas disponibles.';
+  }
  }catch(error){
   if(status)status.textContent='No se ha podido comprobar la disponibilidad de ligas. Comprueba tu conexión e inténtalo de nuevo.';
   renderLeagueCatalog();
