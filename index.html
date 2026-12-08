@@ -3758,6 +3758,8 @@ function teamSearchTerms(query){
   'gimnastica':['Gimnástica de Torrelavega','Gimnastica de Torrelavega','Real Sociedad Gimnastica de Torrelavega'],
   'gimnastica torrelavega':['Gimnástica de Torrelavega','Real Sociedad Gimnastica de Torrelavega']
  };
+ const ambiguousShortNames=new Set(['madrid','united','city','inter','milan','sporting']);
+ if(ambiguousShortNames.has(key))return [query.trim()];
  const terms=[query.trim()];
  if(aliases[key])terms.push(...aliases[key]);
  // También prueba formatos habituales de nombres oficiales sin obligar al usuario a escribirlos.
@@ -3940,13 +3942,13 @@ async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
   }catch(error){}
  }
  const terms=teamSearchTerms(teamName);
- // Cada consulta se valida contra el nombre exacto buscado: evita confundir clubes con nombres parecidos.
+ // Aceptar el nombre original y sus alias conocidos, pero no coincidencias parciales.
+ const acceptedNames=new Set(terms.map(normalizeTeamSearchText).filter(Boolean));
  for(const term of terms){
   try{
    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
    const teams=apiRows(p,['teams','team']).map(normalizeTeam).filter(t=>t.name&&t.badge);
-   const target=normalizeTeamSearchText(term);
-   const match=teams.find(t=>normalizeTeamSearchText(t.name)===target);
+   const match=teams.find(t=>acceptedNames.has(normalizeTeamSearchText(t.name)));
    if(match?.badge)return match.badge;
   }catch(error){}
  }
@@ -4534,7 +4536,7 @@ function renderMonthCalendar(){
 }
 const plannedTeamCrestCache=new Map();
 function splitPlannedTeams(value){
- const parts=String(value||'').trim().split(/\s+(?:vs?\.?|versus|contra|v)\s+|\s+[-–—]\s+|\s+@\s+/i).map(x=>x.trim()).filter(Boolean);
+ const parts=String(value||'').trim().split(/\s+(?:vs?\.?|versus|contra|v)\s+|\s+[-–—]\s+|\s+@\s+|\s+\/\s+|\s*,\s*/i).map(x=>x.trim()).filter(Boolean);
  return parts.length===2?parts:['',''];
 }
 function findSavedTeamCrest(teamName){
