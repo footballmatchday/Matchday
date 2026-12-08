@@ -688,8 +688,8 @@ function spanishDivisionName(name){
  if(/primera federacion|primera rfef/.test(n))return 'Primera Federación';
  if(/segunda federacion|segunda rfef/.test(n))return 'Segunda Federación';
  if(/tercera federacion|tercera rfef/.test(n))return 'Tercera Federación';
- if(/segunda division|segunda division a|segunda division de espana|laliga 2|la liga 2/.test(n))return 'Segunda División';
- if(/primera division|la liga|laliga|primera division de espana/.test(n))return 'Primera División';
+ if(/^(segunda division|segunda division de espana|laliga 2|la liga 2)$/.test(n))return 'Segunda División';
+ if(/^(primera division|primera division de espana|la liga|laliga)$/.test(n))return 'Primera División';
  return '';
 }
 function renderLeagueCatalog(){
