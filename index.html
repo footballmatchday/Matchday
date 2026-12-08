@@ -799,7 +799,7 @@ async function loadMatchDetails(id){
   m.matchDetails={source:"TheSportsDB",eventId:eventId,stats:stats,lineup:lineup,timeline:timeline,event:event};save();
   const statHtml=stats.length?'<div class="match-detail-stats">'+stats.map(x=>'<div class="match-detail-stat"><span>'+esc(detailVal(x,["strStat","name"])||"Estadística")+'</span><b>'+esc(detailVal(x,["intHome","strHome","home"]))+' – '+esc(detailVal(x,["intAway","strAway","away"]))+'</b></div>').join("")+'</div>':'<p class="muted">La fuente no ofrece estadísticas para este encuentro.</p>';
   const lineupHtml=lineup.length?'<div class="match-detail-lineups">'+["1","0"].map(home=>{
-   const rows=lineup.filter(x=>String(x.strHome??x.home??"")===home);
+   const rows=lineup.filter(x=>{const v=String(x.strHome??x.home??"").toLowerCase();return home==="1"?["yes","1","true","home"].includes(v):["no","0","false","away"].includes(v)});
    const subs=rows.filter(x=>["yes","1","true"].includes(String(x.strSubstitute??x.substitute??"").toLowerCase()));
    const starters=rows.filter(x=>!subs.includes(x));
    return '<div class="match-detail-team"><h4>'+esc(home==="1"?m.homeTeam:m.awayTeam)+'</h4><b>Titulares</b><ul>'+(starters.map(p=>'<li>'+esc(detailVal(p,["strPlayer","player","name"]))+'</li>').join("")||"<li>No disponible</li>")+'</ul><b>Suplentes</b><ul>'+(subs.map(p=>'<li>'+esc(detailVal(p,["strPlayer","player","name"]))+'</li>').join("")||"<li>No disponible</li>")+'</ul></div>';
