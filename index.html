@@ -1148,7 +1148,7 @@ function loadMatchDetailsAgain(){if(activeDetailsMatchId)loadMatchDetails(active
 function normalizeMatchTeamKey(value){
  let key=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
   .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()
-  .replace(/\b(football club|soccer club|club de futbol|club de football|fc|cf|sc|ac|afc|rc|cd|ud|sd|real|de|the)\b/g," ")
+  .replace(/\b(football club|soccer club|club de futbol|club de football|fc|cf|sc|ac|afc|rc|rs|cd|ud|sd|real|de|the)\b/g," ")
   .replace(/\s+/g," ").trim();
  const aliases={
   "barca":"barcelona","atleti":"atletico madrid","atletico":"atletico madrid",
@@ -1161,10 +1161,16 @@ function normalizeMatchTeamKey(value){
 function teamNamesMatch(saved,provider){
  if(!saved||!provider)return false;
  if(saved===provider)return true;
- // Los nombres cortos guardados (p. ej. "Gimnástica") pueden omitir la ciudad
- // que sí aparece en el proveedor ("Gimnástica Torrelavega").
- return saved.length>=5&&(provider.startsWith(saved+" ")||provider.endsWith(" "+saved))
-  ||provider.length>=5&&(saved.startsWith(provider+" ")||saved.endsWith(" "+provider));
+ const savedParts=saved.split(" ").filter(Boolean),providerParts=provider.split(" ").filter(Boolean);
+ // Acepta nombres cortos distintivos dentro del nombre oficial:
+ // "Gimnástica" también coincide con "RS Gimnástica de Torrelavega".
+ if(savedParts.length===1&&saved.length>=7&&providerParts.includes(saved))return true;
+ if(providerParts.length===1&&provider.length>=7&&savedParts.includes(provider))return true;
+ const containsPhrase=(shortParts,longParts)=>{
+  if(!shortParts.length||shortParts.length>longParts.length)return false;
+  return longParts.some((_,i)=>shortParts.every((part,j)=>longParts[i+j]===part));
+ };
+ return containsPhrase(savedParts,providerParts)||containsPhrase(providerParts,savedParts);
 }
 function matchDateDistanceDays(a,b){
  if(!a||!b)return 0;
@@ -1185,25 +1191,38 @@ async function discoverMatchEvent(m){
  if(!m.date||!m.homeTeam||!m.awayTeam)return null;
  const base="https://www.thesportsdb.com/api/v1/json/123/";
  const title=encodeURIComponent((m.homeTeam||"")+" vs "+(m.awayTeam||""));
+ const findMatch=payload=>detailRows(payload,["events","event","results"]).find(event=>eventMatchesSavedMatch(event,m)&&event.idEvent);
+ // 1) Búsqueda directa del encuentro.
  try{
   const payload=await fetchSportsJson(base+"searchevents.php?e="+title+"&d="+encodeURIComponent(m.date));
-  const rows=detailRows(payload,["event","events"]);
-  const found=rows.find(event=>eventMatchesSavedMatch(event,m));
-  if(found&&found.idEvent)return found;
- }catch(error){}
- const baseDate=String(m.date).slice(0,10);
- const parts=baseDate.split("-").map(Number);
- if(parts.length!==3||!parts.every(Number.isFinite))return null;
- for(const offset of [0,-1,1]){
-  const d=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+offset));
-  const day=[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,"0"),String(d.getUTCDate()).padStart(2,"0")].join("-");
-  try{
-   const payload=await fetchSportsJson(base+"eventsday.php?d="+encodeURIComponent(day)+"&s=Soccer");
-   const rows=detailRows(payload,["events","event"]);
-   const found=rows.find(event=>eventMatchesSavedMatch(event,m));
-   if(found&&found.idEvent)return found;
-  }catch(error){}
+  const found=findMatch(payload);if(found)return found;
+ }catch(error){console.warn("MATCHDAY: búsqueda directa del partido no disponible",error);}
+ // 2) Calendario del día y días contiguos (algunas fuentes guardan la fecha local/UTC).
+ const baseDate=String(m.date).slice(0,10),parts=baseDate.split("-").map(Number);
+ if(parts.length===3&&parts.every(Number.isFinite)){
+  for(const offset of [0,-1,1]){
+   const d=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+offset));
+   const day=[d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,"0"),String(d.getUTCDate()).padStart(2,"0")].join("-");
+   try{
+    const payload=await fetchSportsJson(base+"eventsday.php?d="+encodeURIComponent(day)+"&s=Soccer");
+    const found=findMatch(payload);if(found)return found;
+   }catch(error){console.warn("MATCHDAY: calendario diario no disponible",day,error);}
+  }
  }
+ // 3) Respaldo: calendario del equipo local. TheSportsDB ofrece el último
+ // partido en casa con la clave gratuita; solo aceptamos equipos y fecha coincidentes.
+ try{
+  const teamPayload=await fetchSportsJson(base+"searchteams.php?t="+encodeURIComponent(m.homeTeam));
+  const teams=detailRows(teamPayload,["teams","team"]);
+  const target=normalizeMatchTeamKey(m.homeTeam);
+  const team=teams.find(item=>teamNamesMatch(target,normalizeMatchTeamKey(item.strTeam||item.name||""))&&(!item.strSport||/soccer|football/i.test(item.strSport)));
+  if(team?.idTeam){
+   const matchDate=String(m.date).slice(0,10);
+   const endpoint=matchDate<=new Date().toISOString().slice(0,10)?"eventslast.php":"eventsnext.php";
+   const schedule=await fetchSportsJson(base+endpoint+"?id="+encodeURIComponent(team.idTeam));
+   const found=findMatch(schedule);if(found)return found;
+  }
+ }catch(error){console.warn("MATCHDAY: calendario del equipo no disponible",error);}
  return null;
 }
 function renderAutomaticMatchDetails(m,host,event,stats,lineup,timeline,eventId){
@@ -1215,7 +1234,7 @@ function renderAutomaticMatchDetails(m,host,event,stats,lineup,timeline,eventId)
    if(["yes","1","true","home"].includes(flag))return home==="1";
    if(["no","0","false","away"].includes(flag))return home==="0";
    const team=normalizeMatchTeamKey(x.strTeam||x.team||"");
-   return team&&team===(home==="1"?normalizeMatchTeamKey(m.homeTeam):normalizeMatchTeamKey(m.awayTeam));
+   return team&&teamNamesMatch(normalizeMatchTeamKey(home==="1"?m.homeTeam:m.awayTeam),team);
   });
   const subs=rows.filter(x=>["yes","1","true"].includes(String(x.strSubstitute??x.substitute??"").toLowerCase()));
   const starters=rows.filter(x=>!subs.includes(x));
