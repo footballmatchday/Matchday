@@ -3738,7 +3738,23 @@ function openPhotoViewer(src,alt){const viewer=$("photoViewer"),img=$("photoView
 function closePhotoViewer(){const viewer=$("photoViewer"),img=$("photoViewerImage");if(!viewer)return;viewer.classList.remove("open");if(img)img.src="";document.body.style.overflow=""}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("photoViewer")?.classList.contains("open")){e.stopPropagation();closePhotoViewer()}});
 function detailSection(title,html){return '<section class="match-detail-section"><h3>'+title+'</h3>'+html+'</section>'}
-function ticketAssetsHTML(m){let html="";if(m.ticketPhoto)html+='<div class="ticket-asset"><b>Foto de la entrada física</b><img class="photo ticket-preview" src="'+esc(m.ticketPhoto)+'" alt="Foto de la entrada" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)"></div>';if(m.ticketAttachment){const isImage=String(m.ticketAttachmentType||"").startsWith("image/");html+='<div class="ticket-asset"><b>Entrada virtual</b><div class="meta">'+esc(m.ticketAttachmentName||"Archivo adjunto")+'</div>'+(isImage?'<img class="photo ticket-preview" src="'+esc(m.ticketAttachment)+'" alt="Entrada virtual" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)">':'<a class="btn ticket-open-file" href="'+esc(m.ticketAttachment)+'" target="_blank" rel="noopener" download="'+esc(m.ticketAttachmentName||"entrada.pdf")+'">Abrir / guardar PDF</a>')+'</div>';}return html?'<div class="ticket-assets">'+html+'</div>':""}
+function ticketAssetsHTML(m){
+ let html="";
+ const photo=String(m.ticketPhoto||"");
+ if(/^data:image\/[a-z0-9.+-]+;base64,/i.test(photo)){
+  html+='<div class="ticket-asset"><b>Foto de la entrada física</b><img class="photo ticket-preview" src="'+esc(photo)+'" alt="Foto de la entrada" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)"></div>';
+ }
+ const attachment=String(m.ticketAttachment||""),type=String(m.ticketAttachmentType||"");
+ if(attachment){
+  const safeImage=type.startsWith("image/")&&/^data:image\/[a-z0-9.+-]+;base64,/i.test(attachment);
+  const safePdf=type==="application/pdf"&&/^data:application\/pdf;base64,/i.test(attachment);
+  html+='<div class="ticket-asset"><b>Entrada virtual</b><div class="meta">'+esc(m.ticketAttachmentName||"Archivo adjunto")+'</div>'+
+   (safeImage?'<img class="photo ticket-preview" src="'+esc(attachment)+'" alt="Entrada virtual" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)">':
+   safePdf?'<a class="btn ticket-open-file" href="'+esc(attachment)+'" target="_blank" rel="noopener" download="'+esc(m.ticketAttachmentName||"entrada.pdf")+'">Abrir / guardar PDF</a>':
+   '<p class="meta">El archivo adjunto no tiene un formato compatible y no se abrirá.</p>')+'</div>';
+ }
+ return html?'<div class="ticket-assets">'+html+'</div>':"";
+}
 function personalMatchDetails(m){
  const hasTicket=hasNumericValue(m.ticketPrice)||hasNumericValue(m.extraCost)||m.ticketSection||m.ticketSeat||m.ticketPurchase||m.ticketPhoto||m.ticketAttachment;
  const total=(Number(m.ticketPrice)||0)+(Number(m.extraCost)||0);
