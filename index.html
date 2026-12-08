@@ -389,6 +389,8 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <div class="team-history-search">
   <div class="eyebrow">BUSCADOR DE EQUIPOS</div>
   <div class="toolbar"><input id="teamHistoryQuery" type="search" maxlength="90" placeholder="Ej. Gimnástica" aria-label="Nombre del equipo"><button id="teamHistorySearchBtn" type="button" onclick="searchTeamHistory()">Buscar equipo</button></div>
+  <label for="teamHistoryCompetition">Categoría española que quieres consultar</label><select id="teamHistoryCompetition" onchange="renderTeamHistorySources()"><option value="">Todas las categorías</option><option value="Primera Federación Grupo 1">Primera Federación · Grupo 1</option><option value="Primera Federación Grupo 2">Primera Federación · Grupo 2</option><option value="Segunda Federación Grupo 1">Segunda Federación · Grupo 1</option><option value="Segunda Federación Grupo 2">Segunda Federación · Grupo 2</option><option value="Segunda Federación Grupo 3">Segunda Federación · Grupo 3</option><option value="Segunda Federación Grupo 4">Segunda Federación · Grupo 4</option><option value="Segunda Federación Grupo 5">Segunda Federación · Grupo 5</option></select>
+  <p class="meta">La categoría seleccionada afina las búsquedas complementarias. Los resultados automáticos dependen de la cobertura de la base de datos.</p>
   <div id="teamHistoryStatus" class="meta" role="status">Prueba con «Gimnástica». Después podrás elegir la R.S. Gimnástica de Torrelavega si aparece entre los resultados.</div>
   <div id="teamHistoryTeams"></div>
  </div>
@@ -832,16 +834,17 @@ async function searchTeamHistory(){
 }
 function renderTeamHistorySources(){
  const query=$('teamHistoryQuery')?.value.trim()||selectedHistoryTeam?.name||'';
+ const competition=$('teamHistoryCompetition')?.value||'';
  const host=$('teamHistorySourceLinks');if(!host)return;
  if(!query){host.innerHTML='<span class="muted">Escribe un equipo para preparar las búsquedas complementarias.</span>';return;}
- const q='"'+query+'"';
+ const q='"'+query+'"',scope=competition?' "'+competition+'"':'';
  const sources=[
-  ['Buscar en BeSoccer','site:es.besoccer.com '+q+' fútbol resultados partidos'],
-  ['FotMob · resultados','site:fotmob.com '+q+' matches'],
-  ['WanaFutbol · regional y base','site:wanafutbol.com/equipo '+q],
-  ['Futbuteo · fútbol territorial','site:futbuteo.com '+q],
-  ['Federación Cántabra · oficial','site:rfcf.es '+q+' resultados partidos'],
-  ['Búsqueda general','fútbol '+q+' últimos resultados partidos']
+  ['Buscar en BeSoccer','site:es.besoccer.com '+q+scope+' fútbol resultados partidos'],
+  ['FotMob · resultados','site:fotmob.com '+q+scope+' matches'],
+  ['WanaFutbol · regional y base','site:wanafutbol.com/equipo '+q+scope],
+  ['Futbuteo · fútbol territorial','site:futbuteo.com '+q+scope],
+  ['Federación · resultados oficiales',q+scope+' resultados oficiales RFEF'],
+  ['Búsqueda general','fútbol '+q+scope+' últimos resultados partidos']
  ];
  host.innerHTML=sources.map(([label,term])=>'<a class="badge" style="text-decoration:none;padding:9px 12px" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(term)+'">'+label+' ↗</a>').join('');
 }
@@ -896,7 +899,8 @@ function renderHistoryEvents(){
  const host=$('teamHistoryResults');if(!host)return;
  if(!teamHistoryEvents.length){
   const team=selectedHistoryTeam?.name||$('teamHistoryQuery')?.value.trim()||'';
-  const query='site:es.besoccer.com '+team+' fútbol resultados partidos';
+  const competition=$('teamHistoryCompetition')?.value||'';
+  const query='site:es.besoccer.com '+team+(competition?' "'+competition+'"':'')+' fútbol resultados partidos';
   const searchUrl='https://www.google.com/search?q='+encodeURIComponent(query);
   host.innerHTML='<div class="empty">MATCHDAY no ha encontrado resultados de este equipo en sus fuentes automáticas. Puedes consultar los partidos publicados en BeSoccer y añadir el encuentro a tu colección desde «Añadir partido».</div><div class="actions"><a class="button" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="'+esc(searchUrl)+'">Buscar '+esc(team)+' en BeSoccer ↗</a></div>';
   return;
