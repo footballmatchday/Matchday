@@ -716,7 +716,7 @@ function renderHistoryTeams(){
  }).join('');
 }
 function normalizeTeamSearchText(value){
- return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function teamSearchTerms(query){
  const key=normalizeTeamSearchText(query);
