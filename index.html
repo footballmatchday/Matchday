@@ -3940,12 +3940,13 @@ async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
   }catch(error){}
  }
  const terms=teamSearchTerms(teamName);
- const acceptedNames=new Set([teamName,...terms].map(normalizeTeamSearchText).filter(Boolean));
+ // Cada consulta se valida contra el nombre exacto buscado: evita confundir clubes con nombres parecidos.
  for(const term of terms){
   try{
    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
    const teams=apiRows(p,['teams','team']).map(normalizeTeam).filter(t=>t.name&&t.badge);
-   const match=teams.find(t=>acceptedNames.has(normalizeTeamSearchText(t.name)));
+   const target=normalizeTeamSearchText(term);
+   const match=teams.find(t=>normalizeTeamSearchText(t.name)===target);
    if(match?.badge)return match.badge;
   }catch(error){}
  }
@@ -4462,7 +4463,7 @@ function renderPassport(){
 }
 function openPlan(){$("planForm").reset();$("planEditId").value='';$("planModal").querySelector('.modalhead h2').textContent='Nuevo partido que quiero ver';refreshPlanNotificationUI();openRouteModal("planModal")}
 function editPlan(id){const p=(data.plans||[]).find(x=>String(x.id)===String(id));if(!p)return;$("planForm").reset();$("planEditId").value=String(p.id);$("planTeams").value=p.teams||'';$("planDate").value=p.date||'';$("planKickoffTime").value=p.kickoffTime||'';$("planReminderLead").value=p.reminderLead||'';$("planStadium").value=p.stadium||'';$("planTransport").value=p.transport||'';$("planAccommodation").value=p.accommodation||'';$("planBudget").value=p.budget??'';$("planDistanceKm").value=p.distanceKm??'';$("planTravelNotes").value=p.travelNotes||'';$("planNotes").value=p.notes||'';$("planModal").querySelector('.modalhead h2').textContent='Editar plan';refreshPlanNotificationUI();openRouteModal("planModal")}
-$('planForm').onsubmit=e=>{e.preventDefault();const editId=$('planEditId').value,old=(data.plans||[]).find(p=>String(p.id)===String(editId))||{},date=$('planDate').value,kickoffTime=$('planKickoffTime').value,reminderLead=$('planReminderLead').value,kickoffAt=date&&kickoffTime?new Date(date+'T'+kickoffTime).getTime():NaN;if(reminderLead&&(!date||!kickoffTime||!Number.isFinite(kickoffAt)||kickoffAt<=Date.now())){alert('Para activar un recordatorio, indica una fecha y hora futuras.');return;}const updated={teams:$('planTeams').value.trim(),date,kickoffTime,reminderLead,reminderSentAt:(old.date!==date||old.kickoffTime!==kickoffTime||old.reminderLead!==reminderLead)?'':(old.reminderSentAt||''),stadium:$('planStadium').value,transport:$('planTransport').value,accommodation:$('planAccommodation').value,budget:$('planBudget').value,distanceKm:$('planDistanceKm').value,travelNotes:$('planTravelNotes').value,notes:$('planNotes').value};if(editId){const index=data.plans.findIndex(p=>String(p.id)===String(editId));if(index>=0)data.plans[index]={...data.plans[index],...updated};}else data.plans.push({id:Date.now(),...updated});save();closeModal('planModal')};
+$('planForm').onsubmit=e=>{e.preventDefault();const editId=$('planEditId').value,old=(data.plans||[]).find(p=>String(p.id)===String(editId))||{},date=$('planDate').value,kickoffTime=$('planKickoffTime').value,reminderLead=$('planReminderLead').value,kickoffAt=date&&kickoffTime?new Date(date+'T'+kickoffTime).getTime():NaN;if(reminderLead&&(!date||!kickoffTime||!Number.isFinite(kickoffAt)||kickoffAt<=Date.now())){alert('Para activar un recordatorio, indica una fecha y hora futuras.');return;}const updated={teams:$('planTeams').value.trim(),date,kickoffTime,reminderLead,reminderSentAt:(old.date!==date||old.kickoffTime!==kickoffTime||old.reminderLead!==reminderLead)?'':(old.reminderSentAt||''),stadium:$('planStadium').value,transport:$('planTransport').value,accommodation:$('planAccommodation').value,budget:$('planBudget').value,distanceKm:$('planDistanceKm').value,travelNotes:$('planTravelNotes').value,notes:$('planNotes').value};if(normalizeTeamSearchText(old.teams)!==normalizeTeamSearchText(updated.teams)){updated.calendarHomeTeam='';updated.calendarAwayTeam='';updated.calendarHomeCrest='';updated.calendarAwayCrest='';}if(editId){const index=data.plans.findIndex(p=>String(p.id)===String(editId));if(index>=0)data.plans[index]={...data.plans[index],...updated};}else data.plans.push({id:Date.now(),...updated});save();closeModal('planModal')};
 let planCrestHydrationRunning=false;
 let calendarViewDate = new Date();
 let calendarViewMode='month';
@@ -4567,12 +4568,15 @@ async function hydratePlannedMatchCrests(){
  let changed=false;
  for(const {plan,teams} of parsed){
   const [home,away]=teams;
-  const homeCrest=plan.calendarHomeCrest||crestByTeam.get(normalizeTeamSearchText(home))||'';
-  const awayCrest=plan.calendarAwayCrest||crestByTeam.get(normalizeTeamSearchText(away))||'';
-  if(plan.calendarHomeTeam!==home){plan.calendarHomeTeam=home;changed=true;}
-  if(plan.calendarAwayTeam!==away){plan.calendarAwayTeam=away;changed=true;}
-  if(homeCrest&&plan.calendarHomeCrest!==homeCrest){plan.calendarHomeCrest=homeCrest;changed=true;}
-  if(awayCrest&&plan.calendarAwayCrest!==awayCrest){plan.calendarAwayCrest=awayCrest;changed=true;}
+  // Nunca reutilizar el escudo anterior si el usuario ha cambiado cualquiera de los equipos del plan.
+  const sameHome=normalizeTeamSearchText(plan.calendarHomeTeam)===normalizeTeamSearchText(home);
+  const sameAway=normalizeTeamSearchText(plan.calendarAwayTeam)===normalizeTeamSearchText(away);
+  const homeCrest=(sameHome?plan.calendarHomeCrest:'')||crestByTeam.get(normalizeTeamSearchText(home))||'';
+  const awayCrest=(sameAway?plan.calendarAwayCrest:'')||crestByTeam.get(normalizeTeamSearchText(away))||'';
+  if(!sameHome||plan.calendarHomeTeam!==home){plan.calendarHomeTeam=home;changed=true;}
+  if(!sameAway||plan.calendarAwayTeam!==away){plan.calendarAwayTeam=away;changed=true;}
+  if((!sameHome||homeCrest)&&plan.calendarHomeCrest!==homeCrest){plan.calendarHomeCrest=homeCrest;changed=true;}
+  if((!sameAway||awayCrest)&&plan.calendarAwayCrest!==awayCrest){plan.calendarAwayCrest=awayCrest;changed=true;}
  }
  if(changed){save();renderMonthCalendar();}
 }
