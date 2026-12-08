@@ -1218,6 +1218,21 @@ html[data-theme] .calendar-selected-day{color:var(--read-ink,var(--text))!import
 .premium-notice{display:flex;align-items:flex-start;gap:11px;margin-top:17px;padding:14px;border:1px solid #42556b;border-radius:13px;background:#ffffff08;color:var(--muted);font-size:12px;line-height:1.6}.premium-notice>span{font-size:19px;color:#8eb2c6}.premium-notice p{margin:0}.premium-notice strong{color:var(--txt)}
 .premium-bottom-action{display:flex;justify-content:center;margin:20px 0 5px}
 @media(max-width:650px){.premium-hero{min-height:250px}.premium-hero-ball{font-size:76px;position:absolute;right:8px;bottom:15px;opacity:.28}.premium-hero-content{max-width:100%}.premium-feature-grid,.premium-pricing-grid{grid-template-columns:1fr}.premium-price-card p{min-height:0}}
+/* MATCHDAY PREMIUM — live personal statistics preview */
+.premium-stats-preview{margin-top:30px;padding:20px;border:1px solid #326b69;border-radius:18px;background:linear-gradient(145deg,#102438,#0b1728)}
+.premium-stats-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.premium-stat-tile{min-width:0;padding:13px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff08}
+.premium-stat-tile span{display:block;color:#a8bbcc;font-size:9px;font-weight:850;letter-spacing:.8px}
+.premium-stat-tile strong{display:block;margin-top:7px;color:#fff;font-size:clamp(20px,3vw,27px);overflow-wrap:anywhere}
+.premium-stats-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.premium-stats-card{min-width:0;padding:16px;border:1px solid #ffffff16;border-radius:13px;background:#ffffff08}
+.premium-stats-card h3{margin:0 0 13px;font-size:15px}
+.premium-bar-row{margin:11px 0}.premium-bar-row>div:first-child,.premium-stat-list>div{display:flex;justify-content:space-between;gap:12px;font-size:12px}.premium-bar-row b,.premium-stat-list b{color:#8ce5bd}
+.premium-bar-track{height:7px;margin-top:6px;overflow:hidden;border-radius:9px;background:#ffffff16}.premium-bar-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#39866b,#8ce5bd)}
+.premium-stat-highlight{padding:10px;border-radius:10px;background:#ffffff08}.premium-stat-highlight span,.premium-stat-highlight small{display:block;color:#a8bbcc;font-size:11px}.premium-stat-highlight strong{display:block;margin:5px 0;font-size:17px;overflow-wrap:anywhere}
+.premium-stat-list{margin-top:13px}.premium-stat-list h4{margin:0 0 8px;font-size:12px}.premium-stat-list>div{padding:7px 0;border-top:1px solid #ffffff12}.premium-stat-list span{overflow-wrap:anywhere}
+.premium-stats-empty{padding:18px;border:1px dashed #52736d;border-radius:12px;color:#c3d2df}.premium-stats-empty p{font-size:13px;line-height:1.55}.premium-stats-footnote{margin:12px 0 0;color:#9eb0c2;font-size:10px;line-height:1.5}
+@media(max-width:650px){.premium-stats-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-stats-columns{grid-template-columns:1fr}.premium-stats-preview{padding:13px}}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -3229,6 +3244,10 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    <article class="premium-feature-card"><span class="premium-feature-icon">⌖</span><div><h3>Mapa avanzado de estadios</h3><p>Explora tus visitas y descubre de un vistazo tu recorrido futbolero.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
    <article class="premium-feature-card"><span class="premium-feature-icon">▧</span><div><h3>Informes de temporada</h3><p>Resúmenes visuales con tus partidos, estadios y experiencias del año.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
   </div>
+  <section class="premium-stats-preview" aria-labelledby="premiumStatsTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">VISTA PREVIA</span><h2 id="premiumStatsTitle">Tus números, en profundidad</h2></div><p class="muted">Un resumen calculado con los partidos que ya tienes guardados.</p></div>
+   <div id="premiumStatsContent"><div class="premium-stats-empty">Preparando tus estadísticas…</div></div>
+  </section>
   <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREVISTOS</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
   <div class="premium-pricing-grid">
    <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
@@ -3612,7 +3631,32 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(sessionData.session?.user)activateSession(sessionData.session.user);
  else showAuth();
 });
-function renderPage(name){if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPremiumStats(){
+ const host=$('premiumStatsContent');if(!host)return;
+ const matches=(data.matches||[]).filter(m=>m&&/^\d{4}-\d{2}-\d{2}/.test(String(m.date||'')));
+ const allMatches=data.matches||[];
+ const stadiums=getStadiums();
+ const teams=new Set();allMatches.forEach(m=>[m.homeTeam,m.awayTeam].forEach(t=>{const name=String(t||'').trim();if(name)teams.add(name.toLocaleLowerCase('es'));}));
+ const goals=allMatches.reduce((n,m)=>n+(Number(m.homeGoals)||0)+(Number(m.awayGoals)||0),0);
+ const rated=allMatches.map(m=>Number(m.rating)).filter((v,i)=>allMatches[i].rating!==''&&allMatches[i].rating!=null&&Number.isFinite(v)&&v>=1&&v<=10);
+ const average=rated.length?(rated.reduce((a,b)=>a+b,0)/rated.length).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1}):'—';
+ const photos=allMatches.filter(m=>m.photo).length;
+ const km=allMatches.reduce((n,m)=>n+(Number(m.travelKm)||0),0);
+ const stadiumCounts=new Map();allMatches.forEach(m=>{const name=String(m.stadium||'').trim();if(name)stadiumCounts.set(name,(stadiumCounts.get(name)||0)+1);});
+ const topStadium=[...stadiumCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))[0];
+ const years=new Map();matches.forEach(m=>{const year=String(m.date).slice(0,4);years.set(year,(years.get(year)||0)+1);});
+ const yearRows=[...years.entries()].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);
+ const maxYear=Math.max(1,...yearRows.map(x=>x[1]));
+ const competitionCounts=new Map();allMatches.forEach(m=>{const name=String(m.competition||'').trim();if(name)competitionCounts.set(name,(competitionCounts.get(name)||0)+1);});
+ const topCompetitions=[...competitionCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')).slice(0,4);
+ if(!allMatches.length){host.innerHTML='<div class="premium-stats-empty"><strong>Tu historia está por empezar.</strong><p>Cuando registres partidos, aquí aparecerán tus goles, estadios, equipos, valoraciones y evolución por temporadas.</p><button type="button" class="secondary" onclick="openMatch()">＋ Registrar primer partido</button></div>';return;}
+ const tiles=[["PARTIDOS",allMatches.length],["GOLES REGISTRADOS",goals],["ESTADIOS",stadiums.length],["EQUIPOS VISTOS",teams.size],["NOTA MEDIA",average+(rated.length?"/10":'')],["FOTOS GUARDADAS",photos],["DISTANCIA",km.toLocaleString('es-ES',{maximumFractionDigits:1})+" km"]];
+ host.innerHTML='<div class="premium-stats-tiles">'+tiles.map(x=>'<article class="premium-stat-tile"><span>'+esc(x[0])+'</span><strong>'+esc(String(x[1]))+'</strong></article>').join('')+'</div>'+
+  '<div class="premium-stats-columns"><article class="premium-stats-card"><h3>Partidos por temporada</h3>'+(yearRows.length?yearRows.map(([year,count])=>'<div class="premium-bar-row"><div><span>'+esc(year)+'</span><b>'+count+'</b></div><div class="premium-bar-track"><i style="width:'+(count/maxYear*100)+'%"></i></div></div>').join(''):'<p class="muted">Añade fechas a tus partidos para ver temporadas.</p>')+'</article>'+
+  '<article class="premium-stats-card"><h3>Tus lugares y competiciones</h3><div class="premium-stat-highlight"><span>Estadio más visitado</span><strong>'+esc(topStadium?topStadium[0]:'Aún sin datos')+'</strong><small>'+(topStadium?topStadium[1]+' partidos':'Registra un estadio en tus partidos')+'</small></div><div class="premium-stat-list"><h4>Competiciones frecuentes</h4>'+(topCompetitions.length?topCompetitions.map(([name,count])=>'<div><span>'+esc(name)+'</span><b>'+count+'</b></div>').join(''):'<p class="muted">Todavía no hay competiciones indicadas.</p>')+'</div></article></div>'+
+  '<p class="premium-stats-footnote">Los cálculos usan únicamente la información que has guardado. Los campos sin datos no se inventan ni se estiman.</p>';
+}
+function renderPage(name){if(name==='premium')renderPremiumStats();if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
