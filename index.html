@@ -3129,8 +3129,13 @@ function scheduleCloudSync(){
 }
 async function saveTable(table,payload,userId){
  // A single row per user is enforced by a unique index on user_id.
- // Upsert prevents duplicate snapshots when two tabs sync simultaneously.
- const {error}=await supabaseClient.from(table).upsert({user_id:userId,data:payload},{onConflict:'user_id'});
+ // The matches table retains required legacy team columns alongside its JSON snapshot.
+ const row={user_id:userId,data:payload};
+ if(table==='matches'){
+  row.home_team=String(payload?.[0]?.homeTeam||'');
+  row.away_team=String(payload?.[0]?.awayTeam||'');
+ }
+ const {error}=await supabaseClient.from(table).upsert(row,{onConflict:'user_id'});
  if(error)throw error;
 }
 async function syncCloud(){
