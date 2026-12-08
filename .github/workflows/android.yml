@@ -37,14 +37,22 @@ jobs:
       - name: Sincronizar Android
         run: npx cap sync android
 
-      - name: Crear APK
+      - name: Construir APK de pruebas y AAB de lanzamiento
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug bundleRelease
 
-      - name: Guardar APK
+      - name: Guardar APK de pruebas
         uses: actions/upload-artifact@v4
         with:
-          name: MATCHDAY-APK
+          name: MATCHDAY-APK-PRUEBAS
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Guardar paquete Android (AAB sin firmar)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MATCHDAY-AAB-SIN-FIRMAR
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
