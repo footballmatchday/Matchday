@@ -1,0 +1,36 @@
+name: Build Android PWA icons
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-pwa-icons.yml'
+      - 'matchday-stadium-icon.svg'
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save sharp
+      - name: Render PNG icons from the selected SVG artwork
+        run: |
+          node <<'NODE'
+          const sharp = require('sharp');
+          (async () => {
+            await sharp('matchday-stadium-icon.svg').resize(192, 192, {fit:'contain'}).png().toFile('icon-192.png');
+            await sharp('matchday-stadium-icon.svg').resize(512, 512, {fit:'contain'}).png().toFile('icon-512.png');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - name: Commit generated icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-192.png icon-512.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate Android PNG app icons"
+            git push
+          fi
