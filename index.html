@@ -4480,7 +4480,7 @@ function renderMonthCalendar(){
 }
 const planCrestHydrationAttempted=new Set();
 function splitPlannedTeams(value){
- const parts=String(value||'').split(/\\s+(?:vs?\\.?|versus|contra)\\s+/i).map(x=>x.trim()).filter(Boolean);
+ const parts=String(value||'').split(/\s+(?:vs?\.?|versus|contra)\s+/i).map(x=>x.trim()).filter(Boolean);
  return parts.length===2?parts:['',''];
 }
 async function hydratePlannedMatchCrests(){
