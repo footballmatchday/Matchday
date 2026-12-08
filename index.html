@@ -1254,9 +1254,13 @@ nav#nav button{
  transition:transform .22s,background .22s,color .22s,box-shadow .22s;
 }
 nav#nav button:hover{background:#ffffff14;color:#fff;transform:translateY(-2px)}
+nav#nav button:not(.active){
+ color:#8493aa!important;background:#ffffff08!important;
+ border-color:#ffffff0b!important;box-shadow:none!important;filter:saturate(.35);
+}
 nav#nav button.active{
  color:#101a25!important;background:linear-gradient(135deg,#d9ff83,#b9f33e)!important;
- border-color:#efffc2!important;box-shadow:0 5px 22px #c8ff5545,inset 0 1px #fff9!important;
+ border-color:#efffc2!important;box-shadow:0 5px 22px #c8ff5545,inset 0 1px #fff9!important;filter:none!important;
 }
 main{max-width:1220px;padding:24px 20px 82px}
 .page-heading,.dashboard-section-head,.section-head,.dashboard-topline{letter-spacing:.2px}
