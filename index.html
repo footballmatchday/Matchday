@@ -4478,7 +4478,7 @@ function renderMonthCalendar(){
  $('calendarMonthGrid').classList.toggle('calendar-week-grid',calendarViewMode==='week');
  renderCalendarSelectedDay(events);
 }
-const planCrestHydrationAttempted=new Set();
+const plannedTeamCrestCache=new Map();
 function splitPlannedTeams(value){
  const parts=String(value||'').trim().split(/\s+(?:vs?\.?|versus|contra|v)\s+|\s+[-–—]\s+|\s+@\s+/i).map(x=>x.trim()).filter(Boolean);
  return parts.length===2?parts:['',''];
@@ -4492,24 +4492,32 @@ function findSavedTeamCrest(teamName){
  }
  return '';
 }
+function resolvePlannedTeamCrest(teamName){
+ const key=normalizeTeamSearchText(teamName);
+ if(!key)return Promise.resolve('');
+ if(!plannedTeamCrestCache.has(key)){
+  const saved=findSavedTeamCrest(teamName);
+  plannedTeamCrestCache.set(key,saved?Promise.resolve(saved):lookupHistoryTeamCrest(teamName,'','').catch(()=>'')); 
+ }
+ return plannedTeamCrestCache.get(key);
+}
 async function hydratePlannedMatchCrests(){
- const targets=(data.plans||[]).filter(p=>p&&p.date&&(!p.calendarHomeCrest||!p.calendarAwayCrest)&&!planCrestHydrationAttempted.has(String(p.id)));
+ const plans=(data.plans||[]).filter(p=>p&&p.date);
+ const parsed=plans.map(p=>({plan:p,teams:splitPlannedTeams(p.teams)})).filter(x=>x.teams[0]&&x.teams[1]);
+ const uniqueTeams=[...new Map(parsed.flatMap(x=>x.teams).map(name=>[normalizeTeamSearchText(name),name])).values()];
+ if(!uniqueTeams.length)return;
+ // Resolver todos los equipos distintos en paralelo; los equipos repetidos reutilizan la misma promesa/escudo.
+ const crests=await Promise.all(uniqueTeams.map(name=>resolvePlannedTeamCrest(name)));
+ const crestByTeam=new Map(uniqueTeams.map((name,index)=>[normalizeTeamSearchText(name),crests[index]||'']));
  let changed=false;
- for(const p of targets){
-  const [home,away]=splitPlannedTeams(p.teams);
-  if(!home||!away)continue;
-  if(p.calendarHomeTeam!==home||p.calendarAwayTeam!==away){p.calendarHomeTeam=home;p.calendarAwayTeam=away;changed=true;}
-  let homeCrest=p.calendarHomeCrest||findSavedTeamCrest(home);
-  let awayCrest=p.calendarAwayCrest||findSavedTeamCrest(away);
-  const results=await Promise.all([
-   homeCrest?Promise.resolve(homeCrest):lookupHistoryTeamCrest(home,'',''),
-   awayCrest?Promise.resolve(awayCrest):lookupHistoryTeamCrest(away,'','')
-  ]);
-  homeCrest=homeCrest||results[0]||'';
-  awayCrest=awayCrest||results[1]||'';
-  if(homeCrest&&p.calendarHomeCrest!==homeCrest){p.calendarHomeCrest=homeCrest;changed=true;}
-  if(awayCrest&&p.calendarAwayCrest!==awayCrest){p.calendarAwayCrest=awayCrest;changed=true;}
-  if(homeCrest&&awayCrest)planCrestHydrationAttempted.add(String(p.id));
+ for(const {plan,teams} of parsed){
+  const [home,away]=teams;
+  const homeCrest=plan.calendarHomeCrest||crestByTeam.get(normalizeTeamSearchText(home))||'';
+  const awayCrest=plan.calendarAwayCrest||crestByTeam.get(normalizeTeamSearchText(away))||'';
+  if(plan.calendarHomeTeam!==home){plan.calendarHomeTeam=home;changed=true;}
+  if(plan.calendarAwayTeam!==away){plan.calendarAwayTeam=away;changed=true;}
+  if(homeCrest&&plan.calendarHomeCrest!==homeCrest){plan.calendarHomeCrest=homeCrest;changed=true;}
+  if(awayCrest&&plan.calendarAwayCrest!==awayCrest){plan.calendarAwayCrest=awayCrest;changed=true;}
  }
  if(changed){save();renderMonthCalendar();}
 }
