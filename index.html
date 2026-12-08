@@ -718,13 +718,14 @@ function getLeagueCatalogData(){
   if(!byCountry.has(country))byCountry.set(country,[]);
   byCountry.get(country).push({name:row.name,source:'TheSportsDB'});
  });
- const spain=byCountry.get('Spain')||byCountry.get('España')||[];
+ const spain=[...(byCountry.get('Spain')||[]),...(byCountry.get('España')||[])];
+ byCountry.delete('Spain');byCountry.delete('España');
  const spanishNames=new Set(spain.map(x=>x.name.toLocaleLowerCase()));
  spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>{
   const name=league.name+' · '+group;
   if(!spanishNames.has(name.toLocaleLowerCase()))spain.push({name,source:'MATCHDAY'});
  }));
- if(spain.length){byCountry.delete('España');byCountry.set('España',spain);}
+ if(spain.length)byCountry.set('España',spain);
  return [...byCountry.entries()].map(([country,leagues])=>({country,leagues:leagues.sort((a,b)=>a.name.localeCompare(b.name,'es'))})).sort((a,b)=>a.country.localeCompare(b.country,'es'));
 }
 function renderLeagueCatalog(){
