@@ -1499,6 +1499,113 @@ a{color:#b7c5a4}
  nav{background:#111923f5!important;border-top-color:#303b47!important}
 }
 
+
+/* Mejorar respiración, jerarquía y separación de contenidos */
+main{padding-top:30px!important;padding-bottom:84px!important}
+.page{--content-gap:22px}
+.page-heading{margin:8px 0 26px!important;padding-bottom:4px}
+.page-heading h1{line-height:1.16;letter-spacing:-.025em}
+.page-heading p{margin-top:11px!important;line-height:1.7!important}
+h1,h2,h3,h4{line-height:1.28}
+h2{margin-bottom:17px!important}
+h3{margin:16px 0 9px}
+p{line-height:1.65}
+.eyebrow,.dashboard-kicker{display:inline-block;margin-bottom:9px;line-height:1.5}
+.section-head{margin:30px 0 15px!important;padding-top:5px}
+.section-head h2{margin:0!important}
+.section-note{line-height:1.5}
+.card,.stadium-panel,.plan-group,.match-tools,.match-detail-section,
+.destination-card,.passport-ground,.passport-badge,.memory-note,
+.achievement,.challenge-card,.explore-feature{
+ padding:19px!important;
+}
+.grid,.home-columns,.stat-strip,.plan-columns,.destination-grid,
+.passport-ground-grid,.passport-badges,.personal-challenges,
+.explore-feature-grid,.memory-list,.memory-photo-grid{
+ column-gap:16px!important;row-gap:16px!important;
+}
+.grid,.stat-strip,.memory-stats{margin-top:22px!important;margin-bottom:26px!important}
+.home-hero{padding:clamp(25px,5vw,46px)!important;margin-bottom:24px!important}
+.home-hero p{line-height:1.75!important;margin-top:12px!important}
+.home-hero-actions{gap:12px!important;margin-top:25px!important}
+.home-metric,.stat-tile{padding:18px!important;min-height:112px}
+.home-feature{padding:20px!important}
+.home-feature h2{margin:14px 0 8px!important}
+.home-feature .home-detail{line-height:1.7!important}
+.home-feature .home-link{margin-top:20px!important}
+.match{padding:17px!important;margin:14px 0!important;gap:15px!important}
+.match .meta{line-height:1.55}
+.match-tools{margin:20px 0!important;padding:17px!important}
+.toolbar{gap:12px!important;margin:18px 0!important}
+.formgrid{gap:15px!important}
+form>label,label{line-height:1.45}
+input,select,textarea{margin-top:5px!important}
+textarea{min-height:105px}
+button,.btn{line-height:1.35;min-height:42px}
+.actions{gap:9px!important;margin-top:12px!important;flex-wrap:wrap}
+.actions button{padding:9px 12px!important}
+.stadium,.plan-card,.memory-note{margin:12px 0!important;padding:16px!important}
+.stadium b,.plan-card b,.memory-note b{line-height:1.45}
+.meta{line-height:1.55!important}
+.badge{margin:5px 5px 2px 0!important;padding:6px 10px!important;line-height:1.35}
+.match-detail-section{margin:22px 0!important;padding:19px!important}
+.match-detail-section h3{margin:0 0 15px!important}
+.match-detail-stats{gap:11px!important}
+.match-detail-stat{padding:13px!important;line-height:1.5}
+.achievement{margin:11px 0!important;gap:14px!important}
+.passport-timeline .achievement{margin-bottom:14px!important}
+.destination-card b{line-height:1.45}
+.destination-card .destination-count{margin:14px 0 5px!important}
+.passport-ground h3{margin:13px 0 7px!important}
+.ground-teams{gap:8px!important;margin:15px 0!important}
+.ground-history{margin-top:13px!important;padding-top:13px!important;line-height:1.6}
+.memory-photo-grid{margin-top:17px!important}
+.memory-photo-card .memory-caption{padding:15px!important;line-height:1.55}
+.memory-caption .meta{margin-top:6px}
+.memory-list,.journey-diary{gap:14px!important}
+.journey-entry{padding:18px!important;gap:17px!important}
+.journey-entry-main{line-height:1.6}
+.journey-entry-main p{line-height:1.65!important;margin-top:9px!important}
+.journey-tags{gap:8px!important;margin-top:10px!important}
+.trip-planner{padding:18px!important}
+.trip-planner-details{margin:15px 0!important}
+.trip-summary{padding:15px!important;margin:15px 0!important}
+.trip-summary-grid{gap:11px!important;line-height:1.55}
+.plan-card .actions{margin-top:14px!important}
+.empty{padding:34px 22px!important;line-height:1.7!important}
+.modalbox{padding:23px!important}
+footer{line-height:1.6;padding:28px 18px!important}
+@media(max-width:760px){
+ main{padding-top:23px!important;padding-bottom:104px!important}
+ .page-heading{margin-bottom:22px!important}
+ .section-head{margin:25px 0 13px!important}
+ .card,.stadium-panel,.plan-group,.match-tools,.match-detail-section,
+ .destination-card,.passport-ground,.passport-badge,.memory-note,
+ .achievement,.challenge-card,.explore-feature{padding:16px!important}
+ .grid,.home-columns,.stat-strip,.plan-columns,.destination-grid,
+ .passport-ground-grid,.passport-badges,.personal-challenges,
+ .explore-feature-grid,.memory-list,.memory-photo-grid{
+  row-gap:13px!important;column-gap:13px!important;
+ }
+ .home-hero{padding:23px!important;margin-bottom:20px!important}
+ .home-hero-actions{gap:9px!important;margin-top:19px!important}
+ .home-metric,.stat-tile{padding:14px 11px!important;min-height:100px}
+ .match{padding:12px!important;gap:8px!important}
+ .toolbar{gap:9px!important;margin:14px 0!important}
+ .formgrid{gap:12px!important}
+ .match-detail-section{margin:17px 0!important;padding:15px!important}
+ .journey-entry{padding:15px!important;gap:11px!important}
+ .modalbox{padding:17px!important}
+}
+@media(max-width:390px){
+ main{width:calc(100% - 20px)!important}
+ .home-hero{padding:19px!important}
+ .home-hero-actions button{width:100%;flex:1 1 100%}
+ .match{gap:5px!important}
+ .match .team{font-size:12px}
+ .actions button{flex:1 1 auto}
+}
+
 </style>
 </head>
 <body>
