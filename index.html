@@ -241,6 +241,22 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 .match-search-result .meta{line-height:1.5}
 .match-search-note{color:var(--muted);font-size:11px!important;margin:10px 0 0!important}
 @media(max-width:600px){.match-search-fields{grid-template-columns:1fr}.match-search-fields button{width:100%}.match-search-result{align-items:flex-start;flex-direction:column}.match-search-result button{width:100%}}
+
+/* Buscador de historiales de equipos */
+.team-history-search{max-width:900px;margin:18px 0;padding:18px;border:1px solid #31516a;border-radius:17px;background:linear-gradient(145deg,#14263a,#0c1726)}
+.team-history-search .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.team-history-team{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0a1523;margin:8px 0}
+.team-history-team img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:4px;flex:none}
+.team-history-team .team-history-info{flex:1;min-width:0}
+.team-history-team b{display:block;overflow-wrap:anywhere}
+.team-history-results{display:grid;gap:9px;margin-top:12px}
+.team-history-match{padding:14px;border:1px solid var(--line);border-radius:14px;background:#0a1523}
+.team-history-match .history-score{display:flex;align-items:center;justify-content:center;gap:12px;font-size:17px;font-weight:900;margin:10px 0}
+.team-history-match .history-score span:first-child,.team-history-match .history-score span:last-child{flex:1;overflow-wrap:anywhere}
+.team-history-match .history-score span:last-child{text-align:right}
+.team-history-match .history-meta{font-size:12px;color:var(--muted);line-height:1.55}
+.team-history-match .actions{margin-top:11px}
+@media(max-width:600px){.team-history-search .toolbar{grid-template-columns:1fr}.team-history-team{align-items:flex-start;flex-wrap:wrap}.team-history-team button{width:100%}}
 </style></head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -320,7 +336,22 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <div class="card" style="max-width:760px"><div class="section-head" style="margin-top:0"><h2>Tu equipo favorito</h2><span class="section-note">Puedes cambiarlo cuando quieras</span></div><label for="favoriteTeamInput">Nombre del equipo</label><input id="favoriteTeamInput" maxlength="80" placeholder="Ej. FC Barcelona"><div class="toolbar"><button onclick="saveFavoriteTeam()">Guardar mi equipo</button><button class="secondary" onclick="clearFavoriteTeam()">Quitar equipo</button></div><div class="muted" style="font-size:12px">Si ya tienes un escudo guardado en alguno de tus partidos, MATCHDAY lo aprovechará automáticamente.</div><div id="favoriteTeamSuggestions" style="margin-top:18px"></div></div>
  <div class="section-head"><h2>Partidos de tu equipo</h2><span class="section-note">Solo encuentros en los que aparece el club que has elegido</span></div><div id="favoriteTeamMatches"></div>
 </section>
+<section class="page" id="teamSearch">
+ <div class="page-heading"><div><div class="eyebrow">RESULTADOS DE FUENTES DEPORTIVAS</div><h1>Buscar partidos</h1><p class="muted">Escribe el nombre o una parte del nombre de un club, selección o equipo. Elige el equipo correcto y consulta sus últimos encuentros disputados.</p></div></div>
+ <div class="team-history-search">
+  <div class="eyebrow">BUSCADOR DE EQUIPOS</div>
+  <div class="toolbar"><input id="teamHistoryQuery" type="search" maxlength="90" placeholder="Ej. Gimnástica" aria-label="Nombre del equipo"><button id="teamHistorySearchBtn" type="button" onclick="searchTeamHistory()">Buscar equipo</button></div>
+  <div id="teamHistoryStatus" class="meta" role="status">Prueba con «Gimnástica». Después podrás elegir la R.S. Gimnástica de Torrelavega si aparece entre los resultados.</div>
+  <div id="teamHistoryTeams"></div>
+ </div>
+ <div id="teamHistorySelected" class="team-history-search" hidden>
+  <div class="eyebrow">HISTORIAL DEL EQUIPO</div><h2 id="teamHistoryTitle">Últimos encuentros</h2>
+  <div id="teamHistoryResults" class="team-history-results"></div>
+ </div>
+ <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
+</section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
+<button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
 <button class="secondary" onclick="showPage('stadiums')">📍 Estadios <span class="meta">Mapa y fichas de campos</span></button>
 <button class="secondary" onclick="showPage('passport')">🧭 Pasaporte <span class="meta">Ciudades, países y rutas</span></button>
 <button class="secondary" onclick="showPage('calendar')">▦ Calendario <span class="meta">Próximos partidos y planes</span></button>
@@ -503,7 +534,7 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(sessionData.session?.user)activateSession(sessionData.session.user);
  else showAuth();
 });
-function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection'].includes(name)?'more':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch'].includes(name)?'more':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
@@ -608,6 +639,95 @@ function selectWorldMatch(index){
  set('city',event.strCity);set('country',event.strCountry);
  $('eventSearchStatus').textContent='Datos del encuentro añadidos. Revisa los campos y completa tus recuerdos personales antes de guardar.';
  $('eventSearchResults').innerHTML='';
+}
+
+/* Búsqueda del historial de un equipo */
+let teamHistoryTeams=[],teamHistoryEvents=[],selectedHistoryTeam=null;
+function apiRows(payload,keys){
+ for(const key of keys){const value=payload?.[key];if(Array.isArray(value))return value;if(value&&typeof value==='object')return Object.values(value).filter(x=>x&&typeof x==='object');}
+ return [];
+}
+async function fetchSportsJson(url){
+ const response=await fetch(url,{headers:{'Accept':'application/json'}});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ return response.json();
+}
+function normalizeTeam(team){
+ return {id:String(team.idTeam||team.id||team.team?.id||''),name:String(team.strTeam||team.name||team.team?.name||''),badge:String(team.strTeamBadge||team.strBadge||team.badge||''),country:String(team.strCountry||team.country||''),league:String(team.strLeague||team.league||''),sport:String(team.strSport||team.sport||'Soccer')};
+}
+function renderHistoryTeams(){
+ const host=$('teamHistoryTeams');if(!host)return;
+ host.innerHTML=teamHistoryTeams.map((raw,index)=>{
+  const t=normalizeTeam(raw);
+  return '<article class="team-history-team">'+(t.badge?'<img src="'+esc(t.badge)+'" alt="" loading="lazy">':'<div class="initial">⚽</div>')+'<div class="team-history-info"><b>'+esc(t.name||'Equipo sin nombre')+'</b><div class="meta">'+[t.country,t.league].filter(Boolean).map(esc).join(' · ')+'</div></div><button type="button" onclick="selectHistoryTeam('+index+')">Ver partidos</button></article>';
+ }).join('');
+}
+async function searchTeamHistory(){
+ const query=$('teamHistoryQuery').value.trim(),status=$('teamHistoryStatus'),button=$('teamHistorySearchBtn');
+ if(query.length<2){status.textContent='Escribe al menos dos letras del equipo.';$('teamHistoryQuery').focus();return;}
+ status.textContent='Buscando equipos…';button.disabled=true;button.textContent='Buscando…';
+ $('teamHistoryTeams').innerHTML='';$('teamHistorySelected').hidden=true;teamHistoryTeams=[];teamHistoryEvents=[];selectedHistoryTeam=null;
+ const encoded=encodeURIComponent(query.toLowerCase().trim().replace(/\s+/g,'_'));
+ try{
+  let teams=[];
+  try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v2/json/search/team/'+encoded);teams=apiRows(p,['teams','team','search','results']);}catch(e){}
+  if(!teams.length){
+   const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(query));
+   teams=apiRows(p,['teams','team']);
+  }
+  const normalized=teams.map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
+  const seen=new Set();teamHistoryTeams=normalized.filter(t=>{const k=(t.id||t.name.toLowerCase());if(seen.has(k))return false;seen.add(k);return true;}).slice(0,12);
+  renderHistoryTeams();
+  status.textContent=teamHistoryTeams.length?'Elige el equipo correcto para consultar sus últimos partidos.':'No se han encontrado equipos con ese nombre. Prueba con otra parte del nombre o una denominación más completa.';
+ }catch(error){status.textContent='No se pudo consultar la base de datos ahora. Comprueba tu conexión e inténtalo de nuevo.';}
+ finally{button.disabled=false;button.textContent='Buscar equipo';}
+}
+function normalizeHistoryEvent(event){
+ const home=event.strHomeTeam||event.homeTeam||event.home?.name||event.strEvent?.split(' vs ')[0]||'';
+ const away=event.strAwayTeam||event.awayTeam||event.away?.name||'';
+ const homeScore=event.intHomeScore??event.homeScore??event.home?.score??'';
+ const awayScore=event.intAwayScore??event.awayScore??event.away?.score??'';
+ return {...event,strHomeTeam:String(home),strAwayTeam:String(away),intHomeScore:homeScore,intAwayScore:awayScore,dateEvent:String(event.dateEvent||event.date||event.strTimestamp?.slice(0,10)||''),strLeague:String(event.strLeague||event.league?.name||''),strVenue:String(event.strVenue||event.venue?.name||''),strCity:String(event.strCity||event.venue?.city||''),strCountry:String(event.strCountry||event.country||''),strStatus:String(event.strStatus||event.status||'')};
+}
+function isCompletedHistoryEvent(event){
+ const h=event.intHomeScore,a=event.intAwayScore;
+ return h!==''&&h!=null&&a!==''&&a!=null&&Number.isFinite(Number(h))&&Number.isFinite(Number(a));
+}
+async function selectHistoryTeam(index){
+ const raw=teamHistoryTeams[index];if(!raw)return;
+ selectedHistoryTeam=normalizeTeam(raw);
+ $('teamHistorySelected').hidden=false;$('teamHistoryTitle').textContent=selectedHistoryTeam.name+' · últimos encuentros';
+ $('teamHistoryResults').innerHTML='<div class="empty">Cargando resultados…</div>';
+ try{
+  let events=[];
+  if(selectedHistoryTeam.id){
+   try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v2/json/schedule/previous/team/'+encodeURIComponent(selectedHistoryTeam.id));events=apiRows(p,['events','schedule','results','event']);}catch(e){}
+   if(!events.length){
+    try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id='+encodeURIComponent(selectedHistoryTeam.id));events=apiRows(p,['results','events','event']);}catch(e){}
+   }
+  }
+  const teamKey=selectedHistoryTeam.name.toLocaleLowerCase('es');
+  teamHistoryEvents=events.map(normalizeHistoryEvent).filter(e=>isCompletedHistoryEvent(e)&&[e.strHomeTeam,e.strAwayTeam].some(n=>n.toLocaleLowerCase('es')===teamKey||n.toLocaleLowerCase('es').includes(teamKey)||teamKey.includes(n.toLocaleLowerCase('es')))).sort((a,b)=>(b.dateEvent||'').localeCompare(a.dateEvent||''));
+  renderHistoryEvents();
+ }catch(error){$('teamHistoryResults').innerHTML='<div class="empty">No se han podido cargar los encuentros. Inténtalo de nuevo más tarde.</div>';}
+}
+function renderHistoryEvents(){
+ const host=$('teamHistoryResults');if(!host)return;
+ if(!teamHistoryEvents.length){host.innerHTML='<div class="empty">La fuente no ha devuelto resultados disputados para este equipo. Puede que todavía no tenga cobertura de su competición.</div>';return;}
+ host.innerHTML=teamHistoryEvents.map((e,index)=>{
+  const details=[e.strLeague,e.strVenue,e.strCity,e.strCountry].filter(Boolean).map(esc).join(' · ');
+  return '<article class="team-history-match"><div class="history-meta">'+esc(e.dateEvent||'Fecha no disponible')+(details?' · '+details:'')+'</div><div class="history-score"><span>'+esc(e.strHomeTeam)+'</span><strong>'+esc(e.intHomeScore)+' – '+esc(e.intAwayScore)+'</strong><span>'+esc(e.strAwayTeam)+'</span></div><div class="history-meta">'+esc(e.strLeague||'Competición no indicada')+' · Fuente: TheSportsDB</div><div class="actions"><button type="button" onclick="addHistoryMatch('+index+')">＋ Añadir a mi colección</button></div></article>';
+ }).join('');
+}
+function addHistoryMatch(index){
+ const e=teamHistoryEvents[index];if(!e)return;
+ const norm=s=>String(s||'').trim().toLocaleLowerCase('es');
+ const exists=data.matches.some(m=>norm(m.homeTeam)===norm(e.strHomeTeam)&&norm(m.awayTeam)===norm(e.strAwayTeam)&&String(m.date||'')===String(e.dateEvent||''));
+ if(exists){alert('Este partido ya está en tu colección.');return;}
+ data.matches.push({id:'sportsdb-'+String(e.idEvent||Date.now())+'-'+Date.now(),homeTeam:e.strHomeTeam,awayTeam:e.strAwayTeam,homeGoals:String(e.intHomeScore),awayGoals:String(e.intAwayScore),date:e.dateEvent||'',competition:e.strLeague||'',stadium:e.strVenue||'',city:e.strCity||'',country:e.strCountry||'',lat:'',lng:'',memory:'',rating:'',ticketPrice:'',company:'',favorite:false,externalSource:'TheSportsDB',externalId:String(e.idEvent||'')});
+ save();
+ const button=$('teamHistoryResults')?.querySelectorAll('button')[index];if(button){button.disabled=true;button.textContent='Añadido';}
+ $('teamHistoryStatus').textContent='Partido añadido a tu colección. Tus recuerdos personales siguen vacíos para que puedas completarlos cuando quieras.';
 }
 function openMatch(id){$('matchForm').reset();$('editId').value='';$('modalTitle').textContent='Añadir partido';worldMatchResults=[];$('eventSearchQuery').value='';$('eventSearchDate').value='';$('eventSearchStatus').textContent='La búsqueda consulta una base de datos internacional. La cobertura depende de los datos disponibles.';$('eventSearchResults').innerHTML='';if(id){const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$('modalTitle').textContent='Editar partido';$('editId').value=m.id;for(const k of ['homeTeam','awayTeam','homeGoals','awayGoals','date','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','company'])$(k).value=m[k]??'';$('favorite').value=String(!!m.favorite);} openRouteModal('matchModal')}
 function closeModal(id){const modal=$(id);if(!modal)return;if(modal.classList.contains('open')){if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal===id){history.back();return}modal.classList.remove('open')}}
