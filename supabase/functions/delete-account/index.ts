@@ -75,7 +75,7 @@ Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
     if (origin && !allowedOrigins.has(origin)) return new Response("Origen no permitido", { status: 403 });
-    return new Response("ok", { status: 204, headers: corsHeaders(origin) });
+    return new Response(null, { status: 204, headers: corsHeaders(origin) });
   }
   if (req.method !== "POST") return json({ error: "Método no permitido." }, 405, origin);
   if (origin && !allowedOrigins.has(origin)) return json({ error: "Origen no permitido." }, 403, origin);
