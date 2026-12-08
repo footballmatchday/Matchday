@@ -1391,6 +1391,114 @@ input,select,textarea{min-height:44px}
 /* Agenda de viajes y diario de jornadas */
 .trip-planner{padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#142338,#0d1726)}.trip-planner-details{margin:12px 0}.trip-planner-details summary{cursor:pointer;color:var(--green);font-weight:800;padding:3px 0 8px}.trip-summary{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}.trip-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;font-size:12px}.journey-diary{display:grid;gap:10px}.journey-entry{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--panel),#0d1928);min-width:0}.journey-date{width:88px;flex:none;color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.5px}.journey-entry-main{flex:1;min-width:0}.journey-entry-main p{margin:6px 0 0;color:var(--muted);font-size:13px}.journey-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.journey-tags span{font-size:11px;padding:4px 8px;border-radius:20px;background:#ffffff0b;border:1px solid var(--line)}@media(max-width:650px){.journey-entry{align-items:flex-start;flex-wrap:wrap}.journey-date{width:100%}.journey-entry>button{margin-left:auto}.trip-summary-grid{grid-template-columns:1fr}}
 @media(min-width:761px){.dashboard-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* MATCHDAY — acabado visual mate y menos luminoso */
+:root{
+ --bg:#0b1018!important;
+ --panel:#151c26!important;
+ --panel2:#1c2632!important;
+ --line:#2b3745!important;
+ --txt:#e4e9ef!important;
+ --muted:#9aa6b4!important;
+ --green:#a6b88a!important;
+ --blue:#829bb6!important;
+ --red:#c77d82!important;
+ --gold:#b6a078!important;
+ --surface:#151c26!important;
+}
+html,body{background:#0b1018!important;color:#e4e9ef!important}
+body{
+ background:linear-gradient(180deg,#0d131c 0%,#0b1018 45%,#0a0f16 100%)!important;
+}
+header{
+ background:#0d141deF!important;
+ border-bottom-color:#26313d!important;
+ box-shadow:0 5px 18px #0002!important;
+ backdrop-filter:blur(10px)!important;
+}
+.brand span,.eyebrow,.section-note,.dashboard-kicker{color:#a6b88a!important}
+nav{
+ background:#111923!important;
+ border-color:#26313d!important;
+ box-shadow:0 8px 24px #0003!important;
+}
+nav button{
+ color:#8793a2!important;
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ filter:none!important;
+}
+nav button.active{
+ color:#d5dfc5!important;
+ background:#303d30!important;
+ border:1px solid #53634a!important;
+ box-shadow:inset 0 1px #ffffff0a!important;
+}
+button,.btn{
+ background:#a6b88a!important;
+ color:#172016!important;
+ border:1px solid #a6b88a!important;
+ box-shadow:none!important;
+}
+button.secondary,.btn.secondary{
+ background:#202a35!important;
+ color:#c4cdd7!important;
+ border:1px solid #354251!important;
+ box-shadow:none!important;
+}
+button.danger{background:#43282d!important;color:#e8c9cc!important;border-color:#604047!important}
+.card,.stadium,.match,.plan-card,.memory-note,.ticket-upload-panel,
+.ticket-asset,.journey-entry,.achievement,.passport-ground,
+.passport-badge,.destination-card,.plan-group,.stadium-panel,
+.match-tools,.match-detail-section,.match-detail-hero,.home-metric,
+.stat-tile,.home-feature,.season-summary,.auth-box,.modalbox,
+.explore-feature,.challenge-card,.team-profile{
+ background:#151d27!important;
+ border-color:#2b3744!important;
+ box-shadow:none!important;
+}
+.home-hero,.match-detail-hero,.team-profile{
+ background:#172330!important;
+ border-color:#344353!important;
+ box-shadow:none!important;
+}
+.home-hero:before,.home-hero:after,.premium-dashboard-hero:before,
+.premium-dashboard-hero:after{opacity:.12!important;filter:none!important}
+.home-hero h1,.page-heading h1{color:#e6ebf0!important}
+.home-hero h1 em{color:#b4c39d!important}
+.home-metric,.stat-tile{background:#151d27!important}
+.badge{
+ color:#c2d0ad!important;
+ background:#293529!important;
+ border:1px solid #465440!important;
+}
+input,select,textarea{
+ background:#101720!important;
+ border-color:#354150!important;
+ color:#e4e9ef!important;
+ box-shadow:none!important;
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #82957655!important;
+ border-color:#829576!important;
+}
+.explore-feature-icon{background:#303a2e!important;color:#bac9a4!important}
+.explore-feature i,.challenge-title-row span,.challenge-complete .challenge-content small,
+.ground-visit-count,.ground-history summary,.plan-card .plan-date,
+.journey-date{color:#b6c39f!important}
+.challenge-track{background:#303943!important}
+.challenge-track span{background:#879876!important}
+.passport-timeline{border-left-color:#465344!important}
+.passport-timeline .achievement:before{background:#a6b88a!important;box-shadow:0 0 0 4px #0b1018!important}
+a{color:#b7c5a4}
+.empty{border-color:#3a4653!important;background:#121a23!important}
+#map,#passportMap{border-color:#354150!important}
+.modal{background:#000b!important}
+@media(max-width:760px){
+ nav{background:#111923f5!important;border-top-color:#303b47!important}
+}
+
 </style>
 </head>
 <body>
