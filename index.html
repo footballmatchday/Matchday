@@ -591,6 +591,137 @@ body{background:
 .stadium-list .actions{margin:0;flex-wrap:wrap}
 .stadium-list .actions button{white-space:nowrap}
 
+
+/* MATCHDAY PREMIUM UI — renovación visual global sin modificar navegación ni funciones */
+:root{
+ --gold:#c9a45c;--gold-bright:#e1c17b;--gold-soft:#8f7448;
+ --surface:#111d2d;--surface-raised:#17263a;--surface-deep:#0b1523;
+ --stroke:#2b3d53;--stroke-strong:#465873;
+ --shadow-card:0 16px 38px #00000030;
+ --shadow-gold:0 8px 24px #c9a45c18;
+ --radius-card:20px;
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% 4%,#b48a4514,transparent 30%),
+  radial-gradient(ellipse at 8% 38%,#47739a12,transparent 34%),
+  repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 9px),
+  var(--bg);
+ background-attachment:fixed;
+}
+main .page{animation:md-page-in .38s ease both}
+@keyframes md-page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{position:relative;isolation:isolate}
+.page-heading:after{
+ content:"";position:absolute;z-index:-1;left:0;bottom:-13px;width:74px;height:2px;
+ background:linear-gradient(90deg,var(--gold),transparent);border-radius:4px
+}
+.page-heading h1{letter-spacing:-.045em;text-wrap:balance}
+h2,h3{letter-spacing:-.025em}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,
+.memory-photo-card,.stat-tile,.home-metric,.season-summary,.team-profile,
+.match-open-details,.ticket-upload-panel,.match-reminder-panel{
+ border:1px solid var(--stroke);
+ border-radius:var(--radius-card);
+ box-shadow:var(--shadow-card);
+ background:linear-gradient(155deg,#17263aee,#101b2aF2);
+ transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease,background .22s ease;
+}
+.card:hover,.stadium-panel:hover,.plan-group:hover,.destination-card:hover,
+.memory-note:hover,.stat-tile:hover,.home-metric:hover,.match-open-details:hover{
+ border-color:#a88b58a6;box-shadow:var(--shadow-card),var(--shadow-gold)
+}
+button,.btn{
+ border-radius:12px;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,filter .18s ease;
+}
+button:not(:disabled):hover,.btn:not(:disabled):hover{filter:brightness(1.09);box-shadow:0 8px 20px #00000030}
+button:not(:disabled):active,.btn:not(:disabled):active{transform:translateY(1px) scale(.985)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--gold-bright);outline-offset:3px
+}
+input,select,textarea{
+ border:1px solid var(--stroke-strong);border-radius:12px;
+ background:linear-gradient(180deg,#0d1928,#0a1421);color:var(--txt);
+ transition:border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+input:hover,select:hover,textarea:hover{border-color:#71829a}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--gold);box-shadow:0 0 0 3px #c9a45c20;background:#101d2d
+}
+label{color:#d5deea}
+.page-heading .eyebrow,.eyebrow{letter-spacing:.16em;color:var(--gold-bright)}
+.section-experience{background:linear-gradient(115deg,#182a3e,#101a29 65%,#302719);border:1px solid #9a7a453d;box-shadow:var(--shadow-card)}
+.section-experience b,.dashboard-hero-copy h1{ text-wrap:balance}
+.experience-mark{border:1px solid #c9a45c66;box-shadow:inset 0 0 25px #c9a45c12,0 8px 28px #0005}
+.premium-dashboard-hero{border:1px solid #a88b5845;box-shadow:0 22px 55px #0006;overflow:hidden}
+.dashboard-feature,.dashboard-shortcut{
+ border:1px solid var(--stroke);background:linear-gradient(145deg,#17283c,#101a28);
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+.dashboard-feature:hover,.dashboard-shortcut:hover{transform:translateY(-3px);border-color:#b5965d;box-shadow:0 14px 30px #0004}
+.dashboard-section-head{align-items:end}
+.dashboard-section-head h2{font-size:clamp(21px,2.4vw,28px)}
+.home-metric,.season-stat{position:relative;overflow:hidden}
+.home-metric:after,.season-stat:after{
+ content:"";position:absolute;inset:auto -25px -42px auto;width:110px;height:110px;
+ border:1px solid #c9a45c22;border-radius:50%;box-shadow:0 0 0 14px #c9a45c08,0 0 0 28px #c9a45c05;pointer-events:none
+}
+.home-metric strong,.season-stat strong{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#matchList{align-items:stretch}
+.match-open-details{position:relative;overflow:hidden}
+.match-open-details:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:3px;
+ background:linear-gradient(180deg,var(--gold-bright),#8d6c38 70%,transparent);
+ opacity:.8
+}
+.match-open-details .score{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.match-open-details .match{align-items:center}
+.match-open-details .match img{object-fit:contain}
+.match-tools{background:linear-gradient(145deg,#17263a,#0d1826)}
+.matches-aside .card{border-color:#3a4b60}
+.stadium,.plan-card,.ground-history,.passport-badge,.ticket-asset{
+ border:1px solid var(--stroke);border-radius:15px;
+ background:linear-gradient(145deg,#17263a,#101a28);
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+.stadium:hover,.plan-card:hover,.ticket-asset:hover{transform:translateY(-2px);border-color:#a88b58;box-shadow:0 12px 25px #0004}
+.destination-card{position:relative;overflow:hidden}
+.destination-card:before{
+ content:"";position:absolute;inset:auto -25px -45px auto;width:130px;height:130px;
+ border:1px solid #c9a45c35;border-radius:50%;box-shadow:0 0 0 17px #c9a45c0a,0 0 0 34px #c9a45c06;pointer-events:none
+}
+.destination-card b{position:relative}
+.passport-badge{background:linear-gradient(145deg,#1a2a3c,#111b29)}
+.passport-badge:not(.locked){border-color:#927748;box-shadow:inset 0 0 24px #c9a45c0d}
+.memory-photo-card{overflow:hidden}
+.memory-photo-card img{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+.memory-photo-card:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.memory-photo-card .memory-caption{background:linear-gradient(180deg,transparent,#08111feF)}
+.team-profile{background:linear-gradient(130deg,#1b3047,#111c2a 72%,#2a2419)}
+#favoriteTeamProfile{border:1px solid #a88b584d;box-shadow:var(--shadow-card)}
+.more-grid>button{background:linear-gradient(145deg,#1a2a3d,#101a28)!important;border:1px solid var(--stroke)!important}
+.more-grid>button:hover{border-color:var(--gold)!important;transform:translateY(-3px);box-shadow:var(--shadow-card),var(--shadow-gold)}
+.modalbox{border:1px solid #8e744b;border-radius:22px;box-shadow:0 28px 80px #000b;background:linear-gradient(155deg,#17263a,#0c1624)}
+.auth-box{border:1px solid #8e744b55;box-shadow:0 24px 70px #0008}
+.ticket-assets,.ticket-upload-panel{background:linear-gradient(145deg,#17263a,#101a28)}
+.empty{border:1px dashed #786746;border-radius:16px}
+hr,.divider{border-color:var(--stroke)}
+@media(max-width:760px){
+ main .page{animation-duration:.25s}
+ .card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,
+ .memory-photo-card,.stat-tile,.home-metric,.season-summary,.team-profile,
+ .match-open-details{border-radius:16px}
+ .page-heading{padding-bottom:8px}
+ .dashboard-section-head{margin-top:28px}
+ #matchList{gap:11px}
+ .match-open-details{padding:16px!important}
+ input,select,textarea{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
