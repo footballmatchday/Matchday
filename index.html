@@ -836,7 +836,7 @@ function renderTeamHistorySources(){
  if(!query){host.innerHTML='<span class="muted">Escribe un equipo para preparar las búsquedas complementarias.</span>';return;}
  const q='"'+query+'"';
  const sources=[
-  ['BeSoccer · resultados','site:es.besoccer.com '+q+' resultados'],
+  ['Buscar en BeSoccer','site:es.besoccer.com '+q+' fútbol resultados partidos'],
   ['FotMob · resultados','site:fotmob.com '+q+' matches'],
   ['WanaFutbol · regional y base','site:wanafutbol.com/equipo '+q],
   ['Futbuteo · fútbol territorial','site:futbuteo.com '+q],
@@ -894,7 +894,13 @@ async function selectHistoryTeam(index){
 }
 function renderHistoryEvents(){
  const host=$('teamHistoryResults');if(!host)return;
- if(!teamHistoryEvents.length){host.innerHTML='<div class="empty">La fuente no ha devuelto resultados disputados para este equipo. Puede que todavía no tenga cobertura de su competición.</div>';return;}
+ if(!teamHistoryEvents.length){
+  const team=selectedHistoryTeam?.name||$('teamHistoryQuery')?.value.trim()||'';
+  const query='site:es.besoccer.com '+team+' fútbol resultados partidos';
+  const searchUrl='https://www.google.com/search?q='+encodeURIComponent(query);
+  host.innerHTML='<div class="empty">MATCHDAY no ha encontrado resultados de este equipo en sus fuentes automáticas. Puedes consultar los partidos publicados en BeSoccer y añadir el encuentro a tu colección desde «Añadir partido».</div><div class="actions"><a class="button" style="display:inline-flex;align-items:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="'+esc(searchUrl)+'">Buscar '+esc(team)+' en BeSoccer ↗</a></div>';
+  return;
+ }
  host.innerHTML=teamHistoryEvents.map((e,index)=>{
   const details=[e.strLeague,e.strVenue,e.strCity,e.strCountry].filter(Boolean).map(esc).join(' · ');
   return '<article class="team-history-match"><div class="history-meta">'+esc(e.dateEvent||'Fecha no disponible')+(details?' · '+details:'')+'</div><div class="history-score"><span>'+esc(e.strHomeTeam)+'</span><strong>'+esc(e.intHomeScore)+' – '+esc(e.intAwayScore)+'</strong><span>'+esc(e.strAwayTeam)+'</span></div><div class="history-meta">'+esc(e.strLeague||'Competición no indicada')+' · Fuente: TheSportsDB</div><div class="actions"><button type="button" onclick="addHistoryMatch('+index+')">＋ Añadir a mi colección</button></div></article>';
