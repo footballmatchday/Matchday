@@ -404,7 +404,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
 </section>
 <section class="page" id="categories">
- <div class="page-heading"><div><div class="eyebrow">FÚTBOL INTERNACIONAL</div><h1>Catálogo de ligas</h1><p class="muted">Consulta los países admitidos por la base de datos internacional de MATCHDAY. Al entrar en cada país se cargarán sus ligas disponibles y, en España, también las categorías configuradas en la aplicación.</p></div></div>
+ <div class="page-heading"><div><div class="eyebrow">FÚTBOL INTERNACIONAL</div><h1>Catálogo de ligas</h1><p class="muted">Solo aparecerán países para los que MATCHDAY encuentre al menos una liga de fútbol disponible. Entra en un país para ver sus competiciones.</p></div></div>
  <div class="stat-strip" id="leagueCatalogStats"><div class="stat-tile"><strong>—</strong><span>PAÍSES</span></div><div class="stat-tile"><strong>—</strong><span>LIGAS</span></div><div class="stat-tile"><strong>—</strong><span>GRUPOS ESPAÑOLES</span></div><div class="stat-tile"><strong>—</strong><span>FUENTE</span></div></div>
  <div class="team-history-search">
   <label for="leagueCatalogSearch">Buscar país o competición</label>
@@ -416,7 +416,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
   <div class="toolbar"><button class="secondary" type="button" onclick="showLeagueCatalogCountries()">← Todos los países</button><span class="eyebrow" id="leagueCatalogCountryTitle"></span></div>
   <div id="leagueCatalogLeagues" class="league-catalog-grid"></div>
  </div>
- <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">Los países y sus ligas se consultan en TheSportsDB, la misma base de datos internacional que utiliza MATCHDAY. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación configurados en el buscador. Que una competición aparezca aquí no significa que todos sus equipos o resultados tengan cobertura automática.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
+ <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba las ligas de fútbol país por país y oculta los países sin competiciones disponibles. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación configurados en el buscador.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
 </section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
 <button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
@@ -688,30 +688,57 @@ const spanishConfiguredLeagues=[
 function leagueCountryName(row){return String(row?.name_en||row?.strCountry||row?.name||row||'').trim();}
 function renderLeagueCatalog(){
  const stats=$('leagueCatalogStats');
- if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES DISPONIBLES'],[leagueCatalogSelected?(leagueCatalogLeaguesByCountry.get(leagueCatalogSelected)?.length||'…'):'Por país','LIGAS'],['25','GRUPOS ESPAÑOLES'],['TheSportsDB','FUENTE']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
+ if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES CON LIGAS'],[leagueCatalogSelected?(leagueCatalogLeaguesByCountry.get(leagueCatalogSelected)?.length||'…'):'Por país','COMPETICIONES'],['25','GRUPOS ESPAÑOLES'],['TheSportsDB','FUENTE']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
  const host=$('leagueCatalogCountries');if(!host)return;
  const q=String($('leagueCatalogSearch')?.value||'').trim().toLocaleLowerCase();
  const filtered=leagueCatalogCountries.filter(country=>!q||country.toLocaleLowerCase().includes(q));
- host.innerHTML=filtered.length?filtered.map(country=>'<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">Ver ligas →</span></button>').join(''):'<div class="empty">No se han encontrado países.</div>';
+ host.innerHTML=filtered.length?filtered.map(country=>'<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">Ver ligas →</span></button>').join(''):'<div class="empty">No hay países con ligas disponibles que coincidan con la búsqueda.</div>';
+}
+async function fetchCatalogLeagues(country){
+ const params=new URLSearchParams({c:country,s:'Soccer'});
+ const response=await fetch('https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?'+params.toString(),{headers:{Accept:'application/json'}});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ const payload=await response.json();
+ const raw=Array.isArray(payload.countries)?payload.countries:Array.isArray(payload.leagues)?payload.leagues:Array.isArray(payload.league)?payload.league:[];
+ return raw.map(row=>({name:String(row.strLeague||row.name||'').trim(),source:'TheSportsDB'})).filter(row=>row.name);
 }
 async function loadLeagueCatalog(){
  if(leagueCatalogLoading||leagueCatalogLoaded)return;
  leagueCatalogLoading=true;
  const status=$('leagueCatalogStatus');
- if(status)status.textContent='Consultando los países disponibles…';
+ if(status)status.textContent='Comprobando qué países tienen ligas de fútbol disponibles…';
  try{
   const response=await fetch('https://www.thesportsdb.com/api/v1/json/123/all_countries.php',{headers:{Accept:'application/json'}});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const payload=await response.json();
-  const raw=Array.isArray(payload.countries)?payload.countries:[];
-  leagueCatalogCountries=[...new Set(raw.map(leagueCountryName).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
-  if(!leagueCatalogCountries.some(x=>/^(spain|españa)$/i.test(x)))leagueCatalogCountries.push('Spain');
-  leagueCatalogCountries.sort((a,b)=>a.localeCompare(b,'es'));
+  const countries=[...new Set((Array.isArray(payload.countries)?payload.countries:[]).map(leagueCountryName).filter(Boolean))];
+  const available=[];
+  for(let i=0;i<countries.length;i+=5){
+   const batch=countries.slice(i,i+5);
+   const results=await Promise.all(batch.map(async country=>{
+    try{return {country,leagues:await fetchCatalogLeagues(country)};}catch(error){return {country,leagues:[],failed:true};}
+   }));
+   results.forEach(result=>{
+    if(result.leagues.length||/^(spain|españa)$/i.test(result.country)){
+     const leagues=result.leagues.slice();
+     if(/^(spain|españa)$/i.test(result.country)){
+      spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>leagues.push({name:league.name+' · '+group,source:'MATCHDAY'})));
+     }
+     const seen=new Set();
+     const unique=leagues.filter(row=>{const key=row.name.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+     const displayCountry=/^(spain|españa)$/i.test(result.country)?'España':result.country;
+     leagueCatalogLeaguesByCountry.set(displayCountry,unique);
+     available.push(displayCountry);
+    }
+   });
+   if(status)status.textContent='Comprobando países… '+Math.min(i+5,countries.length)+' de '+countries.length;
+  }
+  leagueCatalogCountries=[...new Set(available)].sort((a,b)=>a.localeCompare(b,'es'));
   leagueCatalogLoaded=true;
   renderLeagueCatalog();
-  if(status)status.textContent=leagueCatalogCountries.length?'Países disponibles en TheSportsDB. Selecciona uno para consultar sus ligas.':'No se han encontrado países.';
+  if(status)status.textContent=leagueCatalogCountries.length?'Solo se muestran países con al menos una liga de fútbol disponible en MATCHDAY.':'No se han encontrado países con ligas disponibles.';
  }catch(error){
-  if(status)status.textContent='No se ha podido cargar la lista de países. Comprueba tu conexión e inténtalo de nuevo.';
+  if(status)status.textContent='No se ha podido comprobar la disponibilidad de ligas. Comprueba tu conexión e inténtalo de nuevo.';
   renderLeagueCatalog();
  }finally{leagueCatalogLoading=false;}
 }
@@ -720,31 +747,10 @@ async function openLeagueCatalogCountry(country){
  leagueCatalogSelected=country;
  $('leagueCatalogCountries').hidden=true;
  $('leagueCatalogCountryView').hidden=false;
- $('leagueCatalogCountryTitle').textContent='🌍 '+country;
- $('leagueCatalogLeagues').innerHTML='<div class="empty">Cargando las ligas de '+esc(country)+'…</div>';
+ const leagues=leagueCatalogLeaguesByCountry.get(country)||[];
+ $('leagueCatalogCountryTitle').textContent='🌍 '+country+' · '+leagues.length+' competiciones';
+ $('leagueCatalogLeagues').innerHTML=leagues.length?leagues.map(row=>'<article class="league-catalog-league"><b>🏆 '+esc(row.name)+'</b><span class="badge">'+(row.source==='MATCHDAY'?'Grupo configurado':'Disponible en MATCHDAY')+'</span></article>').join(''):'<div class="empty">No hay ligas disponibles para este país.</div>';
  renderLeagueCatalog();
- try{
-  let leagues=leagueCatalogLeaguesByCountry.get(country);
-  if(!leagues){
-   const params=new URLSearchParams({c:country,s:'Soccer'});
-   const response=await fetch('https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?'+params.toString(),{headers:{Accept:'application/json'}});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   const payload=await response.json();
-   const raw=Array.isArray(payload.countries)?payload.countries:Array.isArray(payload.leagues)?payload.leagues:Array.isArray(payload.league)?payload.league:[];
-   leagues=raw.map(row=>({name:String(row.strLeague||row.name||'').trim(),source:'TheSportsDB'})).filter(row=>row.name);
-   if(/^(spain|españa)$/i.test(country)){
-    spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>leagues.push({name:league.name+' · '+group,source:'MATCHDAY'})));
-   }
-   const seen=new Set();
-   leagues=leagues.filter(row=>{const key=row.name.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>a.name.localeCompare(b.name,'es'));
-   leagueCatalogLeaguesByCountry.set(country,leagues);
-  }
-  $('leagueCatalogCountryTitle').textContent='🌍 '+country+' · '+leagues.length+' competiciones';
-  $('leagueCatalogLeagues').innerHTML=leagues.length?leagues.map(row=>'<article class="league-catalog-league"><b>🏆 '+esc(row.name)+'</b><span class="badge">'+(row.source==='MATCHDAY'?'Grupo configurado':'En TheSportsDB')+'</span></article>').join(''):'<div class="empty">TheSportsDB no ha devuelto ligas de fútbol para este país.</div>';
-  renderLeagueCatalog();
- }catch(error){
-  $('leagueCatalogLeagues').innerHTML='<div class="empty">No se han podido cargar las ligas de este país. Inténtalo de nuevo más tarde.</div>';
- }
 }
 function showLeagueCatalogCountries(){
  leagueCatalogSelected='';
