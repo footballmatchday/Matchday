@@ -1703,6 +1703,88 @@ nav button{padding:10px 8px!important}
  }
 }
 
+
+/* Evitar que cualquier texto roce los contornos de tarjetas y elementos */
+#home .dashboard-feature,
+#home .dashboard-shortcut,
+#matchList .match-card-v2,
+#matchList .match-card-top,
+#matchList .match-card-bottom,
+#matchList .match-score-v2,
+#favoriteTeamProfile,
+#favoriteTeamProfile>.section-note,
+#stadiums #stadiumList .stadium,
+#stadiums .stadium-panel,
+#passport .passport-ground,
+#passport .passport-badge,
+#passport .destination-card,
+#passport .passport-timeline .achievement,
+#collection .memory-photo-card,
+#collection .memory-note,
+#collection .ticket-asset,
+.match-search-panel,
+.match-reminder-panel,
+.ticket-upload-panel,
+.plan-card,
+.trip-planner,
+.trip-summary,
+.journey-entry,
+.explore-feature,
+.challenge-card,
+.more-grid>button,
+.modalbox,
+.empty{
+ padding:20px!important;
+}
+#matchList .match-card-top{padding:10px 14px 14px!important}
+#matchList .match-card-bottom{padding:14px!important}
+#matchList .match-score-v2{padding:13px 15px!important}
+#favoriteTeamProfile>.section-note{padding:14px 18px!important}
+.journey-entry{gap:18px!important}
+.journey-entry-main{padding:2px 4px!important}
+[class*="badge"],[class*="tag"],[class*="chip"],[class*="pill"],
+.match-card-fav,.match-card-tags span,.journey-tags span,
+.ground-teams span,.badge{
+ padding:6px 11px!important;
+ line-height:1.45!important;
+}
+.match-card-actions,.match-card-tags,.journey-tags{
+ gap:10px!important;
+}
+.match-card-actions{padding:12px 4px 4px!important}
+.match-card-actions .actions{gap:8px!important}
+.match-card-v2 h3,.dashboard-feature h3,.dashboard-shortcut h3,
+.explore-feature b,.challenge-title-row{
+ line-height:1.45!important;
+}
+.match-card-v2 p,.dashboard-feature p,.dashboard-shortcut p,
+.explore-feature small,.challenge-content p{
+ line-height:1.65!important;
+}
+.match-card-v2 > * + *,.dashboard-feature > * + *,
+.dashboard-shortcut > * + *,.passport-ground > * + *,
+.destination-card > * + *,.ticket-asset > * + *,
+.memory-note > * + *,.match-search-panel > * + *,
+.match-reminder-panel > * + *,.plan-card > * + *{
+ margin-top:12px;
+}
+@media(max-width:760px){
+ #home .dashboard-feature,#home .dashboard-shortcut,
+ #matchList .match-card-v2,#favoriteTeamProfile,
+ #stadiums #stadiumList .stadium,#stadiums .stadium-panel,
+ #passport .passport-ground,#passport .passport-badge,
+ #passport .destination-card,#collection .memory-note,
+ #collection .ticket-asset,.match-search-panel,
+ .match-reminder-panel,.ticket-upload-panel,.plan-card,
+ .trip-planner,.trip-summary,.journey-entry,.explore-feature,
+ .challenge-card,.more-grid>button,.modalbox,.empty{
+  padding:16px!important;
+ }
+ [class*="badge"],[class*="tag"],[class*="chip"],[class*="pill"],
+ .match-card-fav,.match-card-tags span,.journey-tags span,
+ .ground-teams span,.badge{padding:6px 9px!important}
+}
+
 </style>
 </head>
 <body>
