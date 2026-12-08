@@ -265,6 +265,12 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 #matchDetailsPage #matchDetailStatsPane img.photo{display:block!important;width:auto!important;height:auto!important;max-width:100px!important;max-height:75px!important;object-fit:contain!important;border-radius:8px!important;margin-top:8px!important}
 
 .team-pick-results{display:none;position:relative;z-index:8;margin-top:5px;border:1px solid var(--line);border-radius:12px;background:#0b1727;overflow:hidden;max-height:220px;overflow-y:auto}.team-pick-results.open{display:block}.team-pick-option{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;background:transparent;color:var(--txt);border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left}.team-pick-option img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}.team-pick-option small{display:block;color:var(--muted);font-weight:400}.team-pick-preview{display:flex;align-items:center;gap:8px;min-height:20px;margin-top:5px;color:var(--muted);font-size:11px}.team-pick-preview img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+/* MATCHDAY — selector de equipo favorito */
+.favorite-team-result{display:flex;width:100%;align-items:center;gap:12px;margin:8px 0;padding:10px 12px;text-align:left;background:#0d1929;border:1px solid var(--line);color:var(--txt)}
+.favorite-team-result img,.favorite-team-result .initial{width:42px;height:42px;object-fit:contain;flex:none;border-radius:10px;background:#fff;padding:3px}
+.favorite-team-result span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.favorite-team-result small{font-size:11px;color:var(--muted);font-weight:400}
+.favorite-team-result strong{color:var(--green);font-size:11px;white-space:nowrap}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -516,9 +522,9 @@ async function activateSession(user){
   const cached=localStorage.getItem(KEY);
   if(cached){
    const parsed=JSON.parse(cached);
-   data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[],favoriteTeam:Object.prototype.hasOwnProperty.call(parsed,'favoriteTeam')?String(parsed.favoriteTeam||''):String(user.user_metadata?.favorite_team||''),deletedMatches:Array.isArray(parsed.deletedMatches)?parsed.deletedMatches.map(String):[],deletedPlans:Array.isArray(parsed.deletedPlans)?parsed.deletedPlans.map(String):[]};
+   data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[],favoriteTeam:Object.prototype.hasOwnProperty.call(parsed,'favoriteTeam')?String(parsed.favoriteTeam||''):String(user.user_metadata?.favorite_team||''),favoriteTeamCategory:String(parsed.favoriteTeamCategory||user.user_metadata?.favorite_team_category||''),favoriteTeamCrest:String(parsed.favoriteTeamCrest||user.user_metadata?.favorite_team_crest||''),deletedMatches:Array.isArray(parsed.deletedMatches)?parsed.deletedMatches.map(String):[],deletedPlans:Array.isArray(parsed.deletedPlans)?parsed.deletedPlans.map(String):[]};
    hasLocal=true;
-  }else data={matches:[],plans:[],favoriteTeam:String(user.user_metadata?.favorite_team||''),deletedMatches:[],deletedPlans:[]};
+  }else data={matches:[],plans:[],favoriteTeam:String(user.user_metadata?.favorite_team||''),favoriteTeamCategory:String(user.user_metadata?.favorite_team_category||''),favoriteTeamCrest:String(user.user_metadata?.favorite_team_crest||''),deletedMatches:[],deletedPlans:[]};
  }catch(e){console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
  // Si aún queda una copia antigua en la clave compartida, ofrecerla sin borrarla.
  if(!hasLocal){
@@ -1308,6 +1314,27 @@ function renderFavoriteTeam(){
  const teams={};(data.matches||[]).forEach(m=>[m.homeTeam,m.awayTeam].forEach(t=>{const name=String(t||'').trim();if(name)teams[name]=(teams[name]||0)+1}));
  const suggestions=Object.keys(teams).sort((a,b)=>a.localeCompare(b,'es'));
  $('favoriteTeamSuggestions').innerHTML=suggestions.length?`<div class="muted" style="font-size:12px;margin-bottom:8px">O elegir uno de tus equipos registrados:</div><div class="toolbar">${suggestions.map(t=>`<button type="button" class="secondary" data-team="${esc(t)}" onclick="chooseFavoriteTeam(this.dataset.team)">${esc(t)}</button>`).join('')}</div>`:'';
+}
+async function searchFavoriteTeams(){
+ const query=$('favoriteTeamSearch').value.trim(),status=$('favoriteTeamSearchStatus'),button=$('favoriteTeamSearchBtn'),host=$('favoriteTeamSearchResults');
+ if(query.length<2){status.textContent='Escribe al menos dos letras para buscar.';return;}
+ button.disabled=true;button.textContent='Buscando…';status.textContent='Buscando equipos…';host.innerHTML='';favoriteTeamSearchResults=[];
+ try{
+  const terms=teamSearchTerms(query);
+  const responses=await Promise.allSettled(terms.map(term=>fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term))));
+  const found=[];for(const response of responses){if(response.status==='fulfilled')found.push(...apiRows(response.value,['teams','team']));}
+  const seen=new Set();
+  favoriteTeamSearchResults=found.map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport))).filter(t=>{const key=t.id||normalizeTeamSearchText(t.name);if(seen.has(key))return false;seen.add(key);return true;}).slice(0,16);
+  host.innerHTML=favoriteTeamSearchResults.length?favoriteTeamSearchResults.map((t,i)=>'<button type="button" class="secondary favorite-team-result" data-index="'+i+'" onclick="selectFavoriteTeamResult(this.dataset.index)">'+(t.badge?'<img src="'+esc(t.badge)+'" alt="" loading="lazy">':'<span class="initial">⚽</span>')+'<span><b>'+esc(t.name)+'</b><small>'+esc([t.country,t.league].filter(Boolean).join(' · ')||'Competición no indicada')+'</small></span><strong>Elegir</strong></button>').join(''):'<div class="empty">No he encontrado ese equipo. Prueba con otro nombre o introdúcelo manualmente.</div>';
+  status.textContent=favoriteTeamSearchResults.length?'Selecciona el equipo correcto entre los resultados.':'Sin resultados para esa búsqueda.';
+ }catch(error){status.textContent='No se pudo consultar la base de datos. Puedes introducir el equipo manualmente.';}
+ finally{button.disabled=false;button.textContent='Buscar';}
+}
+function selectFavoriteTeamResult(index){
+ const team=favoriteTeamSearchResults[Number(index)];if(!team)return;
+ data.favoriteTeam=team.name;data.favoriteTeamCategory=team.league||'';data.favoriteTeamCrest=team.badge||'';
+ $('favoriteTeamInput').value=team.name;$('favoriteTeamCategoryInput').value=team.league||'';
+ saveFavoriteTeam();
 }
 async function saveFavoriteTeam(){const name=$('favoriteTeamInput').value.trim();if(!name){alert('Escribe el nombre de tu equipo favorito.');return;}data.favoriteTeam=name;save();if(currentUser){const {error}=await supabaseClient.auth.updateUser({data:{favorite_team:name}});if(error){setAuthMessage('Equipo guardado en este móvil, pero no se pudo sincronizar en tu cuenta.');return;}setAuthMessage('Tu equipo favorito está guardado en tu cuenta.');}showPage('home');}
 async function clearFavoriteTeam(){data.favoriteTeam='';save();if(currentUser){const {error}=await supabaseClient.auth.updateUser({data:{favorite_team:''}});if(error)setAuthMessage('Se quitó en este móvil, pero no se pudo sincronizar en tu cuenta.');}renderFavoriteTeam();}
