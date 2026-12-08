@@ -1872,6 +1872,209 @@ button:not(.secondary):not(.danger),.btn{background:var(--accent)!important;colo
 .badge{background:var(--accent-soft)!important}
 .settings-toggle input{accent-color:var(--accent)!important}
 
+
+/* MATCHDAY — nueva identidad editorial deportiva */
+:root{
+ --md-ink:#08120f;
+ --md-paper:#e8eee8;
+ --md-lime:#b9ed55;
+ --md-muted:#829087;
+ --md-edge:color-mix(in srgb,var(--txt) 13%,transparent);
+ --md-panel:color-mix(in srgb,var(--panel) 88%,#0b1510);
+ --md-radius:12px;
+}
+html,body{font-family:Inter,"Aptos", "Segoe UI",system-ui,sans-serif}
+body{
+ background:var(--bg)!important;
+ background-image:linear-gradient(180deg,color-mix(in srgb,var(--green) 4%,transparent),transparent 460px)!important;
+ letter-spacing:-.012em;
+}
+header{
+ min-height:82px;padding:17px max(22px,calc((100vw - 1240px)/2))!important;
+ background:var(--bg)!important;border-bottom:1px solid var(--md-edge)!important;
+ backdrop-filter:none!important;
+}
+.brand{font-size:27px!important;font-weight:1000;letter-spacing:-.075em!important;line-height:1}
+.brand span{color:var(--green)!important}
+.brand small{font-size:9px!important;letter-spacing:.12em}
+.sub{margin-top:7px;font-size:9px!important;letter-spacing:.22em!important;font-weight:800}
+header>div:last-child{gap:10px!important}
+header button{min-height:42px;border-radius:8px!important;padding:10px 15px!important;font-size:12px}
+nav{
+ max-width:1240px;margin:0 auto;padding:13px 22px 15px!important;
+ gap:6px!important;border:0!important;background:transparent!important;
+}
+nav button{
+ position:relative;border:0!important;border-radius:7px!important;
+ padding:11px 17px!important;color:var(--muted)!important;
+ font-size:12px!important;font-weight:850!important;letter-spacing:.015em;
+ background:transparent!important;transition:background .18s,color .18s!important;
+}
+nav button.active{
+ color:var(--bg)!important;background:var(--green)!important;
+ border-color:transparent!important;box-shadow:none!important;
+}
+main{max-width:1240px!important;padding:28px 22px 86px!important}
+.page-heading{margin:0 0 34px!important;padding:0 0 19px!important;border-bottom:1px solid var(--md-edge)}
+.page-heading:after{display:none!important}
+.page-heading .eyebrow,.eyebrow{
+ color:var(--green)!important;font-size:10px!important;letter-spacing:.19em!important;font-weight:900
+}
+.page-heading h1,h1{
+ font-size:clamp(34px,5vw,58px)!important;line-height:.98!important;
+ font-weight:950!important;letter-spacing:-.075em!important;
+}
+.page-heading p{max-width:650px;font-size:14px;line-height:1.65}
+h2{font-size:clamp(20px,2.4vw,27px)!important;font-weight:900!important;letter-spacing:-.055em!important}
+h3{font-weight:850!important;letter-spacing:-.035em!important}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,
+.memory-photo-card,.stat-tile,.home-metric,.season-summary,.team-profile,
+.match-open-details,.ticket-upload-panel,.match-reminder-panel{
+ background:var(--md-panel)!important;border:1px solid var(--md-edge)!important;
+ border-radius:var(--md-radius)!important;box-shadow:none!important;
+}
+.card:hover,.stadium-panel:hover,.plan-group:hover,.destination-card:hover,
+.memory-note:hover,.stat-tile:hover,.home-metric:hover,.match-open-details:hover{
+ border-color:color-mix(in srgb,var(--green) 50%,var(--md-edge))!important;
+ box-shadow:none!important;transform:translateY(-2px)
+}
+button,.btn{border-radius:8px!important;font-weight:850!important;letter-spacing:-.01em}
+button:not(.secondary):not(.danger),.btn:not(.secondary){
+ background:var(--green)!important;color:var(--bg)!important;box-shadow:none!important
+}
+button.secondary{background:transparent!important;border:1px solid var(--md-edge)!important;color:var(--txt)!important}
+button.danger{border-radius:8px!important}
+input,select,textarea{
+ border-radius:8px!important;background:color-mix(in srgb,var(--bg) 82%,var(--panel))!important;
+ border:1px solid var(--md-edge)!important;box-shadow:none!important
+}
+input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent)!important}
+label{font-size:11px!important;font-weight:800!important;letter-spacing:.025em}
+.dashboard-topline{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ margin:4px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--md-edge)
+}
+.dashboard-kicker{font-size:10px!important;font-weight:950!important;letter-spacing:.19em!important}
+.dashboard-live{font-size:9px!important;letter-spacing:.12em!important;color:var(--muted)!important}
+.dashboard-live>span{background:var(--green)!important;box-shadow:none!important}
+.premium-dashboard-hero{
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)!important;
+ min-height:365px!important;padding:clamp(28px,5vw,62px)!important;
+ border:0!important;border-radius:14px!important;
+ background:linear-gradient(112deg,#111f19 0%,#172b20 62%,#263d2b 100%)!important;
+ box-shadow:none!important;position:relative
+}
+.dashboard-hero-copy{position:relative;z-index:2;max-width:660px}
+.dashboard-hero-copy .eyebrow{color:#b9ed55!important}
+.dashboard-hero-copy h1{
+ max-width:680px;font-size:clamp(43px,6.6vw,78px)!important;
+ line-height:.91!important;letter-spacing:-.085em!important;color:#f0f4ed!important;
+ margin:18px 0 17px!important
+}
+.dashboard-hero-copy h1 em{color:#b9ed55!important;font-style:normal}
+.dashboard-hero-copy p{max-width:440px;color:#b8c5ba!important;font-size:15px;line-height:1.65}
+.home-hero-actions{gap:9px!important;margin-top:27px!important}
+.home-hero-actions button{min-height:46px;padding:12px 17px!important}
+.dashboard-hero-art{min-height:260px;opacity:.92}
+.dashboard-pitch{border:1px solid #b9ed5580!important;background:linear-gradient(90deg,#b9ed550b 49.5%,#b9ed5550 50%,#b9ed550b 50.5%)!important;box-shadow:none!important}
+.dashboard-pitch:before,.dashboard-pitch:after{border-color:#b9ed5570!important}
+.dashboard-pitch .pitch-circle{border-color:#b9ed5570!important}
+.dashboard-orbit{border-color:#b9ed5520!important;box-shadow:none!important}
+.dashboard-star{color:#b9ed55!important}
+.dashboard-art-caption{color:#d8e6d6!important;font-weight:900!important;letter-spacing:.16em!important}
+.dashboard-section-head,.section-head{
+ display:flex;align-items:end;justify-content:space-between;gap:15px;
+ margin:38px 0 16px!important;padding-bottom:12px;border-bottom:1px solid var(--md-edge)
+}
+.dashboard-section-head h2{margin:5px 0 0!important}
+.dashboard-section-note,.section-note{font-size:10px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.dashboard-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:15px 0 24px!important}
+.dashboard-metrics .home-metric{
+ min-height:120px!important;align-items:flex-start!important;text-align:left!important;
+ padding:20px!important;border-radius:10px!important;position:relative
+}
+.home-metric:after,.season-stat:after{display:none!important}
+.home-metric .metric-label{font-size:10px!important;letter-spacing:.1em;text-transform:uppercase;font-weight:850}
+.home-metric strong{font-size:clamp(30px,4vw,43px)!important;letter-spacing:-.07em!important;margin-top:12px!important}
+.season-summary{padding:clamp(19px,3vw,30px)!important}
+.season-summary-heading{align-items:center!important}
+.season-stat{border-radius:8px!important;background:color-mix(in srgb,var(--bg) 72%,var(--panel))!important}
+.season-stat strong{font-size:32px!important}
+.section-experience{
+ min-height:145px!important;padding:25px 28px!important;margin:20px 0 28px!important;
+ border:1px solid var(--md-edge)!important;border-left:4px solid var(--green)!important;
+ border-radius:10px!important;background:var(--md-panel)!important;box-shadow:none!important
+}
+.section-experience b{font-size:clamp(19px,2.5vw,26px)!important;letter-spacing:-.045em}
+.section-experience p{font-size:12px!important;line-height:1.6}
+.experience-index{font-size:9px!important;letter-spacing:.18em!important;color:var(--green)!important}
+.experience-mark{border:0!important;background:color-mix(in srgb,var(--green) 12%,transparent)!important;color:var(--green)!important;box-shadow:none!important}
+.match-open-details{padding:18px!important;border-radius:10px!important}
+.match-open-details:before{width:4px!important;background:var(--green)!important}
+.match{border:1px solid var(--md-edge)!important;border-radius:8px!important;background:color-mix(in srgb,var(--bg) 65%,var(--panel))!important;padding:13px!important}
+.score{font-size:24px!important;font-weight:950!important;letter-spacing:-.06em}
+.stadium,.plan-card,.ground-history,.passport-badge,.ticket-asset{
+ border:1px solid var(--md-edge)!important;border-radius:9px!important;
+ background:var(--md-panel)!important;box-shadow:none!important
+}
+.stadium:hover,.plan-card:hover,.ticket-asset:hover{transform:translateY(-2px);border-color:var(--green)!important;box-shadow:none!important}
+.destination-card{min-height:190px;border-radius:10px!important;box-shadow:none!important}
+.destination-card:before{display:none!important}
+.explore-feature-grid{gap:10px!important}
+.explore-feature{
+ min-height:112px!important;padding:19px!important;border-radius:10px!important;
+ border:1px solid var(--md-edge)!important;background:var(--md-panel)!important;
+ transition:transform .18s,border-color .18s!important
+}
+.explore-feature:hover{transform:translateY(-3px);border-color:var(--green)!important}
+.explore-feature-icon{background:color-mix(in srgb,var(--green) 12%,transparent)!important;color:var(--green)!important;border-radius:8px!important}
+.explore-feature b{font-size:15px!important;font-weight:900!important}
+.explore-feature small{font-size:11px!important;line-height:1.5}
+#photoGallery{gap:10px!important}
+.memory-photo-card{border-radius:9px!important}
+.memory-photo-card img{height:clamp(150px,19vw,245px)!important}
+.memory-photo-card .memory-caption{padding:14px!important}
+#memoryGallery{gap:10px!important}
+.memory-note{padding:17px!important}
+#map,#passportMap{border-radius:10px!important;border:1px solid var(--md-edge)!important}
+.modalbox{border-radius:13px!important;border:1px solid var(--md-edge)!important;box-shadow:0 24px 70px #0009!important}
+.badge{background:color-mix(in srgb,var(--green) 13%,transparent)!important;color:var(--green)!important;border-radius:5px!important;letter-spacing:.04em}
+.empty{border:1px dashed var(--md-edge)!important;border-radius:10px!important}
+footer{border-top:1px solid var(--md-edge);margin-top:35px}
+@media(max-width:760px){
+ header{min-height:70px;padding:12px 15px!important}
+ .brand{font-size:23px!important}
+ header button{font-size:10px!important;padding:9px 10px!important}
+ nav{
+  position:fixed!important;bottom:0!important;left:0!important;right:0!important;
+  z-index:30!important;max-width:none!important;margin:0!important;
+  padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;
+  background:color-mix(in srgb,var(--bg) 94%,transparent)!important;
+  border-top:1px solid var(--md-edge)!important;backdrop-filter:blur(16px)!important;
+ }
+ nav button{flex:1;padding:11px 4px!important;font-size:10px!important;border-radius:6px!important}
+ main{padding:20px 14px 105px!important}
+ .page-heading{margin-bottom:26px!important}
+ .page-heading h1,h1{font-size:clamp(34px,10vw,47px)!important}
+ .premium-dashboard-hero{grid-template-columns:1fr!important;min-height:0!important;padding:28px 21px 12px!important}
+ .dashboard-hero-copy h1{font-size:clamp(43px,12vw,57px)!important}
+ .dashboard-hero-art{min-height:155px!important;margin-top:5px}
+ .dashboard-metrics{gap:7px!important}
+ .dashboard-metrics .home-metric{min-height:100px!important;padding:12px 10px!important}
+ .dashboard-metrics .home-metric strong{font-size:clamp(25px,7vw,32px)!important;margin-top:9px!important}
+ .dashboard-metrics .metric-label{font-size:8px!important;letter-spacing:.04em}
+ .dashboard-section-head,.section-head{margin:29px 0 13px!important}
+ .dashboard-section-note,.section-note{font-size:9px!important}
+ .section-experience{padding:20px 15px!important;min-height:125px!important}
+ .section-experience b{font-size:20px!important}
+ .explore-feature{min-height:94px!important;padding:14px!important}
+ .match-open-details{padding:14px!important}
+ .memory-photo-card img{height:155px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .card:hover,.stadium-panel:hover,.plan-group:hover,.destination-card:hover,.memory-note:hover,.stat-tile:hover,.home-metric:hover,.match-open-details:hover,.stadium:hover,.plan-card:hover,.ticket-asset:hover,.explore-feature:hover{transform:none!important}
+}
+
 </style>
 </head>
 <body>
