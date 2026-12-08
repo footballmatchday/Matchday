@@ -55,9 +55,10 @@ El código utiliza Supabase para autenticación, base de datos y almacenamiento 
 - Supabase Auth gestiona el registro, el inicio de sesión y la recuperación de contraseña.
 - Las tablas `matches` y `plans` guardan registros asociados a la cuenta.
 - El bucket `matchday-media` guarda archivos asociados al identificador de usuario y al partido.
+- El bucket está configurado como **privado**, admite imágenes y PDF y tiene un límite configurado de 1,5 MB por archivo.
 - Para mostrar archivos privados, la aplicación solicita enlaces firmados con una duración de una hora.
 
-**[PENDIENTE: comprobar en el panel de Supabase la región del proyecto, la ubicación efectiva de los datos, los plazos de conservación, las condiciones contractuales/DPA, las subencargadas y las garantías aplicables a posibles transferencias internacionales.]**
+**Comprobación técnica realizada el 9 de diciembre de 2026:** el proyecto de Supabase está alojado en `eu-central-1` (Frankfurt, Unión Europea). Esta es la región del proyecto; no debe interpretarse como garantía de que todos los servicios auxiliares, subencargadas, registros o transferencias de proveedores externos permanezcan exclusivamente en la UE. **[PENDIENTE: revisar el DPA/Acuerdo de Tratamiento de Datos de Supabase, su lista vigente de subencargadas, las condiciones de retención y las garantías aplicables a transferencias internacionales.]**
 
 ## 5. Servicios externos y conexiones
 
@@ -65,6 +66,7 @@ La versión del código revisada conecta con los siguientes servicios:
 
 - **Supabase** — autenticación, base de datos y almacenamiento de archivos.
 - **TheSportsDB** — consultas de equipos, eventos, competiciones y datos deportivos.
+- **API-Football / API-Sports** — consulta de partidos y detalles deportivos mediante una función de Supabase Edge Functions. La clave de API se mantiene en los secretos del servidor de Supabase y no se incluye en el cliente de la aplicación.
 - **Wikidata** — búsquedas y consultas de información de entidades para completar datos de equipos o lugares.
 - **Wikimedia Commons** — obtención de recursos gráficos mediante sus direcciones públicas de archivos.
 - **OpenStreetMap y Nominatim** — visualización de mapas/teselas y búsqueda de ubicaciones o coordenadas.
@@ -88,7 +90,11 @@ El usuario puede retirar el permiso desde los ajustes del navegador o del dispos
 
 **[PENDIENTE: definir plazos concretos o criterios de conservación para la cuenta, los registros, los archivos y las copias locales.]**
 
-La política definitiva debe explicar qué ocurre cuando el usuario cierra sesión, deja de utilizar la aplicación, solicita borrar su cuenta o elimina un partido o archivo. No debe prometerse la eliminación completa hasta verificar el procedimiento en Supabase y en el almacenamiento local.
+**Situación técnica comprobada:** la aplicación no muestra actualmente una opción de autoservicio para eliminar la cuenta. Las tablas `matches` y `plans` tienen claves foráneas con borrado en cascada respecto a `auth.users`, pero los archivos de Storage requieren un borrado explícito a través de la API de Storage antes de eliminar al usuario de Auth. La documentación de Supabase advierte que no se puede eliminar una cuenta mientras siga siendo propietaria de objetos en Storage. La eliminación de objetos debe realizarse mediante Storage API, no borrando filas directamente por SQL.
+
+Las copias JSON exportadas por el usuario y los datos guardados únicamente en el almacenamiento local del dispositivo no se eliminan por borrar los datos de la cuenta en el servidor; el procedimiento y las instrucciones para esas copias deben explicarse claramente.
+
+Por tanto, **no se debe prometer todavía la eliminación completa de la cuenta desde la aplicación**. Antes de publicar hay que implementar y probar un proceso seguro de solicitud y eliminación que verifique la identidad, borre primero los archivos del usuario, elimine después la cuenta de Auth y explique qué copias locales/exportadas quedan bajo control de la persona usuaria.
 
 ## 8. Derechos de las personas usuarias
 
@@ -98,15 +104,17 @@ Para realizar una consulta o ejercer derechos, se puede escribir a **matchday.ap
 
 También puede presentarse una reclamación ante la Agencia Española de Protección de Datos (AEPD), si la normativa española resulta aplicable: https://www.aepd.es/.
 
-**[PENDIENTE: establecer un procedimiento real para atender solicitudes, incluida la eliminación de cuentas y de archivos asociados.]**
+**[PENDIENTE: establecer y probar un procedimiento real para atender solicitudes, incluida la eliminación de cuentas y de archivos asociados. Actualmente no hay una función de autoservicio para borrar la cuenta.]**
 
 ## 9. Seguridad
 
-MATCHDAY utiliza autenticación y reglas de acceso por usuario en la base de datos. Los archivos almacenados en Supabase se organizan bajo rutas asociadas al usuario y se muestran mediante enlaces firmados temporales.
+MATCHDAY utiliza autenticación y reglas de acceso por usuario en la base de datos. En la comprobación de producción del 9 de diciembre de 2026, las tablas `matches` y `plans` tenían RLS activado con políticas que restringen lectura, inserción, modificación y borrado al `auth.uid()` correspondiente. El bucket privado `matchday-media` tenía políticas de Storage que limitan lectura, inserción, modificación y borrado a la carpeta cuyo primer segmento coincide con el identificador del usuario autenticado.
 
 Ningún sistema puede garantizar seguridad absoluta. Se revisarán las medidas técnicas y organizativas de forma periódica.
 
-**[PENDIENTE: revisar las políticas RLS y Storage en producción, la protección contra contraseñas filtradas, los permisos del bucket y el proceso de respuesta ante incidentes.]**
+**Aviso de seguridad pendiente:** el control de Supabase detecta que la protección contra contraseñas filtradas está desactivada. Debe revisarse y activarse desde los ajustes de seguridad de Auth antes del lanzamiento público.
+
+**[PENDIENTE: revisar el DPA y las medidas contractuales, activar la protección contra contraseñas filtradas, mantener la revisión periódica de RLS/Storage y documentar el proceso de respuesta ante incidentes.]**
 
 ## 10. Cambios en esta política
 
@@ -118,13 +126,15 @@ La política podrá actualizarse para reflejar cambios en las funciones, proveed
 
 - [ ] Completar y validar la identidad legal y los datos de contacto del responsable.
 - [ ] Confirmar país de establecimiento y normativa aplicable.
-- [ ] Revisar región de Supabase, DPA, subencargadas y transferencias internacionales.
-- [ ] Verificar permisos RLS y políticas del bucket Storage en producción.
-- [ ] Definir plazos de conservación y borrado de cuenta/datos/archivos.
+- [x] Confirmar región del proyecto Supabase: `eu-central-1` (Frankfurt, UE).
+- [x] Comprobar RLS de `matches` y `plans` y políticas del bucket privado `matchday-media` en producción.
+- [ ] Revisar DPA, subencargadas y transferencias internacionales de Supabase y de los proveedores externos.
+- [ ] Implementar y probar el borrado seguro de cuenta y archivos; actualmente no existe autoservicio de eliminación.
+- [ ] Definir plazos de conservación y borrado de cuenta/datos/archivos y explicar las copias locales/exportadas.
 - [ ] Establecer un canal y procedimiento para solicitudes RGPD.
 - [ ] Confirmar si existen registros técnicos/logs de proveedores adicionales.
 - [ ] Revisar los avisos de cookies/almacenamiento local y permisos en web y Android.
 - [ ] Comprobar la lista de SDK, permisos y prácticas de datos de la compilación Android.
 - [ ] Revisión jurídica final antes de enlazar la política públicamente.
 
-**Nota de alcance:** este borrador se ha elaborado a partir de la inspección estática del código del repositorio. No equivale a una auditoría de la configuración de producción de Supabase, de los proveedores externos ni de la aplicación Android compilada.
+**Nota de alcance:** este borrador combina inspección estática del código con comprobaciones de solo lectura de la configuración de producción de Supabase realizadas el 9 de diciembre de 2026. No equivale a una auditoría jurídica, contractual, de todos los proveedores externos ni de la aplicación Android compilada.
