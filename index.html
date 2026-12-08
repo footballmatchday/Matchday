@@ -681,20 +681,25 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
  area.addEventListener('pointercancel',reset,{passive:true});
 })();
 
+
 let leagueCatalogCountries=[],leagueCatalogLeaguesByCountry=new Map(),leagueCatalogLoaded=false,leagueCatalogLoading=false,leagueCatalogSelected='';
-const spanishConfiguredLeagues=[
- {name:'Primera Federación',groups:['Grupo 1','Grupo 2']},
- {name:'Segunda Federación',groups:['Grupo 1','Grupo 2','Grupo 3','Grupo 4','Grupo 5']},
- {name:'Tercera Federación',groups:Array.from({length:18},(_,i)=>'Grupo '+(i+1))}
-];
+function spanishDivisionName(name){
+ const n=String(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
+ if(/primera federacion|primera rfef/.test(n))return 'Primera Federación';
+ if(/segunda federacion|segunda rfef/.test(n))return 'Segunda Federación';
+ if(/tercera federacion|tercera rfef/.test(n))return 'Tercera Federación';
+ if(/segunda division|segunda division a|segunda division de espana|laliga 2|la liga 2/.test(n))return 'Segunda División';
+ if(/primera division|la liga|laliga|primera division de espana/.test(n))return 'Primera División';
+ return '';
+}
 function renderLeagueCatalog(){
  const stats=$('leagueCatalogStats');
  const total=leagueCatalogCountries.reduce((n,c)=>n+(leagueCatalogLeaguesByCountry.get(c)||[]).length,0);
- if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES CON LIGAS'],[leagueCatalogSelected?(leagueCatalogLeaguesByCountry.get(leagueCatalogSelected)?.length||0):total,'COMPETICIONES'],['25','GRUPOS ESPAÑOLES'],['TheSportsDB','FUENTE']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
+ if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES CON LIGAS'],[leagueCatalogSelected?(leagueCatalogLeaguesByCountry.get(leagueCatalogSelected)?.length||0):total,'COMPETICIONES'],['TheSportsDB','FUENTE']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
  const host=$('leagueCatalogCountries');if(!host)return;
  const q=String($('leagueCatalogSearch')?.value||'').trim().toLocaleLowerCase();
  const filtered=leagueCatalogCountries.filter(country=>!q||country.toLocaleLowerCase().includes(q));
- host.innerHTML=filtered.length?filtered.map(country=>'<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">Ver ligas →</span></button>').join(''):'<div class="empty">No hay países con ligas que coincidan con la búsqueda.</div>';
+ host.innerHTML=filtered.length?filtered.map(country=>'<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">Ver divisiones →</span></button>').join(''):'<div class="empty">No hay países con ligas que coincidan con la búsqueda.</div>';
 }
 async function loadLeagueCatalog(){
  if(leagueCatalogLoading||leagueCatalogLoaded)return;
@@ -709,7 +714,6 @@ async function loadLeagueCatalog(){
   countries.forEach(row=>{
    const name=String(row.name||'').trim();if(!name)return;
    const leagues=Array.isArray(row.leagues)?row.leagues.map(x=>({name:String(x.name||'').trim(),source:'TheSportsDB'})).filter(x=>x.name):[];
-   if(/^spain$/i.test(name))spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>leagues.push({name:league.name+' · '+group,source:'MATCHDAY'})));
    const seen=new Set();
    const unique=leagues.filter(x=>{const key=x.name.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
    if(unique.length)leagueCatalogLeaguesByCountry.set(/^spain$/i.test(name)?'España':name,unique);
@@ -717,16 +721,36 @@ async function loadLeagueCatalog(){
   leagueCatalogCountries=[...leagueCatalogLeaguesByCountry.keys()].sort((a,b)=>a.localeCompare(b,'es'));
   leagueCatalogLoaded=true;renderLeagueCatalog();
   const generated=payload.generatedAt?new Date(payload.generatedAt).toLocaleDateString('es-ES'):'fecha no indicada';
-  if(status)status.textContent=leagueCatalogCountries.length?'Catálogo precargado · '+leagueCatalogCountries.length+' países · actualizado '+generated+'.':'El catálogo todavía no tiene datos publicados. Vuelve a intentarlo más tarde.';
+  if(status)status.textContent=leagueCatalogCountries.length?'Catálogo precargado · '+leagueCatalogCountries.length+' países · actualizado '+generated+'.':'La recopilación inicial todavía no ha publicado resultados. Vuelve a entrar cuando termine.';
  }catch(error){if(status)status.textContent='No se ha podido abrir el catálogo precargado. Comprueba tu conexión e inténtalo de nuevo.';}
  finally{leagueCatalogLoading=false;}
 }
 function filterLeagueCatalog(){renderLeagueCatalog();}
+
 function openLeagueCatalogCountry(country){
- leagueCatalogSelected=country;$('leagueCatalogCountries').hidden=true;$('leagueCatalogCountryView').hidden=false;
+ leagueCatalogSelected=country;
+ $('leagueCatalogCountries').hidden=true;
+ $('leagueCatalogCountryView').hidden=false;
  const leagues=leagueCatalogLeaguesByCountry.get(country)||[];
- $('leagueCatalogCountryTitle').textContent='🌍 '+country+' · '+leagues.length+' competiciones';
- $('leagueCatalogLeagues').innerHTML=leagues.length?leagues.map(row=>'<article class="league-catalog-league"><b>🏆 '+esc(row.name)+'</b><span class="badge">'+(row.source==='MATCHDAY'?'Grupo configurado':'Disponible en MATCHDAY')+'</span></article>').join(''):'<div class="empty">No hay ligas disponibles para este país.</div>';
+ const spanish=/^españa$/i.test(country);
+ const groups=new Map();
+ leagues.forEach(row=>{
+  const division=spanish?spanishDivisionName(row.name):'';
+  const label=division||row.name;
+  if(!groups.has(label))groups.set(label,[]);
+  groups.get(label).push(row);
+ });
+ const priority=['Primera División','Segunda División','Primera Federación','Segunda Federación','Tercera Federación'];
+ const labels=[...groups.keys()].sort((a,b)=>{
+  if(spanish){const ai=priority.indexOf(a),bi=priority.indexOf(b);if(ai>=0||bi>=0)return (ai<0?99:ai)-(bi<0?99:bi);}
+  return a.localeCompare(b,'es');
+ });
+ $('leagueCatalogCountryTitle').textContent='🌍 '+country+' · '+labels.length+' divisiones';
+ $('leagueCatalogLeagues').innerHTML=labels.length?labels.map(label=>{
+  const entries=groups.get(label);
+  const title=spanish?label:label;
+  return '<article class="league-catalog-league"><div><b>🏆 '+esc(title)+'</b>'+(entries.length>1?'<div class="muted" style="margin-top:5px;font-size:12px">'+entries.map(x=>esc(x.name)).join(' · ')+'</div>':'')+'</div><span class="badge">'+entries.length+' '+(entries.length===1?'competición':'competiciones')+'</span></article>';
+ }).join(''):'<div class="empty">No hay divisiones disponibles para este país.</div>';
  renderLeagueCatalog();
 }
 function showLeagueCatalogCountries(){leagueCatalogSelected='';$('leagueCatalogCountryView').hidden=true;$('leagueCatalogCountries').hidden=false;renderLeagueCatalog();}
