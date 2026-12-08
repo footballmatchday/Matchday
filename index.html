@@ -320,6 +320,47 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 .team-pick-preview img{width:34px!important;height:38px!important}
 .team-profile .team-identity img{width:76px!important;height:84px!important}
 </style>
+
+<style id="matchday-premium-foundation">
+/* MATCHDAY Premium — primera fase visual: dorado cálido sobre navy */
+:root{
+ --gold:#e8bd70;--gold-bright:#f5d99a;--gold-deep:#a97832;
+ --gold-line:#755a32;--gold-wash:#e8bd7018;
+}
+.brand span{color:var(--gold)!important}
+.eyebrow,.page-heading .eyebrow,.home-hero .eyebrow{color:var(--gold)!important}
+button:not(.secondary):not(.danger),.btn:not(.secondary):not(.danger){
+ background:linear-gradient(135deg,#f3d795 0%,#e8bd70 52%,#c99748 100%);
+ color:#1b160d;border:1px solid #f6dda0;
+ box-shadow:0 6px 18px #b9873b24,inset 0 1px #fff8;
+}
+button:not(.secondary):not(.danger):hover,.btn:not(.secondary):not(.danger):hover{filter:brightness(1.06);box-shadow:0 8px 22px #b9873b38,inset 0 1px #fff9}
+button:focus-visible,.btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+#nav button.active{
+ background:linear-gradient(135deg,#4a3b25,#2a241b)!important;
+ border-color:#9c7943!important;color:#f5d99a!important;
+ box-shadow:inset 0 1px #fff2,0 5px 18px #0004,0 0 18px #e8bd7010!important;
+}
+#nav button:hover{background:#2b281f;color:#f5d99a}
+.home-hero{
+ border-color:#80633b;
+ background:radial-gradient(ellipse at 84% 20%,#82602d55 0,transparent 36%),linear-gradient(115deg,#18283a 0%,#101a29 62%,#211d19 100%);
+}
+.home-hero:after{opacity:.42}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,.memory-photo-card,.stat-tile,.home-metric{
+ border-color:#35445a;
+}
+.stat-tile strong,.home-metric strong{color:var(--gold-bright)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px #e8bd7020!important}
+.match-open-details:hover{border-color:#9b7948!important;box-shadow:0 12px 30px #0004,0 0 0 1px #e8bd7015}
+#matchDetailsModal .match-detail-tabs button.active,#matchDetailsPage .match-detail-tabs button.active{
+ background:linear-gradient(135deg,#4a3b25,#2a241b)!important;color:#f5d99a!important;border-color:#9c7943!important;
+}
+.badge{background:#3a3020;color:#f1ce8a;border:1px solid #70572f}
+@media(max-width:760px){
+ #nav button.active{background:linear-gradient(135deg,#4a3b25,#2a241b)!important}
+}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
