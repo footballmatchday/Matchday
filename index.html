@@ -724,60 +724,6 @@ hr,.divider{border-color:var(--stroke)}
 }
 
 
-/* MATCHDAY — ajuste global de simetría y alineación */
-header{
- width:min(1220px,calc(100% - 40px));
- margin:18px auto 8px;
-}
-main{
- width:min(1220px,calc(100% - 40px))!important;
- max-width:1220px!important;
- margin:24px auto 40px!important;
- padding:0 0 82px!important;
-}
-.grid,.stat-strip,.team-stats{
- grid-template-columns:repeat(4,minmax(0,1fr));
- align-items:stretch;
-}
-.two,.home-columns,.matches-layout,.stadium-layout,
-.destination-grid,.passport-ground-grid,.plan-columns,
-.memory-list{
- grid-template-columns:repeat(2,minmax(0,1fr));
-}
-.matches-layout,.stadium-layout{gap:16px}
-.matches-aside{min-width:0}
-.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-.match,.match-scoreboard-v2{
- grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-}
-.card,.stadium-panel,.plan-group,.match-tools,.destination-card,
-.memory-note,.memory-photo-card,.stat-tile,.home-metric,
-.season-summary,.home-feature,.plan-card,.achievement,.stadium{
- min-width:0;
-}
-.page-heading,.section-head,.dashboard-section-head,.dashboard-topline{
- gap:14px;
-}
-.toolbar{gap:10px 12px}
-input,select,textarea{min-height:44px}
-@media(max-width:760px){
- header{width:calc(100% - 24px);margin:10px auto 6px}
- main{width:calc(100% - 24px)!important;margin:18px auto 35px!important;padding:0 0 70px!important}
- .two,.matches-layout,.stadium-layout,.plan-columns,
- .destination-grid,.passport-ground-grid,.memory-list{
-  grid-template-columns:minmax(0,1fr);
- }
- .home-columns{grid-template-columns:minmax(0,1fr)}
- .formgrid{grid-template-columns:minmax(0,1fr)}
- .stat-strip,.team-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .page-heading,.section-head,.dashboard-section-head,.dashboard-topline{
-  align-items:flex-start;
- }
-}
-@media(max-width:390px){
- .grid,.stat-strip,.team-stats{grid-template-columns:minmax(0,1fr)}
-}
 
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
@@ -1382,6 +1328,61 @@ footer{padding-bottom:28px}
  .card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,.memory-photo-card,.stat-tile,.home-metric,.season-summary,.home-feature,.plan-card,.achievement,.stadium{border-radius:18px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* MATCHDAY — ajuste global de simetría y alineación */
+header{
+ width:min(1220px,calc(100% - 40px));
+ margin:18px auto 8px;
+}
+main{
+ width:min(1220px,calc(100% - 40px))!important;
+ max-width:1220px!important;
+ margin:24px auto 40px!important;
+ padding:0 0 82px!important;
+}
+.grid,.stat-strip,.team-stats{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ align-items:stretch;
+}
+.two,.home-columns,.matches-layout,.stadium-layout,
+.destination-grid,.passport-ground-grid,.plan-columns,
+.memory-list{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.matches-layout,.stadium-layout{gap:16px}
+.matches-aside{min-width:0}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.match,.match-scoreboard-v2{
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,
+.memory-note,.memory-photo-card,.stat-tile,.home-metric,
+.season-summary,.home-feature,.plan-card,.achievement,.stadium{
+ min-width:0;
+}
+.page-heading,.section-head,.dashboard-section-head,.dashboard-topline{
+ gap:14px;
+}
+.toolbar{gap:10px 12px}
+input,select,textarea{min-height:44px}
+@media(max-width:760px){
+ header{width:calc(100% - 24px);margin:10px auto 6px}
+ main{width:calc(100% - 24px)!important;margin:18px auto 35px!important;padding:0 0 70px!important}
+ .two,.matches-layout,.stadium-layout,.plan-columns,
+ .destination-grid,.passport-ground-grid,.memory-list{
+  grid-template-columns:minmax(0,1fr);
+ }
+ .home-columns{grid-template-columns:minmax(0,1fr)}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .stat-strip,.team-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-heading,.section-head,.dashboard-section-head,.dashboard-topline{
+  align-items:flex-start;
+ }
+}
+@media(max-width:390px){
+ .grid,.stat-strip,.team-stats{grid-template-columns:minmax(0,1fr)}
+}
 
 </style>
 </head>
