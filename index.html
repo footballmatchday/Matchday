@@ -228,6 +228,19 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 
 /* Deslizamiento sin fundidos ni parpadeos al cambiar de sección */
 @media(max-width:760px){main{touch-action:pan-y}main .page{will-change:transform}}
+
+.match-search-panel{margin:14px 0 18px;padding:15px;border:1px solid #31516a;border-radius:16px;background:linear-gradient(145deg,#14263a,#0c1726)}
+.match-search-panel h3{margin:7px 0;font-size:17px}
+.match-search-panel>p{font-size:12px;line-height:1.5;margin:6px 0 12px}
+.match-search-fields{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(145px,.8fr) auto;gap:8px;align-items:center}
+.match-search-fields button{white-space:nowrap}
+.match-search-results{display:grid;gap:8px;margin-top:10px}
+.match-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0a1523}
+.match-search-result>div{min-width:0}
+.match-search-result b{display:block;overflow-wrap:anywhere}
+.match-search-result .meta{line-height:1.5}
+.match-search-note{color:var(--muted);font-size:11px!important;margin:10px 0 0!important}
+@media(max-width:600px){.match-search-fields{grid-template-columns:1fr}.match-search-fields button{width:100%}.match-search-result{align-items:flex-start;flex-direction:column}.match-search-result button{width:100%}}
 </style></head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -314,7 +327,21 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 <button class="secondary" onclick="showPage('collection')">🏆 Colección <span class="meta">Fotos, recuerdos y logros</span></button>
 </div><div class="card" style="max-width:760px;margin-top:18px"><h2>Instalar MATCHDAY</h2><p class="muted">Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación, sin tener que buscar la web cada vez.</p><button id="installAppBtn" onclick="installMatchdayApp()">↓ Instalar aplicación</button><p id="installAppStatus" class="muted" style="font-size:12px;margin:10px 0 0" role="status">Si tu navegador permite instalarla, aquí aparecerá la opción directa.</p></div><div class="card" style="max-width:760px;margin-top:18px"><h2>Copias de seguridad</h2><p class="muted">Exporta tus datos para guardarlos o importarlos en otro móvil o navegador.</p><div class="toolbar"><button onclick="exportData()">↓ Exportar copia</button><label class="btn secondary" style="display:inline-block;margin:0">↑ Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div></section>
 </main><footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
-<div class="modal" id="matchModal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Añadir partido</h2><button class="close" onclick="closeModal('matchModal')">×</button></div><form id="matchForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="modal" id="matchModal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Añadir partido</h2><button class="close" onclick="closeModal('matchModal')">×</button></div>
+<div class="match-search-panel">
+ <div class="eyebrow">PARTIDOS INTELIGENTES · BÚSQUEDA MUNDIAL</div>
+ <h3>Encuentra el partido que viste</h3>
+ <p class="muted">Busca por los dos equipos. Si conoces la fecha, añádela para afinar la búsqueda.</p>
+ <div class="match-search-fields">
+  <input id="eventSearchQuery" type="search" placeholder="Ej. Arsenal vs Chelsea" aria-label="Equipos del partido">
+  <input id="eventSearchDate" type="date" aria-label="Fecha del partido (opcional)">
+  <button type="button" onclick="searchWorldMatches()">Buscar partido</button>
+ </div>
+ <div id="eventSearchStatus" class="meta" role="status">La búsqueda consulta una base de datos internacional. La cobertura depende de los datos disponibles.</div>
+ <div id="eventSearchResults" class="match-search-results"></div>
+ <p class="match-search-note">No todos los partidos regionales, juveniles o de fútbol base están registrados. Si no aparece, puedes introducirlo manualmente debajo.</p>
+</div>
+<form id="matchForm"><input type="hidden" id="editId"><div class="formgrid">
 <div><label>Equipo local *</label><input id="homeTeam" required placeholder="Ej. FC Barcelona"></div><div><label>Equipo visitante *</label><input id="awayTeam" required placeholder="Ej. Celta"></div>
 <div><label>Goles local</label><input id="homeGoals" type="number" min="0" placeholder="0"></div><div><label>Goles visitante</label><input id="awayGoals" type="number" min="0" placeholder="0"></div>
 <div><label>Fecha *</label><input id="date" type="date" required></div><div><label>Competición</label><input id="competition" placeholder="Liga, Copa, Champions…"></div>
@@ -536,7 +563,53 @@ function handleMatchdayPopState(event){const state=event.state;if(state&&state.m
 if(!history.state||!history.state.matchday)history.replaceState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
 history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
 window.addEventListener('popstate',handleMatchdayPopState);
-function openMatch(id){$('matchForm').reset();$('editId').value='';$('modalTitle').textContent='Añadir partido';if(id){const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$('modalTitle').textContent='Editar partido';$('editId').value=m.id;for(const k of ['homeTeam','awayTeam','homeGoals','awayGoals','date','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','company'])$(k).value=m[k]??'';$('favorite').value=String(!!m.favorite);} openRouteModal('matchModal')}
+let worldMatchResults=[];
+function renderWorldMatchResults(events){
+ worldMatchResults=Array.isArray(events)?events:[];
+ const host=$('eventSearchResults');
+ if(!host)return;
+ if(!worldMatchResults.length){host.innerHTML='';return;}
+ host.innerHTML=worldMatchResults.map((event,index)=>{
+  const home=esc(event.strHomeTeam||'Equipo local'),away=esc(event.strAwayTeam||'Equipo visitante');
+  const date=esc(event.dateEvent||'Fecha sin indicar'),time=esc((event.strTime||'').slice(0,5));
+  const score=event.strStatus==='FT'&&event.intHomeScore!=null&&event.intAwayScore!=null?'<span class="badge">'+esc(event.intHomeScore)+' - '+esc(event.intAwayScore)+'</span>':'';
+  const details=[event.strLeague,event.strVenue,event.strCity,event.strCountry].filter(Boolean).map(esc).join(' · ');
+  return '<article class="match-search-result"><div><b>'+home+' vs '+away+'</b><div class="meta">📅 '+date+(time?' · '+time:'')+(details?' · '+details:'')+'</div>'+score+'</div><button type="button" onclick="selectWorldMatch('+index+')">Usar este partido</button></article>';
+ }).join('');
+}
+async function searchWorldMatches(){
+ const query=$('eventSearchQuery').value.trim(),date=$('eventSearchDate').value,status=$('eventSearchStatus'),button=document.querySelector('.match-search-fields button');
+ if(!query){status.textContent='Escribe los dos equipos para buscar el encuentro.';$('eventSearchQuery').focus();return;}
+ status.textContent='Buscando encuentros…';
+ if(button){button.disabled=true;button.textContent='Buscando…';}
+ $('eventSearchResults').innerHTML='';
+ try{
+  const params=new URLSearchParams({e:query.replace(/\s+/g,'_')});
+  if(date)params.set('d',date);
+  const response=await fetch('https://www.thesportsdb.com/api/v1/json/123/searchevents.php?'+params.toString(),{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  const events=(payload.event||[]).filter(event=>event.strSport==='Soccer');
+  renderWorldMatchResults(events);
+  status.textContent=events.length?'Encuentro(s) encontrado(s). Comprueba que sea el partido al que asististe.':'No se ha encontrado ese encuentro. Prueba con los nombres de ambos equipos o introdúcelo manualmente.';
+ }catch(error){
+  renderWorldMatchResults([]);
+  status.textContent='No se pudo consultar la base de datos ahora. Comprueba tu conexión e inténtalo de nuevo, o rellena los datos manualmente.';
+ }finally{
+  if(button){button.disabled=false;button.textContent='Buscar partido';}
+ }
+}
+function selectWorldMatch(index){
+ const event=worldMatchResults[index];if(!event)return;
+ const set=(id,value)=>{const field=$(id);if(field&&value!=null&&value!=='')field.value=String(value)};
+ set('homeTeam',event.strHomeTeam);set('awayTeam',event.strAwayTeam);
+ set('homeGoals',event.strStatus==='FT'?event.intHomeScore:'');set('awayGoals',event.strStatus==='FT'?event.intAwayScore:'');
+ set('date',event.dateEvent);set('competition',event.strLeague);set('stadium',event.strVenue);
+ set('city',event.strCity);set('country',event.strCountry);
+ $('eventSearchStatus').textContent='Datos del encuentro añadidos. Revisa los campos y completa tus recuerdos personales antes de guardar.';
+ $('eventSearchResults').innerHTML='';
+}
+function openMatch(id){$('matchForm').reset();$('editId').value='';$('modalTitle').textContent='Añadir partido';worldMatchResults=[];$('eventSearchQuery').value='';$('eventSearchDate').value='';$('eventSearchStatus').textContent='La búsqueda consulta una base de datos internacional. La cobertura depende de los datos disponibles.';$('eventSearchResults').innerHTML='';if(id){const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$('modalTitle').textContent='Editar partido';$('editId').value=m.id;for(const k of ['homeTeam','awayTeam','homeGoals','awayGoals','date','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','company'])$(k).value=m[k]??'';$('favorite').value=String(!!m.favorite);} openRouteModal('matchModal')}
 function closeModal(id){const modal=$(id);if(!modal)return;if(modal.classList.contains('open')){if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal===id){history.back();return}modal.classList.remove('open')}}
 async function fileData(f){if(!f)return null;return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)})}
 $('matchForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value;let old=data.matches.find(x=>String(x.id)===String(id))||{};let m={...old,id:id||Date.now(),homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:$('date').value,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,company:$('company').value,favorite:$('favorite').value==='true',homeCrest:await fileData($('homeCrest').files[0])||old.homeCrest||'',awayCrest:await fileData($('awayCrest').files[0])||old.awayCrest||'',photo:await fileData($('photo').files[0])||old.photo||''};if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);try{save();closeModal('matchModal')}catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}};
