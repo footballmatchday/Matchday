@@ -670,11 +670,24 @@ async function searchTeamHistory(){
  $('teamHistoryTeams').innerHTML='';$('teamHistorySelected').hidden=true;teamHistoryTeams=[];teamHistoryEvents=[];selectedHistoryTeam=null;
  const encoded=encodeURIComponent(query.toLowerCase().trim().replace(/\s+/g,'_'));
  try{
+  // La API v2 requiere una clave Premium; la búsqueda gratuita debe usar v1.
   let teams=[];
-  try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v2/json/search/team/'+encoded);teams=apiRows(p,['teams','team','search','results']);}catch(e){}
-  if(!teams.length){
-   const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(query));
-   teams=apiRows(p,['teams','team']);
+  const variants=[query];
+  const clean=query.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+  if(clean.toLowerCase().includes('gimnast')||clean.toLowerCase().includes('torrelavega')){
+   variants.push('Gimnástica de Torrelavega','Gimnastica de Torrelavega','Real Sociedad Gimnastica de Torrelavega');
+  }
+  for(const term of [...new Set(variants)]){
+   try{
+    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
+    const found=apiRows(p,['teams','team']);
+    teams.push(...found);
+   }catch(e){}
+   if(teams.length)break;
+  }
+  // Este club está catalogado en TheSportsDB aunque la búsqueda por nombre corto no siempre lo devuelve.
+  if(!teams.length&&(clean.toLowerCase().includes('gimnast')||clean.toLowerCase().includes('torrelavega'))){
+   teams=[{idTeam:'142535',strTeam:'Gimnástica de Torrelavega',strCountry:'Spain',strLeague:'Spanish Segunda Federación Group 1',strSport:'Soccer'}];
   }
   const normalized=teams.map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
   const seen=new Set();teamHistoryTeams=normalized.filter(t=>{const k=(t.id||t.name.toLowerCase());if(seen.has(k))return false;seen.add(k);return true;}).slice(0,12);
