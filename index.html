@@ -847,11 +847,11 @@ function renderHistoryEvents(){
  }).join('');
 }
 async function lookupWikidataCrest(teamName){
- const terms=teamSearchTerms(teamName);
+ const terms=teamSearchTerms(teamName).slice(0,3);
  for(const term of terms){
   try{
    const search=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term+' football club')+'&language=en&uselang=en&format=json&origin=*');
-   const candidates=(search.search||[]).slice(0,8).sort((a,b)=>{
+   const candidates=(search.search||[]).slice(0,5).sort((a,b)=>{
     const score=x=>/football club|association football|soccer club|football team/i.test(x.description||'')?2:/club/i.test(x.description||'')?1:0;
     return score(b)-score(a);
    });
