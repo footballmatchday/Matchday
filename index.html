@@ -271,6 +271,141 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 .favorite-team-result span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
 .favorite-team-result small{font-size:11px;color:var(--muted);font-weight:400}
 .favorite-team-result strong{color:var(--green);font-size:11px;white-space:nowrap}
+
+/* MATCHDAY — identidad editorial: noche de estadio */
+:root{
+ --bg:#080d17;--panel:#111a29;--panel2:#1a293b;--line:#354258;
+ --txt:#f5f1e8;--muted:#a3adba;--green:#d6b36a;--gold:#e4c27a;
+ --surface:linear-gradient(145deg,#172437 0%,#101927 72%);
+ --surface-raised:linear-gradient(145deg,#203149 0%,#131f30 100%);
+ --glow:0 22px 55px #0006;
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% 0%,#8d6a3020 0,transparent 30%),
+  radial-gradient(ellipse at 5% 38%,#244b6530 0,transparent 35%),
+  repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 5px),
+  var(--bg);
+ color:var(--txt);
+}
+body:before{
+ opacity:.22;
+ background-image:
+  linear-gradient(#b8c5d008 1px,transparent 1px),
+  linear-gradient(90deg,#b8c5d008 1px,transparent 1px);
+ background-size:56px 56px;
+}
+header{
+ background:#090f1bed;
+ border-bottom:1px solid #8e74443d;
+ box-shadow:0 12px 35px #0004;
+}
+.brand{font-size:25px;letter-spacing:3px;font-weight:950}
+.brand span{color:var(--gold)}
+header .sub{color:#b4a17c;letter-spacing:2.8px}
+#nav{
+ background:#090f1beF;
+ border-bottom:1px solid #8e74442e;
+}
+#nav button{color:#aab4c1;letter-spacing:.35px}
+#nav button.active{
+ color:#f0d99f;
+ background:linear-gradient(135deg,#59482770,#243247);
+ border-color:#c4a25d99;
+ box-shadow:inset 0 1px #ffffff18,0 6px 20px #0004;
+}
+main{max-width:1220px}
+.page-heading{
+ position:relative;
+ padding:8px 0 22px 18px;
+ border-bottom:1px solid #b394573d;
+}
+.page-heading:before{
+ content:"";position:absolute;left:0;top:10px;bottom:23px;width:3px;
+ background:linear-gradient(var(--gold),#8d6a30);border-radius:3px;
+}
+.page-heading .eyebrow,.home-hero .eyebrow{
+ color:var(--gold);letter-spacing:2.8px;
+}
+.page-heading h1{
+ font-family:Georgia,"Times New Roman",serif;
+ font-weight:700;letter-spacing:-1.25px;
+}
+h2,h3{font-family:Georgia,"Times New Roman",serif}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,
+.memory-note,.memory-photo-card,.stat-tile,.home-metric{
+ border-color:#52607875;
+ box-shadow:0 12px 32px #0003;
+}
+.card,.stadium-panel,.plan-group{
+ background:linear-gradient(145deg,#18263aee,#101927f5);
+}
+.card{border-radius:19px}
+button,.btn{
+ background:linear-gradient(135deg,#e1c27d,#b38a45);
+ color:#1b1a16;border:1px solid #f1d99d66;
+ border-radius:10px;font-weight:850;
+}
+button.secondary{
+ background:linear-gradient(145deg,#1d2c40,#142033);
+ color:#e7e1d5;border:1px solid #53627a;
+}
+button.danger{background:#482a32;color:#ffe1e3;border-color:#86505a}
+input,select,textarea{
+ background:#0b1421!important;border-color:#43536a!important;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--gold)!important;box-shadow:0 0 0 3px #d6b36a20;
+}
+.badge{
+ color:#f0d99f;background:#55442666;border:1px solid #b8954d55;
+}
+.match{
+ background:linear-gradient(115deg,#18263a,#0e1826);
+ border-color:#485970;border-radius:16px;
+ box-shadow:0 9px 24px #0002;
+}
+.match:hover{border-color:#b8954d99}
+.score{color:#f0d99f;font-variant-numeric:tabular-nums}
+.crest{background:#f8f6ef}
+.match-detail-hero,.team-profile,.home-hero{
+ border-color:#9c804b88;
+ background:
+  radial-gradient(ellipse at 85% 20%,#b48b4530 0,transparent 38%),
+  linear-gradient(120deg,#1d3046,#101b2a 68%,#1d292d);
+}
+.home-hero{
+ min-height:330px;
+ border-radius:24px;
+ box-shadow:0 25px 65px #0006;
+}
+.home-hero h1{
+ font-family:Georgia,"Times New Roman",serif;
+ font-weight:700;letter-spacing:-1.6px;
+}
+.home-metric,.stat-tile{
+ background:linear-gradient(145deg,#1a293d,#111a28);
+}
+.stat-tile strong,.home-metric strong{color:#f0d99f}
+.section-head{border-bottom:1px solid #b394572b;padding-bottom:9px}
+.section-head h2{font-size:22px}
+.stadium,.plan-card,.destination-card,.memory-note{
+ background:linear-gradient(145deg,#172538,#101a28);
+ border-color:#40516a;
+}
+.memory-photo-card{background:#111b2a}
+.memory-photo-card img{filter:saturate(.88)}
+.empty{border-color:#796642;color:#b8c0ca;background:#ffffff03}
+footer{color:#8794a5}
+@media(max-width:760px){
+ header{padding-top:13px;padding-bottom:13px}
+ #nav{background:#090f1bf2;border-top:1px solid #8e74444d}
+ #nav button.active{background:#51432988}
+ main{width:calc(100% - 24px);margin-top:20px}
+ .home-hero{min-height:290px}
+ .page-heading{padding-left:14px}
+}
+
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
