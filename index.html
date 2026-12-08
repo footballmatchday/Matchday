@@ -2015,7 +2015,7 @@ async function findStadiumLocation(){
 }
 function renderPassport(){
  const matches=[...(data.matches||[])].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
- const norm=s=>String(s||"").trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+ const norm=s=>String(s||"").trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const visited=matches.filter(m=>String(m.stadium||"").trim());
  const stadiums=new Map();
  visited.forEach(m=>{
