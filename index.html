@@ -3965,6 +3965,13 @@ async function uploadMatchMedia(file,matchId,field){
  try{return {path,url:await createMatchMediaSignedUrl(path)};}
  catch(error){await supabaseClient.storage.from('matchday-media').remove([path]);throw error;}
 }
+async function saveMatchMediaFile(file,matchId,field){
+ try{return await uploadMatchMedia(file,matchId,field);}
+ catch(error){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return {legacyData:await fileData(file)};
+  throw error;
+ }
+}
 async function hydrateMatchMediaUrls(records){
  if(!currentUser||!Array.isArray(records))return;
  const userId=currentUser.id;
@@ -4002,11 +4009,11 @@ $('matchForm').onsubmit=async e=>{
  try{
   if($('removeTicketPhoto').checked){ticketPhoto='';mediaPaths.ticketPhotoStoragePath='';}
   if($('removeTicketAttachment').checked){ticketAttachment='';ticketAttachmentName='';ticketAttachmentType='';mediaPaths.ticketAttachmentStoragePath='';}
-  if(ticketPhotoFile){const uploaded=await uploadMatchMedia(ticketPhotoFile,matchId,'ticket-photo');mediaPaths.ticketPhotoStoragePath=uploaded.path;mediaUrls.ticketPhoto=uploaded.url;ticketPhoto='';}
-  if(ticketAttachmentFile){const uploaded=await uploadMatchMedia(ticketAttachmentFile,matchId,'ticket-attachment');mediaPaths.ticketAttachmentStoragePath=uploaded.path;mediaUrls.ticketAttachment=uploaded.url;ticketAttachment='';ticketAttachmentName=ticketAttachmentFile.name;ticketAttachmentType=ticketAttachmentFile.type;}
-  if(photoFile){const uploaded=await uploadMatchMedia(photoFile,matchId,'match-photo');mediaPaths.photoStoragePath=uploaded.path;mediaUrls.photo=uploaded.url;photo='';}
-  if(homeCrestFile){const uploaded=await uploadMatchMedia(homeCrestFile,matchId,'home-crest');mediaPaths.homeCrestStoragePath=uploaded.path;mediaUrls.homeCrest=uploaded.url;homeCrest='';}
-  if(awayCrestFile){const uploaded=await uploadMatchMedia(awayCrestFile,matchId,'away-crest');mediaPaths.awayCrestStoragePath=uploaded.path;mediaUrls.awayCrest=uploaded.url;awayCrest='';}
+  if(ticketPhotoFile){const uploaded=await saveMatchMediaFile(ticketPhotoFile,matchId,'ticket-photo');mediaPaths.ticketPhotoStoragePath=uploaded.path||'';if(uploaded.legacyData)ticketPhoto=uploaded.legacyData;else{mediaUrls.ticketPhoto=uploaded.url;ticketPhoto='';}}
+  if(ticketAttachmentFile){const uploaded=await saveMatchMediaFile(ticketAttachmentFile,matchId,'ticket-attachment');mediaPaths.ticketAttachmentStoragePath=uploaded.path||'';if(uploaded.legacyData)ticketAttachment=uploaded.legacyData;else{mediaUrls.ticketAttachment=uploaded.url;ticketAttachment='';}ticketAttachmentName=ticketAttachmentFile.name;ticketAttachmentType=ticketAttachmentFile.type;}
+  if(photoFile){const uploaded=await saveMatchMediaFile(photoFile,matchId,'match-photo');mediaPaths.photoStoragePath=uploaded.path||'';if(uploaded.legacyData)photo=uploaded.legacyData;else{mediaUrls.photo=uploaded.url;photo='';}}
+  if(homeCrestFile){const uploaded=await saveMatchMediaFile(homeCrestFile,matchId,'home-crest');mediaPaths.homeCrestStoragePath=uploaded.path||'';if(uploaded.legacyData)homeCrest=uploaded.legacyData;else{mediaUrls.homeCrest=uploaded.url;homeCrest='';}}
+  if(awayCrestFile){const uploaded=await saveMatchMediaFile(awayCrestFile,matchId,'away-crest');mediaPaths.awayCrestStoragePath=uploaded.path||'';if(uploaded.legacyData)awayCrest=uploaded.legacyData;else{mediaUrls.awayCrest=uploaded.url;awayCrest='';}}
  }catch(err){console.error('No se pudo subir un archivo a Supabase Storage',err);alert('No se pudo subir una foto o entrada a la nube. El partido no se ha guardado. Comprueba la conexión e inténtalo de nuevo.');return;}
  const matchDate=$('date').value,kickoffTime=$('kickoffTime').value;
  let m={...old,id:matchId,homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:matchDate,kickoffTime,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,extraCost:$('extraCost').value,ticketSection:$('ticketSection').value,ticketSeat:$('ticketSeat').value,ticketPurchase:$('ticketPurchase').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:homeCrestFile?'':($('homeCrestUrl').value||homeCrest||await lookupHistoryTeamCrest($('homeTeam').value.trim(),'','')),awayCrest:awayCrestFile?'':($('awayCrestUrl').value||awayCrest||await lookupHistoryTeamCrest($('awayTeam').value.trim(),'','')),photo,ticketPhoto,ticketAttachment,ticketAttachmentName,ticketAttachmentType,...mediaPaths,travelMode:$('travelMode').value,travelKm:$('travelKm').value};
