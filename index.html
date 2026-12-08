@@ -3994,6 +3994,9 @@ $('matchForm').onsubmit=async e=>{
  if(awayCrestFile&&(!awayCrestFile.type.startsWith('image/')||awayCrestFile.size>1572864)){alert('El escudo visitante debe ser una imagen de hasta 1,5 MB.');return;}
  let ticketPhoto=old.ticketPhoto||'',ticketAttachment=old.ticketAttachment||'',ticketAttachmentName=old.ticketAttachmentName||'',ticketAttachmentType=old.ticketAttachmentType||'',photo=old.photo||'',homeCrest=old.homeCrest||'',awayCrest=old.awayCrest||'';
  const matchId=id||Date.now();
+ const latitude=$('lat').value,longitude=$('lng').value;
+ if(latitude!==''&&(+latitude < -90||+latitude > 90)){alert('La latitud debe estar entre -90 y 90.');return;}
+ if(longitude!==''&&(+longitude < -180||+longitude > 180)){alert('La longitud debe estar entre -180 y 180.');return;}
  const mediaPaths={photoStoragePath:old.photoStoragePath||'',ticketPhotoStoragePath:old.ticketPhotoStoragePath||'',ticketAttachmentStoragePath:old.ticketAttachmentStoragePath||'',homeCrestStoragePath:old.homeCrestStoragePath||'',awayCrestStoragePath:old.awayCrestStoragePath||''};
  const mediaUrls={};
  try{
@@ -4011,8 +4014,6 @@ $('matchForm').onsubmit=async e=>{
   if(m[pathField])attachMatchMediaUrl(m,field,mediaUrls[field]||old[field]||'');
  }
  delete m.reminderLead;delete m.reminderSentAt;
- if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}
- if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}
  if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);
  try{save();closeModal('matchModal')}
  catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}
@@ -4462,6 +4463,7 @@ function importData(e){
     deletedMatches:[...new Set([...(data.deletedMatches||[]).map(String),...oldMatches])],
     deletedPlans:[...new Set([...(data.deletedPlans||[]).map(String),...oldPlans])]
    };
+   await hydrateMatchMediaUrls(data.matches);
    save();
    if(currentUser){
     const {error}=await supabaseClient.auth.updateUser({data:{
