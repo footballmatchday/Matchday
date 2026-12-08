@@ -1,11 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>MATCHDAY</title>
   <rect width="512" height="512" fill="#080f1c"/>
-  <g fill="#eabf55" stroke="#eabf55" stroke-linejoin="round">
-    <path d="M183 66h146v32c0 65-27 108-73 126-46-18-73-61-73-126V66z" stroke-width="8"/>
-    <path d="M183 91h-38v26c0 48 26 78 75 88M329 91h38v26c0 48-26 78-75 88" fill="none" stroke-width="18" stroke-linecap="round"/>
-    <path d="M244 221h24v43h-24zM211 264h90v24h-90z" stroke="none"/>
-    <path d="M226 112h60" fill="none" stroke="#fff0bd" stroke-width="9" stroke-linecap="round" opacity=".8"/>
-  </g>
-  <path fill="#ffffff" d="M66 454V242h72l118 142 118-142h72v212h-76V354L256 456 142 354v100z"/>
+  <rect x="28" y="28" width="456" height="456" rx="112" fill="#111f32" stroke="#35d49a" stroke-width="16"/>
+  <circle cx="256" cy="235" r="164" fill="none" stroke="#35d49a" stroke-width="16"/>
+  <path d="M256 126 365 205 323 335 189 335 147 205Z" fill="#35d49a"/>
+  <text x="256" y="474" text-anchor="middle" fill="#35d49a" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="900" letter-spacing="-2">MATCHDAY</text>
 </svg>
