@@ -585,6 +585,12 @@ body{background:
 .season-empty p{margin:5px 0 12px;font-size:13px}
 @media(max-width:600px){.season-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.season-highlights{grid-template-columns:1fr}.season-summary-footer{align-items:flex-start}.season-summary-footer button{width:100%}.season-year-control{width:100%;justify-content:space-between}.season-year-control select{flex:1;max-width:145px}}
 
+
+.stadium-search-label{margin:12px 0 6px;font-weight:750}
+#stadiumSearch{margin-bottom:10px}
+.stadium-list .actions{margin:0;flex-wrap:wrap}
+.stadium-list .actions button{white-space:nowrap}
+
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -892,7 +898,7 @@ footer{color:#71839a;letter-spacing:.08em}
  <div class="page-heading"><div><div class="eyebrow">TU MAPA DE CAMPOS</div><h1>Estadios</h1><p class="muted">Los lugares donde has vivido el fútbol. Abre cada ficha para consultar tus partidos, valoraciones y recuerdos de ese campo.</p></div><button onclick="showPage('matches')">＋ Registrar estadio</button></div>
  <div class="section-experience stadium-experience"><span class="experience-index">03 / GROUNDHOPPER MAP</span><div><b>El fútbol también se recorre.</b><p>Un mapa de los campos que has visitado y de las historias que ocurrieron en ellos.</p></div><span class="experience-mark">⌖</span></div>
  <div id="stadiumMetrics" class="stat-strip"></div>
- <div class="stadium-layout"><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mapa de estadios</h2><span class="section-note">Los marcadores usan las coordenadas guardadas</span></div><div id="map"></div><div class="toolbar" style="margin-bottom:0"><button class="secondary" onclick="showPage('matches')">Añadir o editar coordenadas</button></div></div><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mis campos</h2><span id="stadiumCountLabel" class="section-note"></span></div><div id="stadiumList" class="stadium-list"></div></div></div>
+ <div class="stadium-layout"><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mapa de estadios</h2><span class="section-note">Los marcadores usan las coordenadas guardadas</span></div><div id="map"></div><div class="toolbar" style="margin-bottom:0"><button class="secondary" onclick="showPage('matches')">Añadir o editar coordenadas</button></div></div><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mis campos</h2><span id="stadiumCountLabel" class="section-note"></span></div><label class="stadium-search-label" for="stadiumSearch">Buscar en mis estadios</label><input id="stadiumSearch" type="search" placeholder="Nombre del estadio o ciudad…" oninput="renderStadiumList()"><div id="stadiumList" class="stadium-list"></div></div></div>
 </section>
 <section class="page" id="passport">
  <div class="page-heading"><div><div class="eyebrow">KILÓMETROS DE FÚTBOL</div><h1>Pasaporte futbolero</h1><p class="muted passport-intro">Un registro de tus desplazamientos: ciudades, países y destinos que has conocido siguiendo al fútbol.</p></div></div>
@@ -1959,13 +1965,28 @@ function openStadiumDetail(key){
  <h3>Partidos que has visto aquí</h3>${[...st.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(m=>`<div class="stadium"><b>${esc(m.homeTeam)} ${m.homeGoals!==''&&m.awayGoals!==''?`${esc(m.homeGoals)} - ${esc(m.awayGoals)}`:'vs'} ${esc(m.awayTeam)}</b><div class="meta">${esc(m.date||'Fecha sin indicar')} · ${esc(m.competition||'Sin competición')}</div>${m.rating?`<span class="badge">Tu nota: ${esc(m.rating)}/10</span>`:''}${m.memory?`<p>${esc(m.memory)}</p>`:''}${m.photo?`<img class="photo" src="${esc(m.photo)}" alt="Recuerdo del partido">`:''}<div class="actions"><button class="secondary" onclick="closeModal('stadiumModal');openMatch('${m.id}')">Editar partido</button></div></div>`).join('')}`;
  openRouteModal('stadiumModal');
 }
+function renderStadiumList(){
+ const host=$('stadiumList');if(!host)return;
+ const q=String($('stadiumSearch')?.value||'').trim().toLocaleLowerCase('es');
+ const stadiums=getStadiums().filter(st=>!q||[st.name,st.city].join(' ').toLocaleLowerCase('es').includes(q));
+ host.innerHTML=stadiums.map(st=>'<div class="stadium"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><b>🏟️ '+esc(st.name)+'</b><div class="meta">'+esc(st.city||'Ciudad sin indicar')+' · '+st.matches.length+' partido'+(st.matches.length===1?'':'s')+' · '+(st.lat!==''&&st.lng!==''?'Marcado en el mapa':'Falta ubicación')+'</div></div><div class="actions"><button class="secondary" data-stadium-key="'+esc(stadiumKey({stadium:st.name}))+'" onclick="focusStadium(this.dataset.stadiumKey)">Ver en mapa</button><button class="secondary" data-stadium-key="'+esc(stadiumKey({stadium:st.name}))+'" onclick="openStadiumDetail(this.dataset.stadiumKey)">Ver ficha →</button></div></div></div>').join('')||(q?'<div class="empty">No hay estadios que coincidan con esa búsqueda.</div>':'<div class="empty">Aún no tienes estadios registrados. Añade tu primer partido para crear tu mapa de campos.</div>');
+}
+function focusStadium(key){
+ const st=getStadiums().find(x=>stadiumKey({stadium:x.name})===key);
+ if(!st)return;
+ if(st.lat===''||st.lng===''||!Number.isFinite(+st.lat)||!Number.isFinite(+st.lng)){alert('Este estadio todavía no tiene coordenadas. Edita uno de sus partidos para localizarlo.');return;}
+ if(!map||!window.L)return;
+ const target=markers.find(item=>item.getLatLng().lat===+st.lat&&item.getLatLng().lng===+st.lng);
+ map.setView([+st.lat,+st.lng],15,{animate:true});
+ if(target)target.openPopup();
+}
 function renderMap(){
  const stadiums=getStadiums();
  const cities=new Set(stadiums.map(s=>(s.city||'').trim().toLowerCase()).filter(Boolean));
  const located=stadiums.filter(s=>s.lat!==''&&s.lng!=='');
  $('stadiumMetrics').innerHTML=[['ESTADIOS',stadiums.length],['PARTIDOS EN CAMPOS',stadiums.reduce((n,s)=>n+s.matches.length,0)],['CON UBICACIÓN',located.length],['CIUDADES',cities.size]].map(x=>'<div class="stat-tile"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
  $('stadiumCountLabel').textContent=stadiums.length+' registrados';
- $('stadiumList').innerHTML=stadiums.map(st=>`<div class="stadium"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><b>🏟️ ${esc(st.name)}</b><div class="meta">${esc(st.city||'Ciudad sin indicar')} · ${st.matches.length} partido${st.matches.length===1?'':'s'} · ${st.lat&&st.lng?'Marcado en el mapa':'Falta ubicación'}</div></div><button class="secondary" data-stadium-key="${esc(stadiumKey({stadium:st.name}))}" onclick="openStadiumDetail(this.dataset.stadiumKey)">Ver ficha →</button></div></div>`).join('')||'<div class="empty">Aún no tienes estadios registrados. Añade tu primer partido para crear tu mapa de campos.</div>';
+ renderStadiumList();
  if(!window.L){$('map').innerHTML='<div class="empty">El mapa necesita conexión a internet para cargar. Puedes seguir usando las fichas de estadios.</div>';return}
  if(!map){map=L.map('map').setView([20,0],2);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map)}
  markers.forEach(x=>map.removeLayer(x));markers=[];
