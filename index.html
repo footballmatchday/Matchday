@@ -3912,15 +3912,17 @@ function renderHistoryEvents(){
  }).join('');
 }
 async function lookupWikidataCrest(teamName){
- const terms=teamSearchTerms(teamName).slice(0,3);
- for(const term of terms){
+ const baseTerms=teamSearchTerms(teamName);
+ const dynamicNames=await searchWikidataClubNames(teamName);
+ const acceptedNames=new Set([teamName,...baseTerms,...dynamicNames].map(normalizeTeamSearchText).filter(Boolean));
+ const searchTerms=[...new Set([teamName,...baseTerms,...dynamicNames.slice(0,5)])].slice(0,8);
+ for(const term of searchTerms){
   try{
    const search=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term+' football club')+'&language=en&uselang=en&format=json&origin=*');
-   const targetNames=new Set([teamName,...terms].map(normalizeTeamSearchText).filter(Boolean));
    const candidates=(search.search||[]).filter(candidate=>
-    targetNames.has(normalizeTeamSearchText(candidate.label)) &&
+    acceptedNames.has(normalizeTeamSearchText(candidate.label)) &&
     /football club|association football|soccer club|football team/i.test(candidate.description||'')
-   ).slice(0,3);
+   ).slice(0,4);
    for(const candidate of candidates){
     const entity=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=claims&format=json&origin=*');
     const claims=entity.entities?.[candidate.id]?.claims||{};
@@ -3942,9 +3944,11 @@ async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
   }catch(error){}
  }
  const terms=teamSearchTerms(teamName);
- // Aceptar el nombre original y sus alias conocidos, pero no coincidencias parciales.
- const acceptedNames=new Set(terms.map(normalizeTeamSearchText).filter(Boolean));
- for(const term of terms){
+ // Descubre denominaciones oficiales, nombres históricos y alias ES/EN en Wikidata.
+ const dynamicNames=await searchWikidataClubNames(teamName);
+ const acceptedNames=new Set([teamName,...terms,...dynamicNames].map(normalizeTeamSearchText).filter(Boolean));
+ const allTerms=[...new Set([...terms,...dynamicNames])].slice(0,14);
+ for(const term of allTerms){
   try{
    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
    const teams=apiRows(p,['teams','team']).map(normalizeTeam).filter(t=>t.name&&t.badge);
