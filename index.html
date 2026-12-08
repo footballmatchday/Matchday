@@ -2978,6 +2978,11 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 #calendarMonthGrid>.calendar-day{display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:100%;box-sizing:border-box;}
 @media(max-width:700px){#calendarMonthGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important;grid-auto-rows:minmax(76px,auto)}#calendarMonthGrid>.calendar-day{min-height:76px;padding:5px 2px}}
 </style>
+<style>
+/* Diferenciar los partidos ya registrados de los planes futuros en la cuadrícula. */
+#calendarMonthGrid .calendar-planned-match.played>small{color:#58a987!important}
+#calendarMonthGrid .calendar-planned-match.played .calendar-match-vs{color:#58a987!important}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
