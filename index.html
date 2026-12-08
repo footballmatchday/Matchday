@@ -1871,6 +1871,47 @@ function renderMatches(){
  $('seasonFilter').value=years.includes(selectedYear)?selectedYear:'';
 }
 function stats(){let ms=data.matches,stad=new Set(ms.map(m=>(m.stadium||'').trim().toLowerCase()).filter(Boolean)),countries=0,goals=ms.reduce((n,m)=>n+(+m.homeGoals||0)+(+m.awayGoals||0),0);return {games:ms.length,stad:stad.size,goals,photos:ms.filter(m=>m.photo).length}}
+function renderSeasonSummary(){
+ const host=$('seasonSummaryContent'),select=$('seasonYearSelect');
+ if(!host||!select)return;
+ const matches=(data.matches||[]).filter(m=>m&&/^\d{4}-\d{2}-\d{2}/.test(String(m.date||'')));
+ const plans=(data.plans||[]).filter(p=>p&&/^\d{4}-\d{2}-\d{2}/.test(String(p.date||'')));
+ const years=[...new Set([...matches,...plans].map(x=>String(x.date).slice(0,4)))].sort((a,b)=>b.localeCompare(a));
+ const currentYear=String(new Date().getFullYear());
+ const selected=years.includes(select.value)?select.value:(years.includes(currentYear)?currentYear:(years[0]||currentYear));
+ select.innerHTML=(years.length?years:[currentYear]).map(y=>'<option value="'+esc(y)+'">'+esc(y)+'</option>').join('');
+ select.value=selected;
+ const seasonMatches=matches.filter(m=>String(m.date).slice(0,4)===selected);
+ const seasonPlans=plans.filter(p=>String(p.date).slice(0,4)===selected);
+ if(!seasonMatches.length){
+  host.innerHTML='<div class="season-empty"><span class="season-empty-icon">✦</span><div><b>Tu temporada '+esc(selected)+' está por escribir.</b><p class="muted">Cuando guardes partidos de este año, aquí aparecerán tus estadísticas, estadios y recuerdos.</p><button type="button" class="secondary" onclick="openMatch()">＋ Registrar partido</button></div></div>';
+  return;
+ }
+ const stadiums=new Set(seasonMatches.map(m=>String(m.stadium||'').trim().toLocaleLowerCase('es')).filter(Boolean));
+ const photos=seasonMatches.filter(m=>m.photo).length;
+ const goals=seasonMatches.reduce((n,m)=>n+(Number(m.homeGoals)||0)+(Number(m.awayGoals)||0),0);
+ const spend=seasonMatches.reduce((n,m)=>n+(Number(m.ticketPrice)||0)+(Number(m.extraCost)||0),0);
+ const teams={};seasonMatches.forEach(m=>[m.homeTeam,m.awayTeam].forEach(t=>{const name=String(t||'').trim();if(name)teams[name]=(teams[name]||0)+1;}));
+ const topTeam=Object.entries(teams).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))[0];
+ const stadiumCounts={};seasonMatches.forEach(m=>{const name=String(m.stadium||'').trim();if(name)stadiumCounts[name]=(stadiumCounts[name]||0)+1;});
+ const topStadium=Object.entries(stadiumCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))[0];
+ const monthCounts={};seasonMatches.forEach(m=>{const month=String(m.date||'').slice(5,7);if(month)monthCounts[month]=(monthCounts[month]||0)+1;});
+ const topMonth=Object.entries(monthCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+ const monthName=topMonth?new Intl.DateTimeFormat('es-ES',{month:'long'}).format(new Date(Number(selected),Number(topMonth[0])-1,1)):'—';
+ host.innerHTML='<div class="season-summary-metrics">'+[
+  ['PARTIDOS',seasonMatches.length,'⚽'],
+  ['ESTADIOS',stadiums.size,'🏟️'],
+  ['FOTOS',photos,'📸'],
+  ['GOLES REGISTRADOS',goals,'🥅']
+ ].map(x=>'<article class="season-stat"><span>'+x[2]+'</span><strong>'+x[1]+'</strong><small>'+x[0]+'</small></article>').join('')+'</div>'+
+ '<div class="season-highlights">'+
+ '<article class="season-highlight"><small>EQUIPO MÁS PRESENTE</small><b>'+(topTeam?esc(topTeam[0]):'—')+'</b><span>'+(topTeam?topTeam[1]+' apariciones':'Sin equipos registrados')+'</span></article>'+
+ '<article class="season-highlight"><small>ESTADIO MÁS VISITADO</small><b>'+(topStadium?esc(topStadium[0]):'—')+'</b><span>'+(topStadium?topStadium[1]+' partidos':'Sin estadio indicado')+'</span></article>'+
+ '<article class="season-highlight"><small>MES MÁS FUTBOLERO</small><b>'+esc(monthName)+'</b><span>'+(topMonth?topMonth[1]+' partidos':'—')+'</span></article>'+
+ '</div>'+
+ '<div class="season-summary-footer"><span>'+seasonPlans.length+' '+(seasonPlans.length===1?'plan registrado':'planes registrados')+' en el calendario · '+spend.toFixed(2)+' € en gastos anotados</span><button type="button" class="secondary" onclick="showPage(\'matches\')">Ver partidos de la temporada ↗</button></div>';
+}
+
 function renderHome(){
  const ms=[...(data.matches||[])].filter(m=>m&&m.date).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  const last=ms[0]||null;
