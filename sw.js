@@ -1,5 +1,5 @@
-const CACHE='matchday-pwa-v56';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./matchday-stadium-icon.svg'];
+const CACHE='matchday-pwa-v57';
+const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png?v=57','./icon-512.png?v=57','./matchday-stadium-icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))));self.clients.claim();});
 self.addEventListener('fetch',event=>{
