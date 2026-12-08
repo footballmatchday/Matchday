@@ -2973,6 +2973,7 @@ const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null;
+let localCacheAvailable=true;
 let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[];
 const $=id=>document.getElementById(id);
 let matchdayInstallPrompt=null;
@@ -3107,7 +3108,13 @@ function scheduleMatchReminders(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleMatchReminders();});
 window.addEventListener('focus',scheduleMatchReminders);
 function save(){
- try{if(currentUser)localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('No se pudo guardar la copia local',e);}
+ try{
+  if(currentUser){localStorage.setItem(KEY,JSON.stringify(data));localCacheAvailable=true;}
+ }catch(error){
+  localCacheAvailable=false;
+  console.warn('No se pudo guardar la copia local',error);
+  setAuthMessage('El navegador no ha podido guardar una copia local. MATCHDAY intentará sincronizar los cambios con la nube.');
+ }
  renderAll();
  scheduleMatchReminders();
  if(currentUser&&cloudReady)scheduleCloudSync();
@@ -3115,7 +3122,10 @@ function save(){
 function scheduleCloudSync(){
  if(!currentUser||!cloudReady)return;
  clearTimeout(syncTimer);
- syncTimer=setTimeout(()=>syncCloud().catch(e=>{console.error(e);setAuthMessage('No se pudo sincronizar. Tus cambios siguen guardados en este móvil; comprueba tu conexión.');}),900);
+ syncTimer=setTimeout(()=>syncCloud().catch(error=>{
+  console.error(error);
+  setAuthMessage('No se pudo sincronizar. Si tampoco hay espacio para una copia local, conecta con internet antes de cerrar para evitar perder cambios.');
+ }),900);
 }
 async function saveTable(table,payload,userId){
  // A single row per user is enforced by a unique index on user_id.
@@ -3124,19 +3134,28 @@ async function saveTable(table,payload,userId){
  if(error)throw error;
 }
 async function syncCloud(){
- if(!currentUser||!cloudReady)return;
- if(syncBusy){syncRequested=true;return;}
+ if(!currentUser||!cloudReady)return false;
+ if(syncBusy){syncRequested=true;return false;}
  syncBusy=true;
+ let syncingUserId=null;
  try{
   do{
    syncRequested=false;
    const userId=currentUser.id;
+   syncingUserId=userId;
    const matches=JSON.parse(JSON.stringify(data.matches||[]));
    const plans=JSON.parse(JSON.stringify(data.plans||[]));
    await Promise.all([saveTable('matches',matches,userId),saveTable('plans',plans,userId)]);
    if(currentUser?.id!==userId)break;
   }while(syncRequested);
-  if(currentUser&&cloudReady){data.deletedMatches=[];data.deletedPlans=[];try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('No se pudieron limpiar las marcas de borrado locales',e);}setAuthMessage('Sincronizado en tu cuenta.');}
+  if(syncingUserId&&currentUser?.id===syncingUserId&&cloudReady){
+   data.deletedMatches=[];data.deletedPlans=[];
+   try{localStorage.setItem(KEY,JSON.stringify(data));localCacheAvailable=true;}
+   catch(error){localCacheAvailable=false;console.warn('No se pudieron limpiar las marcas de borrado locales',error);}
+   setAuthMessage(localCacheAvailable?'Sincronizado en tu cuenta.':'Sincronizado en la nube; el navegador no pudo guardar una copia local.');
+   return true;
+  }
+  return false;
  }finally{
   syncBusy=false;
   if(syncRequested&&currentUser&&cloudReady){syncRequested=false;scheduleCloudSync();}
@@ -3162,7 +3181,7 @@ async function activateSession(user){
    data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[],favoriteTeam:Object.prototype.hasOwnProperty.call(parsed,'favoriteTeam')?String(parsed.favoriteTeam||''):String(user.user_metadata?.favorite_team||''),favoriteTeamCategory:String(parsed.favoriteTeamCategory||user.user_metadata?.favorite_team_category||''),favoriteTeamCrest:String(parsed.favoriteTeamCrest||user.user_metadata?.favorite_team_crest||''),deletedMatches:Array.isArray(parsed.deletedMatches)?parsed.deletedMatches.map(String):[],deletedPlans:Array.isArray(parsed.deletedPlans)?parsed.deletedPlans.map(String):[]};
    hasLocal=true;
   }else data={matches:[],plans:[],favoriteTeam:String(user.user_metadata?.favorite_team||''),favoriteTeamCategory:String(user.user_metadata?.favorite_team_category||''),favoriteTeamCrest:String(user.user_metadata?.favorite_team_crest||''),deletedMatches:[],deletedPlans:[]};
- }catch(e){console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
+ }catch(e){localCacheAvailable=false;console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
  // Si aún queda una copia antigua en la clave compartida, ofrecerla sin borrarla.
  if(!hasLocal){
   try{
@@ -3212,10 +3231,11 @@ async function activateSession(user){
    deletedMatches:data.deletedMatches||[],deletedPlans:data.deletedPlans||[]
   };
   // Guardar primero en el móvil; después sincronizar la unión con la nube.
-  localStorage.setItem(KEY,JSON.stringify(data));
+  try{localStorage.setItem(KEY,JSON.stringify(data));localCacheAvailable=true;}
+  catch(storageError){localCacheAvailable=false;console.warn('No se pudo guardar la copia local durante la sincronización',storageError);}
   cloudReady=true;renderAll();scheduleMatchReminders();
-  await syncCloud();
-  setAuthMessage('Tus datos están guardados en este móvil y sincronizados con tu cuenta.');
+  const synced=await syncCloud();
+  if(!synced&&currentUser?.id===user.id&&cloudReady)setAuthMessage('Tus datos están cargados. La sincronización con la nube terminará en segundo plano.');
  }catch(error){
   console.error('Error sincronizando datos de Supabase',error);cloudReady=false;
   setAuthMessage('Mostrando tus datos guardados en este móvil. No se pudo conectar con la nube; volveremos a intentarlo cuando haya conexión.');
