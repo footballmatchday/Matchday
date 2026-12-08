@@ -94,6 +94,7 @@ body.authenticated .auth-gate{display:none}
 @media(max-width:760px){.stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.matches-layout,.stadium-layout,.plan-columns{grid-template-columns:1fr}.matches-aside{position:static}.destination-grid,.memory-list{grid-template-columns:1fr}.memory-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-photo-card img{height:145px}.team-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.team-profile{grid-template-columns:1fr}.page-heading{align-items:flex-start}}
 @media(max-width:390px){.memory-photo-grid{grid-template-columns:1fr}.memory-photo-card img{height:190px}}
 
+ .match-reminder-panel{padding:15px;border:1px solid #3b5b67;border-radius:14px;background:linear-gradient(135deg,#142c3c,#101b2b)}.match-reminder-panel>b{display:block;margin:7px 0 10px}.match-reminder-panel .formgrid{align-items:end}.match-reminder-panel .meta{line-height:1.5;margin:10px 0 0}
 /* MATCHDAY — sistema visual premium */
 :root{
  --bg:#070d18;--panel:#101b2b;--panel2:#17263a;--line:#263b53;--txt:#f4f7fb;
@@ -918,14 +919,16 @@ footer{color:#71839a;letter-spacing:.08em}
 <form id="matchForm"><input type="hidden" id="editId"><input type="hidden" id="externalEventId"><div class="formgrid">
 <div><label>Equipo local *</label><input id="homeTeam" required placeholder="Ej. FC Barcelona" autocomplete="off" oninput="searchMatchTeam('home')"><input type="hidden" id="homeCrestUrl"><div id="homeTeamSuggestions" class="team-pick-results"></div><div id="homeTeamCrestPreview" class="team-pick-preview"></div></div><div><label>Equipo visitante *</label><input id="awayTeam" required placeholder="Ej. Celta" autocomplete="off" oninput="searchMatchTeam('away')"><input type="hidden" id="awayCrestUrl"><div id="awayTeamSuggestions" class="team-pick-results"></div><div id="awayTeamCrestPreview" class="team-pick-preview"></div></div>
 <div><label>Goles local</label><input id="homeGoals" type="number" min="0" placeholder="0"></div><div><label>Goles visitante</label><input id="awayGoals" type="number" min="0" placeholder="0"></div>
-<div><label>Fecha *</label><input id="date" type="date" required></div><div><label>Competición</label><input id="competition" placeholder="Liga, Copa, Champions…"></div>
+<div><label>Fecha *</label><input id="date" type="date" required></div><div><label>Hora del partido</label><input id="kickoffTime" type="time"></div><div><label>Competición</label><input id="competition" placeholder="Liga, Copa, Champions…"></div>
 <div><label>Estadio *</label><input id="stadium" required placeholder="Nombre del campo"></div><div><label>Ciudad</label><input id="city" placeholder="Ciudad"></div><div><label>País</label><input id="country" placeholder="País"></div>
 <div><label>Tu valoración (1-10)</label><select id="rating"><option value="">Sin valorar</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-<div><label>Precio de la entrada (€)</label><input id="ticketPrice" type="number" min="0" step="0.01" placeholder="Ej. 35"></div>
+<div><label>Precio de la entrada (€)</label><input id="ticketPrice" type="number" min="0" step="0.01" placeholder="Ej. 35"></div><div><label>Otros gastos (€)</label><input id="extraCost" type="number" min="0" step="0.01" placeholder="Transporte, comida…"></div>
+<div><label>Grada / sector</label><input id="ticketSection" placeholder="Ej. Fondo norte, sector 112"></div><div><label>Fila y asiento</label><input id="ticketSeat" placeholder="Ej. Fila 8, asiento 14"></div><div><label>Comprada en</label><input id="ticketPurchase" placeholder="Taquilla, web oficial…"></div>
 <div><label>¿Con quién fuiste?</label><input id="company" placeholder="Amigos, familia…"></div>
 <div><label>¿Fue un partido especial?</label><select id="favorite"><option value="false">No</option><option value="true">Sí, marcar como favorito</option></select></div>
 <div><label>Latitud</label><input id="lat" type="number" step="any" placeholder="Ej. 41.3809"></div><div><label>Longitud</label><input id="lng" type="number" step="any" placeholder="Ej. 2.1228"></div><div class="full"><button type="button" class="secondary" onclick="findStadiumLocation()">⌖ Buscar ubicación del estadio</button><div id="geoStatus" class="meta">Escribe el estadio y la ciudad para localizarlo automáticamente.</div></div>
 <div><label>Escudo local (opcional)</label><input id="homeCrest" type="file" accept="image/*"></div><div><label>Escudo visitante (opcional)</label><input id="awayCrest" type="file" accept="image/*"></div>
+<div class="full"><div class="match-reminder-panel"><div class="eyebrow">AVISOS MATCHDAY</div><b>Que no se te pase el partido</b><div class="formgrid"><div><label>Recordarme</label><select id="reminderLead"><option value="">Sin recordatorio</option><option value="1440">1 día antes</option><option value="120">2 horas antes</option></select></div><div><label>Notificaciones</label><button type="button" class="secondary" onclick="requestMatchNotifications()">Activar avisos</button></div></div><p id="reminderPermissionStatus" class="meta">Los avisos se muestran mientras MATCHDAY esté abierto. Para recibirlos con la app cerrada haría falta configurar notificaciones push.</p></div></div>
 <div class="full"><label>Foto del partido (opcional)</label><input id="photo" type="file" accept="image/*"></div><div class="full"><label>Tu recuerdo / comentario</label><textarea id="memory" placeholder="¿Qué hizo especial este partido?"></textarea></div>
 </div><div class="toolbar"><button type="submit">Guardar partido</button><button type="button" class="secondary" onclick="closeModal('matchModal')">Cancelar</button></div><div class="muted" style="font-size:11px">Para ubicar el estadio en el mapa, introduce sus coordenadas. Puedes buscarlas en un mapa y copiarlas aquí.</div></form></div></div>
 <div class="modal" id="stadiumModal"><div class="modalbox"><div class="modalhead"><h2 id="stadiumModalTitle">Ficha del estadio</h2><button class="close" onclick="closeModal('stadiumModal')">×</button></div><div id="stadiumDetail"></div></div></div>
@@ -948,9 +951,44 @@ window.addEventListener('appinstalled',()=>{matchdayInstallPrompt=null;refreshIn
 async function installMatchdayApp(){if(matchdayIsInstalled()){refreshInstallUI();return;}if(!matchdayInstallPrompt){alert('Para instalar MATCHDAY en este móvil:\n\n1. Abre el menú ⋮ de Chrome.\n2. Pulsa «Instalar aplicación» o «Añadir a pantalla de inicio».\n3. Confirma la instalación.\n\nChrome no permite que una página abra ese aviso automáticamente cuando no ofrece la instalación directa.');return;}const promptEvent=matchdayInstallPrompt;matchdayInstallPrompt=null;await promptEvent.prompt();const choice=await promptEvent.userChoice;const status=$('installAppStatus');if(status)status.textContent=choice&&choice.outcome==='accepted'?'Instalación aceptada. MATCHDAY aparecerá entre tus aplicaciones.':'Puedes instalar MATCHDAY más tarde desde este mismo apartado.';refreshInstallUI()}
 window.addEventListener('load',refreshInstallUI);
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)data=JSON.parse(raw);else{for(const k of ['matchday_collection_v7','matchday_collection_v6','matchday_collection_v5','matchday_collection_v4','matchday_collection_v3']){const old=localStorage.getItem(k);if(old){let x=JSON.parse(old);data.matches=Array.isArray(x)?x:(x.matches||x.partidos||[]);break}}}}catch(e){data={matches:[],plans:[]}}if(!Array.isArray(data.matches))data.matches=[];if(!Array.isArray(data.plans))data.plans=[]}
+let matchReminderTimer=null;
+function requestMatchNotifications(){
+ const status=$('reminderPermissionStatus');
+ if(!('Notification' in window)){if(status)status.textContent='Este navegador no permite notificaciones. Puedes seguir guardando los recordatorios en cada partido.';return;}
+ Notification.requestPermission().then(permission=>{
+  if(status)status.textContent=permission==='granted'?'Notificaciones activadas. Recibirás los avisos mientras MATCHDAY esté abierto.':permission==='denied'?'El navegador ha bloqueado las notificaciones. Puedes cambiarlo en sus ajustes.':'No se ha concedido permiso para notificaciones.';
+  scheduleMatchReminders();
+ });
+}
+function scheduleMatchReminders(){
+ if(matchReminderTimer)clearTimeout(matchReminderTimer);
+ matchReminderTimer=null;
+ if(!currentUser||!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=Date.now(),pending=[];
+ (data.matches||[]).forEach(m=>{
+  if(!m.reminderLead||!m.date||!m.kickoffTime||m.reminderSentAt)return;
+  const kickoff=new Date(m.date+'T'+m.kickoffTime).getTime();
+  if(!Number.isFinite(kickoff)||kickoff<=now)return;
+  pending.push({match:m,reminderAt:kickoff-Number(m.reminderLead)*60000});
+ });
+ const due=pending.filter(x=>x.reminderAt<=now);
+ due.forEach(({match})=>{
+  try{
+   const notification=new Notification('MATCHDAY · Partido próximo',{body:match.homeTeam+' vs '+match.awayTeam+' · '+(match.stadium||'Estadio por confirmar')+' · '+match.kickoffTime,tag:'matchday-'+match.id});
+   notification.onclick=()=>{window.focus();showPage('matches');openMatchDetails(String(match.id));notification.close();};
+   match.reminderSentAt=new Date().toISOString();
+  }catch(error){console.warn('No se pudo mostrar el aviso',error);}
+ });
+ if(due.length){try{localStorage.setItem(KEY,JSON.stringify(data));scheduleCloudSync();}catch(error){console.warn(error);}}
+ const next=pending.filter(x=>x.reminderAt>now).sort((a,b)=>a.reminderAt-b.reminderAt)[0];
+ if(next)matchReminderTimer=setTimeout(scheduleMatchReminders,Math.max(1000,Math.min(next.reminderAt-now,2147480000)));
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleMatchReminders();});
+window.addEventListener('focus',scheduleMatchReminders);
 function save(){
  try{if(currentUser)localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('No se pudo guardar la copia local',e);}
  renderAll();
+ scheduleMatchReminders();
  if(currentUser&&cloudReady)scheduleCloudSync();
 }
 function scheduleCloudSync(){
@@ -1031,6 +1069,7 @@ async function activateSession(user){
  }
  document.body.classList.add('authenticated');
  renderAll();
+ scheduleMatchReminders();
  setAuthMessage(hasLocal?'Mostrando tus datos guardados en este móvil. Comprobando la nube sin sustituirlos por datos vacíos…':'Conectando con tu cuenta para cargar tus partidos…');
  try{
   const [m,p]=await Promise.all([
@@ -1056,7 +1095,7 @@ async function activateSession(user){
   };
   // Guardar primero en el móvil; después sincronizar la unión con la nube.
   localStorage.setItem(KEY,JSON.stringify(data));
-  cloudReady=true;renderAll();
+  cloudReady=true;renderAll();scheduleMatchReminders();
   await syncCloud();
   setAuthMessage('Tus datos están guardados en este móvil y sincronizados con tu cuenta.');
  }catch(error){
@@ -1573,14 +1612,20 @@ async function addHistoryMatch(index){
  if(button){button.disabled=true;button.textContent='Añadido';}
  $('teamHistoryStatus').textContent=homeCrest&&awayCrest?'Partido añadido con los dos escudos.':homeCrest||awayCrest?'Partido añadido; la fuente solo facilitó uno de los dos escudos.':'Partido añadido. La fuente no tiene disponibles los escudos de estos equipos.';
 }
-function openMatch(id){$('matchForm').reset();['home','away'].forEach(side=>{const box=$(side+'TeamSuggestions'),preview=$(side+'TeamCrestPreview');if(box){box.classList.remove('open');box.innerHTML='';}if(preview)preview.innerHTML='';$(side+'CrestUrl').value='';});$('editId').value='';$('externalEventId').value='';$('modalTitle').textContent='Añadir partido';worldMatchResults=[];$('eventSearchQuery').value='';$('eventSearchDate').value='';$('eventSearchStatus').textContent='La búsqueda consulta una base de datos internacional. La cobertura depende de los datos disponibles.';$('eventSearchResults').innerHTML='';if(id){const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$('modalTitle').textContent='Editar partido';$('editId').value=m.id;for(const k of ['homeTeam','awayTeam','homeGoals','awayGoals','date','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','company'])$(k).value=m[k]??'';$('favorite').value=String(!!m.favorite);$('externalEventId').value=m.externalId||'';['home','away'].forEach(side=>{const crest=m[side+'Crest']||'';if(crest.startsWith('http')){$(side+'CrestUrl').value=crest;$(side+'TeamCrestPreview').innerHTML='<img src="'+esc(crest)+'" alt="Escudo"><span>Escudo guardado</span>';}});} openRouteModal('matchModal')}
+function openMatch(id){$('matchForm').reset();['home','away'].forEach(side=>{const box=$(side+'TeamSuggestions'),preview=$(side+'TeamCrestPreview');if(box){box.classList.remove('open');box.innerHTML='';}if(preview)preview.innerHTML='';$(side+'CrestUrl').value='';});$('editId').value='';$('externalEventId').value='';$('modalTitle').textContent='Añadir partido';worldMatchResults=[];$('eventSearchQuery').value='';$('eventSearchDate').value='';$('eventSearchStatus').textContent='La búsqueda consulta una base de datos internacional. La cobertura depende de los datos disponibles.';$('eventSearchResults').innerHTML='';if(id){const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$('modalTitle').textContent='Editar partido';$('editId').value=m.id;for(const k of ['homeTeam','awayTeam','homeGoals','awayGoals','date','kickoffTime','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','extraCost','ticketSection','ticketSeat','ticketPurchase','company','reminderLead'])$(k).value=m[k]??'';$('favorite').value=String(!!m.favorite);$('externalEventId').value=m.externalId||'';['home','away'].forEach(side=>{const crest=m[side+'Crest']||'';if(crest.startsWith('http')){$(side+'CrestUrl').value=crest;$(side+'TeamCrestPreview').innerHTML='<img src="'+esc(crest)+'" alt="Escudo"><span>Escudo guardado</span>';}});} openRouteModal('matchModal')}
 
 function detailRows(p,keys){for(const k of keys){const v=p&&p[k];if(Array.isArray(v))return v;if(v&&typeof v==="object")return Object.values(v).filter(x=>x&&typeof x==="object")}return []}
 function openPhotoViewer(src,alt){const viewer=$("photoViewer"),img=$("photoViewerImage");if(!viewer||!img||!src)return;img.src=src;img.alt=alt||"Foto ampliada";viewer.classList.add("open");document.body.style.overflow="hidden"}
 function closePhotoViewer(){const viewer=$("photoViewer"),img=$("photoViewerImage");if(!viewer)return;viewer.classList.remove("open");if(img)img.src="";document.body.style.overflow=""}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("photoViewer")?.classList.contains("open")){e.stopPropagation();closePhotoViewer()}});
 function detailSection(title,html){return '<section class="match-detail-section"><h3>'+title+'</h3>'+html+'</section>'}
-function personalMatchDetails(m){return detailSection("Tus recuerdos",'<p><b>Estadio:</b> '+esc(m.stadium||"Sin indicar")+'</p><p><b>Ciudad / país:</b> '+esc([m.city,m.country].filter(Boolean).join(", ")||"Sin indicar")+'</p><p><b>Tu valoración:</b> '+esc(m.rating?m.rating+"/10":"Sin valorar")+'</p><p><b>Con quién:</b> '+esc(m.company||"Sin indicar")+'</p>'+(m.memory?'<p>'+esc(m.memory)+'</p>':'<p class="muted">Aún no has añadido un recuerdo escrito.</p>')+(m.photo?'<img class="photo" src="'+esc(m.photo)+'" alt="Foto del partido" role="button" tabindex="0" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();event.stopPropagation();openPhotoViewer(this.src,this.alt)}">':""))}
+function personalMatchDetails(m){
+ const hasTicket=m.ticketPrice||m.extraCost||m.ticketSection||m.ticketSeat||m.ticketPurchase;
+ const total=(Number(m.ticketPrice)||0)+(Number(m.extraCost)||0);
+ const ticket=detailSection("Tu entrada y gastos",hasTicket?'<div class="match-detail-stats">'+[['Entrada',m.ticketPrice?Number(m.ticketPrice).toFixed(2)+' €':'Sin indicar'],['Otros gastos',m.extraCost?Number(m.extraCost).toFixed(2)+' €':'Sin indicar'],['Total',total.toFixed(2)+' €'],['Grada / sector',m.ticketSection||'Sin indicar'],['Fila / asiento',m.ticketSeat||'Sin indicar'],['Comprada en',m.ticketPurchase||'Sin indicar']].map(x=>'<div class="match-detail-stat"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div><p class="meta">No guardes aquí códigos QR ni códigos de barras de tus entradas.</p>':'<p class="muted">Aún no has añadido los datos de tu entrada. Puedes completarlos al editar el partido.</p>');
+ const reminder=m.reminderLead&&m.date&&m.kickoffTime?detailSection("Aviso del partido",'<p><b>Hora:</b> '+esc(m.date)+' · '+esc(m.kickoffTime)+'</p><p><b>Recordatorio:</b> '+(Number(m.reminderLead)===1440?'1 día antes':'2 horas antes')+'</p><p class="meta">Los avisos se envían mientras MATCHDAY esté abierto y las notificaciones estén permitidas.</p>'):'';
+ return detailSection("Tus recuerdos",'<p><b>Estadio:</b> '+esc(m.stadium||"Sin indicar")+'</p><p><b>Ciudad / país:</b> '+esc([m.city,m.country].filter(Boolean).join(", ")||"Sin indicar")+'</p><p><b>Tu valoración:</b> '+esc(m.rating?m.rating+"/10":"Sin valorar")+'</p><p><b>Con quién:</b> '+esc(m.company||"Sin indicar")+'</p>'+(m.memory?'<p>'+esc(m.memory)+'</p>':'<p class="muted">Aún no has añadido un recuerdo escrito.</p>')+(m.photo?'<img class="photo" src="'+esc(m.photo)+'" alt="Foto del partido" role="button" tabindex="0" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();event.stopPropagation();openPhotoViewer(this.src,this.alt)}">':""))+ticket+reminder;
+}
 let activeDetailsMatchId=null;
 function openMatchDetails(id){
  activeDetailsMatchId=String(id);
@@ -1732,7 +1777,7 @@ function selectMatchTeam(side,index){
  preview.innerHTML=team.badge?'<img src="'+esc(team.badge)+'" alt="Escudo"><span>Escudo añadido automáticamente</span>':'<span>Equipo seleccionado; no hay escudo disponible en la fuente</span>';
 }
 async function fileData(f){if(!f)return null;return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)})}
-$('matchForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value;let old=data.matches.find(x=>String(x.id)===String(id))||{};let m={...old,id:id||Date.now(),homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:$('date').value,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:await fileData($('homeCrest').files[0])||$('homeCrestUrl').value||old.homeCrest||await lookupHistoryTeamCrest($('homeTeam').value.trim(),'',''),awayCrest:await fileData($('awayCrest').files[0])||$('awayCrestUrl').value||old.awayCrest||await lookupHistoryTeamCrest($('awayTeam').value.trim(),'',''),photo:await fileData($('photo').files[0])||old.photo||''};if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);try{save();closeModal('matchModal')}catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}};
+$('matchForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value;let old=data.matches.find(x=>String(x.id)===String(id))||{};const matchDate=$('date').value,kickoffTime=$('kickoffTime').value,reminderLead=$('reminderLead').value;if(reminderLead&&!kickoffTime){alert('Añade la hora del partido para programar el aviso.');return;}let m={...old,id:id||Date.now(),homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:matchDate,kickoffTime,reminderLead,reminderSentAt:(old.date!==matchDate||old.kickoffTime!==kickoffTime||old.reminderLead!==reminderLead)?'':(old.reminderSentAt||''),competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,extraCost:$('extraCost').value,ticketSection:$('ticketSection').value,ticketSeat:$('ticketSeat').value,ticketPurchase:$('ticketPurchase').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:await fileData($('homeCrest').files[0])||$('homeCrestUrl').value||old.homeCrest||await lookupHistoryTeamCrest($('homeTeam').value.trim(),'',''),awayCrest:await fileData($('awayCrest').files[0])||$('awayCrestUrl').value||old.awayCrest||await lookupHistoryTeamCrest($('awayTeam').value.trim(),'',''),photo:await fileData($('photo').files[0])||old.photo||''};if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);try{save();closeModal('matchModal')}catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}};
 function crest(src,name){return src?'<img class="crest" src="'+esc(src)+'" alt="Escudo de '+esc(name||'equipo')+'">':'<div class="initial">'+esc((name||'?').slice(0,2).toUpperCase())+'</div>';}
 function matchHTML(m){
  const id=esc(m.id),score=(m.homeGoals!==''&&m.awayGoals!=='')?esc(m.homeGoals)+' - '+esc(m.awayGoals):'vs';
@@ -1873,12 +1918,13 @@ function renderPlans(){
 function removePlan(id){if(!confirm('¿Eliminar este plan?'))return;data.deletedPlans=[...new Set([...(data.deletedPlans||[]).map(String),String(id)])];data.plans=data.plans.filter(p=>String(p.id)!==String(id));save()}
 function renderTeamRanking(){let teams={};data.matches.forEach(m=>{[m.homeTeam,m.awayTeam].forEach(t=>{const name=String(t||'').trim();if(name)teams[name]=(teams[name]||0)+1})});let top=Object.entries(teams).sort((a,b)=>b[1]-a[1]).slice(0,5);$('teamRanking').innerHTML=top.length?top.map((x,i)=>`<div class="stadium"><b>${i+1}. ${esc(x[0])}</b><span class="badge">${x[1]} partidos registrados</span></div>`).join(''):'<div class="empty">Cuando registres partidos, aparecerán aquí los equipos que más has visto.</div>'}
 function renderCollection(){
- const memories=(data.matches||[]).filter(m=>m.photo||m.memory||m.ticketPrice||m.company).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const memories=(data.matches||[]).filter(m=>m.photo||m.memory||m.ticketPrice||m.extraCost||m.ticketSection||m.ticketSeat||m.ticketPurchase||m.company).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  const photos=(data.matches||[]).filter(m=>m.photo).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- const notes=memories.filter(m=>m.memory||m.ticketPrice||m.company);
- $('memoryMetrics').innerHTML=[['FOTOS',photos.length],['RECUERDOS',notes.length],['ENTRADAS CON PRECIO',(data.matches||[]).filter(m=>m.ticketPrice).length]].map(x=>'<div class="stat-tile"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
+ const notes=memories.filter(m=>m.memory||m.ticketPrice||m.extraCost||m.ticketSection||m.ticketSeat||m.ticketPurchase||m.company);
+ const ticketMatches=(data.matches||[]).filter(m=>m.ticketPrice||m.extraCost||m.ticketSection||m.ticketSeat||m.ticketPurchase),totalSpent=ticketMatches.reduce((sum,m)=>sum+(Number(m.ticketPrice)||0)+(Number(m.extraCost)||0),0);
+ $('memoryMetrics').innerHTML=[['FOTOS',photos.length],['RECUERDOS',notes.length],['ENTRADAS',ticketMatches.length],['GASTO TOTAL',totalSpent.toFixed(2)+' €']].map(x=>'<div class="stat-tile"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
  $('photoGallery').innerHTML=photos.length?photos.map(m=>'<article class="memory-photo-card"><img src="'+esc(m.photo)+'" alt="Foto de '+esc(m.homeTeam||'un partido')+'" loading="lazy" onclick="openPhotoViewer(this.src,this.alt)"><div class="memory-caption"><b>'+esc(m.homeTeam||'')+' vs '+esc(m.awayTeam||'')+'</b><div class="meta">'+esc(m.date||'Fecha sin indicar')+' · '+esc(m.stadium||'Estadio sin indicar')+'</div><div class="actions"><button class="secondary" onclick="showPage(\'matches\');setTimeout(()=>openMatch(\''+m.id+'\'),80)">Ver partido</button></div></div></article>').join(''):'<div class="empty" style="grid-column:1/-1">Cuando guardes fotos en tus partidos, aparecerán aquí en una galería visual.</div>';
- $('memoryGallery').innerHTML=notes.length?notes.map(m=>'<article class="memory-note"><b>'+esc(m.homeTeam||'')+' vs '+esc(m.awayTeam||'')+'</b><div class="meta">'+esc(m.date||'Fecha sin indicar')+' · '+esc(m.stadium||'Estadio sin indicar')+'</div>'+(m.memory?'<p>'+esc(m.memory)+'</p>':'')+(m.company?'<span class="badge">Con: '+esc(m.company)+'</span>':'')+(m.ticketPrice?'<span class="badge">Entrada: '+esc(m.ticketPrice)+' €</span>':'')+'<div class="actions"><button class="secondary" onclick="showPage(\'matches\');setTimeout(()=>openMatch(\''+m.id+'\'),80)">Ver recuerdo</button></div></article>').join(''):'<div class="empty" style="grid-column:1/-1">Las notas, detalles de entradas y recuerdos que escribas aparecerán aquí.</div>';
+ $('memoryGallery').innerHTML=notes.length?notes.map(m=>'<article class="memory-note"><b>'+esc(m.homeTeam||'')+' vs '+esc(m.awayTeam||'')+'</b><div class="meta">'+esc(m.date||'Fecha sin indicar')+' · '+esc(m.stadium||'Estadio sin indicar')+'</div>'+(m.memory?'<p>'+esc(m.memory)+'</p>':'')+(m.company?'<span class="badge">Con: '+esc(m.company)+'</span>':'')+(m.ticketPrice?'<span class="badge">Entrada: '+esc(m.ticketPrice)+' €</span>':'')+(m.extraCost?'<span class="badge">Otros gastos: '+esc(m.extraCost)+' €</span>':'')+(m.ticketSection?'<span class="badge">Sector: '+esc(m.ticketSection)+'</span>':'')+(m.ticketSeat?'<span class="badge">Asiento: '+esc(m.ticketSeat)+'</span>':'')+'<div class="actions"><button class="secondary" onclick="showPage(\'matches\');setTimeout(()=>openMatch(\''+m.id+'\'),80)">Ver recuerdo</button></div></article>').join(''):'<div class="empty" style="grid-column:1/-1">Las notas, detalles de entradas y recuerdos que escribas aparecerán aquí.</div>';
  let s=stats(),defs=[['⚽','Primer partido',s.games>=1],['🏟️','Primer estadio',s.stad>=1],['📸','Primer recuerdo en foto',s.photos>=1],['🔥','5 partidos presenciados',s.games>=5],['🌍','10 estadios visitados',s.stad>=10],['🏆','25 partidos presenciados',s.games>=25],['⭐','50 partidos presenciados',s.games>=50]];
  $('achievements').innerHTML=defs.map(a=>'<div class="achievement '+(a[2]?'':'locked')+'"><div class="ico">'+a[0]+'</div><div><b>'+a[1]+'</b><div class="meta">'+(a[2]?'Desbloqueado':'Sigue sumando experiencias')+'</div></div><span class="badge">'+(a[2]?'CONSEGUIDO':'BLOQUEADO')+'</span></div>').join('');
 }
