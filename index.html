@@ -38,7 +38,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 
 .auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 85% -10%,#183653 0,transparent 45%),var(--bg)}
 .auth-box{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 70px #0006}
-.auth-box h1{font-size:30px;margin:6px 0}.auth-box .brand{margin-bottom:20px}.auth-box button{width:100%;margin-top:12px}.auth-box input{margin-bottom:8px}.auth-msg{min-height:22px;color:var(--muted);font-size:13px;margin-top:12px}.auth-actions{display:flex;gap:8px}.auth-actions button{flex:1}
+.auth-box h1{font-size:30px;margin:6px 0}.auth-box .brand{margin-bottom:20px}.auth-box button{width:100%;margin-top:12px}.auth-box input{margin-bottom:8px}.auth-msg{min-height:22px;color:var(--muted);font-size:13px;margin-top:12px}.auth-actions{display:flex;gap:8px}.auth-actions button{flex:1}.auth-help{margin:14px 0 0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--muted);font-size:12px;line-height:1.5}.auth-help strong{color:var(--text);font-weight:600}
 body:not(.authenticated) header,body:not(.authenticated) nav,body:not(.authenticated) main,body:not(.authenticated) footer{display:none!important}
 body.authenticated .auth-gate{display:none}
 
@@ -57,6 +57,7 @@ body.authenticated .auth-gate{display:none}
    <div class="auth-actions"><button type="submit" id="loginBtn">Iniciar sesión</button><button type="button" class="secondary" id="signupBtn">Crear cuenta</button></div>
   </form>
   <button type="button" class="secondary" id="resetBtn">He olvidado mi contraseña</button>
+  <p class="auth-help"><strong>¿Te da error al crear la cuenta?</strong> Actualiza la página e inténtalo de nuevo.</p>
   <div class="auth-msg" id="authMsg" role="status"></div>
  </div>
 </section>
