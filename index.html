@@ -221,8 +221,10 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* El menú forma parte del documento y nunca queda fijado al viewport */
-#nav{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:2;backdrop-filter:none}
+/* Navegación fija debajo de la cabecera MATCHDAY */
+#nav{position:sticky!important;top:64px!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:4;background:#080f1cf2;backdrop-filter:blur(18px)}
+@media(min-width:761px){#nav{top:72px!important}}
+@media(max-width:760px){#nav{position:sticky!important;top:64px!important;bottom:auto!important;left:auto!important;right:auto!important;padding:8px 8px;z-index:4}}
 </style></head>
 <body>
 <section class="auth-gate" id="authGate">
