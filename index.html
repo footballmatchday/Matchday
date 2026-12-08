@@ -4329,14 +4329,28 @@ function importData(e){
    const backup=JSON.parse(reader.result);
    if(!backup||!Array.isArray(backup.matches))throw new Error('Formato no válido');
    if(!confirm('La importación sustituirá los datos actuales. ¿Continuar?'))return;
+   const asText=value=>typeof value==='string'||typeof value==='number'?String(value):'';
+   const stamp=Date.now();
+   const matchFields=['homeTeam','awayTeam','homeGoals','awayGoals','date','kickoffTime','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','extraCost','ticketSection','ticketSeat','ticketPurchase','company','externalId','externalSource','homeCrest','awayCrest','photo','ticketPhoto','ticketAttachment','ticketAttachmentName','ticketAttachmentType','travelMode','travelKm'];
+   const planFields=['teams','date','kickoffTime','stadium','transport','accommodation','budget','distanceKm','travelNotes','notes'];
+   const matches=backup.matches.filter(record=>record&&typeof record==='object'&&!Array.isArray(record)).map((record,index)=>{
+    const clean={...record,id:(typeof record.id==='string'&&record.id)||(typeof record.id==='number'&&Number.isFinite(record.id))?record.id:'imported-match-'+stamp+'-'+index};
+    matchFields.forEach(key=>clean[key]=asText(record[key]));
+    clean.favorite=!!record.favorite;
+    return clean;
+   });
+   const plans=(Array.isArray(backup.plans)?backup.plans:[]).filter(record=>record&&typeof record==='object'&&!Array.isArray(record)).map((record,index)=>{
+    const clean={...record,id:(typeof record.id==='string'&&record.id)||(typeof record.id==='number'&&Number.isFinite(record.id))?record.id:'imported-plan-'+stamp+'-'+index};
+    planFields.forEach(key=>clean[key]=asText(record[key]));
+    return clean;
+   });
    const oldMatches=(data.matches||[]).filter(m=>m&&m.id!=null).map(m=>String(m.id));
    const oldPlans=(data.plans||[]).filter(p=>p&&p.id!=null).map(p=>String(p.id));
    data={
-    matches:backup.matches,
-    plans:Array.isArray(backup.plans)?backup.plans:[],
-    favoriteTeam:String(backup.favoriteTeam||''),
-    favoriteTeamCategory:String(backup.favoriteTeamCategory||''),
-    favoriteTeamCrest:String(backup.favoriteTeamCrest||''),
+    matches,plans,
+    favoriteTeam:asText(backup.favoriteTeam),
+    favoriteTeamCategory:asText(backup.favoriteTeamCategory),
+    favoriteTeamCrest:asText(backup.favoriteTeamCrest),
     deletedMatches:[...new Set([...(data.deletedMatches||[]).map(String),...oldMatches])],
     deletedPlans:[...new Set([...(data.deletedPlans||[]).map(String),...oldPlans])]
    };
@@ -4356,6 +4370,7 @@ function importData(e){
    alert('Copia restaurada correctamente.');
   }catch(error){alert('El archivo no parece una copia de MATCHDAY válida.');}
  };
+ reader.onerror=()=>alert('No se pudo leer el archivo de copia de seguridad.');
  reader.readAsText(file);e.target.value='';
 }
 document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)closeModal(modal.id)}));
