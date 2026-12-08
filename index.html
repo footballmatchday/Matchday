@@ -314,7 +314,7 @@ function renderPassport(){
   if(!destinations.has(key))destinations.set(key,{city:m.city||"Ciudad sin indicar",country:m.country||"País sin indicar",matches:[]});
   destinations.get(key).matches.push(m);
  });
- const metrics=[["Viajes futboleros",matches.length],["Ciudades",cities.size],["Países",countries.size],["Destinos distintos",destinations.size]];
+ const metrics=[["Visitas registradas",matches.length],["Ciudades",cities.size],["Países",countries.size],["Destinos distintos",destinations.size]];
  $("passportMetrics").innerHTML=metrics.map(x=>'<div class="card"><div class="metric-label">'+x[0]+'</div><div class="metric">'+x[1]+'</div></div>').join("");
  $("passportDestinations").innerHTML=destinations.size?[...destinations.values()].map(d=>'<div class="stadium"><b>📍 '+esc(d.city)+'</b><div class="meta">'+esc(d.country)+' · '+d.matches.length+' visita(s)</div><div class="meta">Primera visita: '+esc([...d.matches].map(m=>m.date||"").filter(Boolean).sort()[0]||"Fecha sin indicar")+'</div></div>').join(""):'<div class="empty">Todavía no tienes destinos registrados. Añade la ciudad y el país al guardar un partido para empezar tu pasaporte.</div>';
  $("passportTimeline").innerHTML=matches.length?matches.map(m=>'<div class="achievement"><div class="ico">✈️</div><div><b>'+esc(m.city||"Ciudad sin indicar")+(m.country?" · "+esc(m.country):"")+'</b><div class="meta">'+esc(m.date||"Fecha sin indicar")+' · '+esc(m.homeTeam||"")+' vs '+esc(m.awayTeam||"")+'</div><div class="meta">🏟️ '+esc(m.stadium||"Estadio sin indicar")+'</div></div></div>').join(""):'<div class="empty">Cuando registres destinos, aquí aparecerá tu cronología de viajes futboleros.</div>';
