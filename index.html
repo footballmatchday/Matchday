@@ -3763,7 +3763,7 @@ function openDeleteAccountModal(){
  if(!currentUser){alert('Inicia sesión para gestionar tu cuenta.');return;}
  $('deleteAccountPassword').value='';$('deleteAccountPhrase').value='';$('deleteAccountStatus').textContent='';
  $('deleteAccountSubmit').disabled=false;$('deleteAccountSubmit').textContent='Eliminar definitivamente';
- openModal('deleteAccountModal');
+ openRouteModal('deleteAccountModal');
 }
 $('deleteAccountForm').addEventListener('submit',async e=>{
  e.preventDefault();
