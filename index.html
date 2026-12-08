@@ -874,7 +874,7 @@ async function selectHistoryTeam(index){
     for(const result of seasonResults)if(result.status==='fulfilled')events.push(...apiRows(result.value,['events','results','event']));
    }
   }
-  const normalizeClubName=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('es').trim().replace(/[^a-z0-9]+/g,' ');
+  const normalizeClubName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim().replace(/[^a-z0-9]+/g,' ');
   const teamKey=normalizeClubName(selectedHistoryTeam.name);
   const selectedId=String(selectedHistoryTeam.id||'');
   const normalizedEvents=events.map(normalizeHistoryEvent);
