@@ -952,13 +952,19 @@ async function installMatchdayApp(){if(matchdayIsInstalled()){refreshInstallUI()
 window.addEventListener('load',refreshInstallUI);
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)data=JSON.parse(raw);else{for(const k of ['matchday_collection_v7','matchday_collection_v6','matchday_collection_v5','matchday_collection_v4','matchday_collection_v3']){const old=localStorage.getItem(k);if(old){let x=JSON.parse(old);data.matches=Array.isArray(x)?x:(x.matches||x.partidos||[]);break}}}}catch(e){data={matches:[],plans:[]}}if(!Array.isArray(data.matches))data.matches=[];if(!Array.isArray(data.plans))data.plans=[]}
 let matchReminderTimer=null;
+const PLAN_NOTIFICATION_PROMPT_KEY='matchday-plan-notification-prompt-v1';
 function requestPlanNotifications(){
  const status=$('planReminderPermissionStatus');
  if(!('Notification' in window)){if(status)status.textContent='Este navegador no permite notificaciones. Puedes guardar los avisos en el calendario, pero no se mostrarán.';return;}
+ if(Notification.permission==='granted'){if(status)status.textContent='Notificaciones activadas. MATCHDAY no volverá a pedir permiso.';scheduleMatchReminders();return;}
+ if(Notification.permission==='denied'){if(status)status.textContent='Las notificaciones están desactivadas en los ajustes del navegador. Actívalas allí si quieres volver a recibir avisos.';return;}
+ let alreadyAsked=false;try{alreadyAsked=localStorage.getItem(PLAN_NOTIFICATION_PROMPT_KEY)==='1';}catch(error){}
+ if(alreadyAsked){if(status)status.textContent='MATCHDAY ya pidió permiso anteriormente y no volverá a preguntarlo. Si lo desactivaste, puedes reactivarlo desde los ajustes del navegador.';return;}
+ try{localStorage.setItem(PLAN_NOTIFICATION_PROMPT_KEY,'1');}catch(error){}
  Notification.requestPermission().then(permission=>{
-  if(status)status.textContent=permission==='granted'?'Notificaciones activadas. Recibirás avisos de tus próximos planes mientras MATCHDAY esté abierto.':permission==='denied'?'El navegador ha bloqueado las notificaciones. Puedes cambiarlo en sus ajustes.':'No se ha concedido permiso para notificaciones.';
+  if(status)status.textContent=permission==='granted'?'Notificaciones activadas. MATCHDAY no volverá a pedir permiso.':permission==='denied'?'Has rechazado las notificaciones. No volveremos a pedir permiso; puedes cambiarlo desde los ajustes del navegador.':'No se ha concedido permiso. MATCHDAY no volverá a preguntarlo automáticamente.';
   scheduleMatchReminders();
- });
+ }).catch(error=>{console.warn('No se pudo solicitar permiso para notificaciones',error);if(status)status.textContent='No se pudo solicitar el permiso. Puedes revisar los ajustes de notificaciones del navegador.';});
 }
 function scheduleMatchReminders(){
  if(matchReminderTimer)clearTimeout(matchReminderTimer);
