@@ -20,7 +20,7 @@ header{position:sticky;top:0;z-index:5;background:#08111feF;backdrop-filter:blur
 button,.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;background:var(--green);color:#062016;cursor:pointer}button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}button.danger{background:#46212b;color:#ffdce0}button:active{transform:scale(.98)}
 .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin-top:18px}
 
-.category-groups-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-groups-grid .stadium,.category-group-list .stadium{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 12px}.category-groups-grid .badge,.category-group-list .badge{white-space:nowrap}@media(max-width:600px){.category-groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.more-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:17px;font-size:15px}.more-grid .meta{font-weight:400;color:var(--muted)}
+.league-catalog-grid[hidden]{display:none!important}.league-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.league-country-card{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-width:0;padding:16px}.league-country-name{font-weight:850}.league-country-arrow{color:var(--green);font-size:12px;white-space:nowrap}.league-catalog-league{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}.league-catalog-league b{overflow-wrap:anywhere}@media(max-width:600px){.league-catalog-grid{grid-template-columns:1fr}.league-country-card{flex-wrap:wrap}}.category-groups-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-groups-grid .stadium,.category-group-list .stadium{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 12px}.category-groups-grid .badge,.category-group-list .badge{white-space:nowrap}@media(max-width:600px){.category-groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.more-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:17px;font-size:15px}.more-grid .meta{font-weight:400;color:var(--muted)}
  .home-hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #28506a;border-radius:22px;background:radial-gradient(circle at 88% 18%,#1d5b55 0,transparent 34%),linear-gradient(125deg,#142c42,#0d1a2b 70%);box-shadow:0 16px 40px #0003}.home-hero h1{max-width:650px;font-size:clamp(30px,5vw,46px);margin:9px 0}.home-hero p{max-width:560px}.home-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.home-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:112px;background:linear-gradient(145deg,var(--panel),#0e1929);border:1px solid var(--line);border-radius:16px;padding:17px}.home-metric .metric-label{display:flex;align-items:center;justify-content:center;min-height:2.6em;line-height:1.25;text-align:center}.home-metric strong{display:block;font-size:clamp(25px,4vw,34px);font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.1;margin-top:4px}.home-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.home-feature{min-height:190px}.home-feature h2{margin:12px 0 5px}.home-feature .home-detail{color:var(--muted);font-size:13px;line-height:1.55}.home-feature .home-link{margin-top:16px}
 nav{display:flex;gap:7px;overflow:auto;padding:12px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line)}
 nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent}nav button.active{background:#163b35;color:var(--green);border-color:#24634e}
@@ -403,9 +403,25 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <div class="team-history-search" id="teamHistorySources"><div class="eyebrow">FUENTES COMPLEMENTARIAS</div><p class="muted">Puedes contrastar el historial en BeSoccer y FotMob, además de las bases de datos regionales. Se abren en otra pestaña: MATCHDAY no extrae automáticamente sus páginas.</p><div id="teamHistorySourceLinks" class="toolbar"></div><p class="meta">BeSoccer podrá conectarse automáticamente cuando exista acceso autorizado a su API. FotMob requiere permiso expreso para una integración automática.</p></div>
  <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
 </section>
+<section class="page" id="categories">
+ <div class="page-heading"><div><div class="eyebrow">FÚTBOL INTERNACIONAL</div><h1>Catálogo de ligas</h1><p class="muted">Competiciones de fútbol disponibles en países de todo el mundo. El catálogo está precargado y aparece completo al abrirlo.</p></div></div>
+ <div class="stat-strip" id="leagueCatalogStats"><div class="stat-tile"><strong>—</strong><span>PAÍSES</span></div><div class="stat-tile"><strong>—</strong><span>LIGAS</span></div><div class="stat-tile"><strong>—</strong><span>GRUPOS ESPAÑOLES</span></div><div class="stat-tile"><strong>—</strong><span>FUENTE</span></div></div>
+ <div class="team-history-search">
+  <label for="leagueCatalogSearch">Buscar país o competición</label>
+  <input id="leagueCatalogSearch" type="search" placeholder="Buscar país, por ejemplo Inglaterra o España…" oninput="filterLeagueCatalog()">
+  <div class="meta" id="leagueCatalogStatus" role="status">Cargando catálogo guardado…</div>
+ </div>
+ <div id="leagueCatalogCountries" class="league-catalog-grid"></div>
+ <div id="leagueCatalogCountryView" hidden>
+  <div class="toolbar"><button class="secondary" type="button" onclick="showLeagueCatalogCountries()">← Todos los países</button><span class="eyebrow" id="leagueCatalogCountryTitle"></span></div>
+  <div id="leagueCatalogLeagues" class="league-catalog-grid"></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba los países de todo el mundo, no solo España, y muestra aquellos con ligas disponibles. Los datos se preparan previamente y se muestran juntos al abrir esta sección. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación configurados en el buscador.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
+</section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
 <button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
 
+<button class="secondary" onclick="showPage('categories')">🏆 Catálogo de categorías <span class="meta">Ligas disponibles en todo el mundo</span></button>
 <button class="secondary" onclick="showPage('stadiums')">📍 Estadios <span class="meta">Mapa y fichas de campos</span></button>
 <button class="secondary" onclick="showPage('passport')">🧭 Pasaporte <span class="meta">Ciudades, países y rutas</span></button>
 <button class="secondary" onclick="showPage('calendar')">▦ Calendario <span class="meta">Próximos partidos y planes</span></button>
@@ -609,7 +625,7 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(sessionData.session?.user)activateSession(sessionData.session.user);
  else showAuth();
 });
-function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch'].includes(name)?'more':name==='matchDetailsPage'?'matches':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch','categories'].includes(name)?'more':name==='matchDetailsPage'?'matches':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='categories')loadLeagueCatalog();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
@@ -664,6 +680,57 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
  area.addEventListener('pointerup',finish,{passive:true});
  area.addEventListener('pointercancel',reset,{passive:true});
 })();
+
+let leagueCatalogCountries=[],leagueCatalogLeaguesByCountry=new Map(),leagueCatalogLoaded=false,leagueCatalogLoading=false,leagueCatalogSelected='';
+const spanishConfiguredLeagues=[
+ {name:'Primera Federación',groups:['Grupo 1','Grupo 2']},
+ {name:'Segunda Federación',groups:['Grupo 1','Grupo 2','Grupo 3','Grupo 4','Grupo 5']},
+ {name:'Tercera Federación',groups:Array.from({length:18},(_,i)=>'Grupo '+(i+1))}
+];
+function renderLeagueCatalog(){
+ const stats=$('leagueCatalogStats');
+ const total=leagueCatalogCountries.reduce((n,c)=>n+(leagueCatalogLeaguesByCountry.get(c)||[]).length,0);
+ if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES CON LIGAS'],[leagueCatalogSelected?(leagueCatalogLeaguesByCountry.get(leagueCatalogSelected)?.length||0):total,'COMPETICIONES'],['25','GRUPOS ESPAÑOLES'],['TheSportsDB','FUENTE']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
+ const host=$('leagueCatalogCountries');if(!host)return;
+ const q=String($('leagueCatalogSearch')?.value||'').trim().toLocaleLowerCase();
+ const filtered=leagueCatalogCountries.filter(country=>!q||country.toLocaleLowerCase().includes(q));
+ host.innerHTML=filtered.length?filtered.map(country=>'<button type="button" class="secondary league-country-card" data-country="'+esc(country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(country)+'</span><span class="league-country-arrow">Ver ligas →</span></button>').join(''):'<div class="empty">No hay países con ligas que coincidan con la búsqueda.</div>';
+}
+async function loadLeagueCatalog(){
+ if(leagueCatalogLoading||leagueCatalogLoaded)return;
+ leagueCatalogLoading=true;
+ const status=$('leagueCatalogStatus');
+ try{
+  const response=await fetch('./data/league-catalog.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('No se pudo leer el catálogo');
+  const payload=await response.json();
+  const countries=Array.isArray(payload.countries)?payload.countries:[];
+  leagueCatalogLeaguesByCountry=new Map();
+  countries.forEach(row=>{
+   const name=String(row.name||'').trim();if(!name)return;
+   const leagues=Array.isArray(row.leagues)?row.leagues.map(x=>({name:String(x.name||'').trim(),source:'TheSportsDB'})).filter(x=>x.name):[];
+   if(/^spain$/i.test(name))spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>leagues.push({name:league.name+' · '+group,source:'MATCHDAY'})));
+   const seen=new Set();
+   const unique=leagues.filter(x=>{const key=x.name.toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+   if(unique.length)leagueCatalogLeaguesByCountry.set(/^spain$/i.test(name)?'España':name,unique);
+  });
+  leagueCatalogCountries=[...leagueCatalogLeaguesByCountry.keys()].sort((a,b)=>a.localeCompare(b,'es'));
+  leagueCatalogLoaded=true;renderLeagueCatalog();
+  const generated=payload.generatedAt?new Date(payload.generatedAt).toLocaleDateString('es-ES'):'fecha no indicada';
+  if(status)status.textContent=leagueCatalogCountries.length?'Catálogo precargado · '+leagueCatalogCountries.length+' países · actualizado '+generated+'.':'El catálogo todavía no tiene datos publicados. Vuelve a intentarlo más tarde.';
+ }catch(error){if(status)status.textContent='No se ha podido abrir el catálogo precargado. Comprueba tu conexión e inténtalo de nuevo.';}
+ finally{leagueCatalogLoading=false;}
+}
+function filterLeagueCatalog(){renderLeagueCatalog();}
+function openLeagueCatalogCountry(country){
+ leagueCatalogSelected=country;$('leagueCatalogCountries').hidden=true;$('leagueCatalogCountryView').hidden=false;
+ const leagues=leagueCatalogLeaguesByCountry.get(country)||[];
+ $('leagueCatalogCountryTitle').textContent='🌍 '+country+' · '+leagues.length+' competiciones';
+ $('leagueCatalogLeagues').innerHTML=leagues.length?leagues.map(row=>'<article class="league-catalog-league"><b>🏆 '+esc(row.name)+'</b><span class="badge">'+(row.source==='MATCHDAY'?'Grupo configurado':'Disponible en MATCHDAY')+'</span></article>').join(''):'<div class="empty">No hay ligas disponibles para este país.</div>';
+ renderLeagueCatalog();
+}
+function showLeagueCatalogCountries(){leagueCatalogSelected='';$('leagueCatalogCountryView').hidden=true;$('leagueCatalogCountries').hidden=false;renderLeagueCatalog();}
+
 function openRouteModal(id){const modal=$(id);if(!modal)return;modal.classList.add('open');history.pushState({matchday:true,type:'modal',modal:id,page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 function handleMatchdayPopState(event){const state=event.state;if(state&&state.matchday){if(state.type==='modal'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}if(state.type==='page'&&state.page){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page);return}if(state.type==='root'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page||'home');return}}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 if(!history.state||!history.state.matchday)history.replaceState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
