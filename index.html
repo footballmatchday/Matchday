@@ -3773,10 +3773,14 @@ $('deleteAccountForm').addEventListener('submit',async e=>{
  if(phrase!=='ELIMINAR'){$('deleteAccountStatus').textContent='Escribe exactamente ELIMINAR para confirmar.';return;}
  if(!password){$('deleteAccountStatus').textContent='Introduce tu contraseña actual.';return;}
  accountDeletionInProgress=true;
+ clearTimeout(syncTimer);syncRequested=false;
  const button=$('deleteAccountSubmit');button.disabled=true;button.textContent='Verificando cuenta…';
  $('deleteAccountStatus').textContent='Confirmando tu identidad y preparando el borrado seguro…';
  try{
   const email=currentUser.email;
+  const syncDeadline=Date.now()+10000;
+  while(syncBusy&&Date.now()<syncDeadline)await new Promise(resolve=>setTimeout(resolve,100));
+  if(syncBusy)throw new Error('La sincronización sigue en curso. Espera unos segundos e inténtalo de nuevo.');
   const {error:reauthError}=await supabaseClient.auth.signInWithPassword({email,password});
   $('deleteAccountPassword').value='';
   if(reauthError)throw new Error('No se pudo verificar la contraseña. Comprueba los datos e inténtalo de nuevo.');
@@ -3789,7 +3793,7 @@ $('deleteAccountForm').addEventListener('submit',async e=>{
   clearTimeout(syncTimer);
   try{localStorage.removeItem(KEY);}catch(storageError){console.warn('No se pudo limpiar la copia local de esta cuenta:',storageError);}
   data={matches:[],plans:[],favoriteTeam:''};
-  try{await supabaseClient.auth.signOut();}catch(signOutError){console.warn('La cuenta ya se ha eliminado; no se pudo cerrar la sesión local:',signOutError);}
+  try{await supabaseClient.auth.signOut({scope:'local'});}catch(signOutError){console.warn('La cuenta ya se ha eliminado; no se pudo cerrar la sesión local:',signOutError);}
   accountDeletionInProgress=false;
   closeModal('deleteAccountModal');showAuth('Tu cuenta MATCHDAY y los datos sincronizados se han eliminado. Las copias exportadas fuera de la aplicación permanecen donde las guardaste.');
  }catch(error){
