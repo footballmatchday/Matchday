@@ -1264,7 +1264,7 @@ function renderAutomaticMatchDetails(m,host,event,stats,lineup,timeline,eventId)
  const lineupHtml=manualMatchLineupHTML(m)||autoLineupHtml;
  const timelineHtml=timeline.length?'<ol class="match-detail-timeline">'+timeline.slice().sort((a,b)=>(parseInt(a.intTime||a.time||0)-parseInt(b.intTime||b.time||0))).map(x=>'<li><b>'+esc(detailVal(x,["intTime","time"])||"?")+'′</b> '+esc(detailVal(x,["strEvent","strTimeline","event"])||"Acción")+' · '+esc(detailVal(x,["strPlayer","player"])||"Jugador no indicado")+'</li>').join("")+'</ol>':'<p class="muted">No hay cronología disponible.</p>';
  const meta=[detailVal(event,["strLeague"]),detailVal(event,["strSeason"]),detailVal(event,["intRound"])?"Jornada "+detailVal(event,["intRound"]):"",detailVal(event,["strVenue"]),detailVal(event,["strReferee"])].filter(Boolean).map(esc).join(" · ");
- const source=event.__source||"TheSportsDB",sourceUrl=source==="API-Football"?"https://www.api-football.com/":"https://www.thesportsdb.com/event/"+encodeURIComponent(eventId);
+ const source=event.__source||"TheSportsDB",sourceUrl=source.includes("API-Football")?"https://www.api-football.com/":"https://www.thesportsdb.com/event/"+encodeURIComponent(eventId);
  host.innerHTML='<div class="match-detail-hero"><div class="eyebrow">FICHA DEL ENCUENTRO · '+esc(source.toUpperCase())+'</div><h3>'+esc(m.homeTeam)+' '+esc(m.homeGoals)+' – '+esc(m.awayGoals)+' '+esc(m.awayTeam)+'</h3><p class="muted">'+esc(m.date||"Fecha sin indicar")+(meta?" · "+meta:"")+'</p></div>'+renderMatchDetailTabs(statHtml,lineupHtml,timelineHtml,personalMatchDetails(m),'<p class="meta">Fuente: <a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(source)+' ↗</a>. La disponibilidad depende de la competición y de los datos publicados por la fuente.</p><div class="actions"><button class="secondary" onclick="loadMatchDetailsAgain()">Actualizar información</button></div>')+matchDetailsEditorHTML(m);
 }
 
@@ -1374,6 +1374,29 @@ async function loadMatchDetails(id,forceRefresh=false){
   const stats=results[0].status==="fulfilled"?detailRows(results[0].value,["eventstats","stats","results"]):[];
   const lineup=results[1].status==="fulfilled"?detailRows(results[1].value,["lineup","lineups","players"]):[];
   const timeline=results[2].status==="fulfilled"?detailRows(results[2].value,["timeline","events"]):[];
+  if(!stats.length||!lineup.length||!timeline.length){
+   try{
+    const fallbackFixture=await discoverApiFootballFixture(m);
+    if(fallbackFixture){
+     const fallbackPayload=await matchdayApiFootball("details",{fixtureId:Number(fallbackFixture.fixture?.id)});
+     const fallback=normalizeApiFootballDetails(fallbackFixture,fallbackPayload);
+     const finalStats=stats.length?stats:fallback.stats;
+     const finalLineup=lineup.length?lineup:fallback.lineup;
+     const finalTimeline=timeline.length?timeline:fallback.timeline;
+     if(!stats.length||!lineup.length||!timeline.length)event={...fallback.event,__source:"API-Football + TheSportsDB"};
+     if((m.homeGoals===""||m.homeGoals==null)&&fallbackFixture.goals?.home!=null)m.homeGoals=String(fallbackFixture.goals.home);
+     if((m.awayGoals===""||m.awayGoals==null)&&fallbackFixture.goals?.away!=null)m.awayGoals=String(fallbackFixture.goals.away);
+     if(!m.competition&&fallback.event.strLeague)m.competition=String(fallback.event.strLeague);
+     const fixtureId=Number(fallbackFixture.fixture?.id);
+     m.apiFootballFixtureId=fixtureId;
+     m.matchDetails={source:"API-Football + TheSportsDB",eventId:String(fixtureId),stats:finalStats,lineup:finalLineup,timeline:finalTimeline,event:event,updatedAt:new Date().toISOString()};
+     m.matchDetailsFetchedAt=m.matchDetails.updatedAt;save();
+     renderAutomaticMatchDetails(m,host,event,finalStats,finalLineup,finalTimeline,String(fixtureId));
+     const autoStatus=$("matchAutoStatus");if(autoStatus)autoStatus.textContent="Consulta completada con dos fuentes. "+(finalStats.length?"Estadísticas encontradas. ":"No hay estadísticas disponibles. ")+(finalLineup.length?"Alineaciones encontradas. ":"No hay alineaciones disponibles. ")+(finalTimeline.length?"Cronología encontrada.":"Cronología no disponible.");
+     return;
+    }
+   }catch(error){console.warn("MATCHDAY: respaldo API-Football no disponible",error);}
+  }
   m.matchDetails={source:"TheSportsDB",eventId:eventId,stats:stats,lineup:lineup,timeline:timeline,event:event,updatedAt:new Date().toISOString()};
   m.matchDetailsFetchedAt=m.matchDetails.updatedAt;save();
   renderAutomaticMatchDetails(m,host,event,stats,lineup,timeline,eventId);
