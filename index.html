@@ -1309,16 +1309,15 @@ footer{padding-bottom:28px}
 @media(max-width:760px){
  header{margin:10px 12px 6px;padding:12px 14px;border-radius:20px}
  nav#nav{
-  position:fixed!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;
-  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
-  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  width:calc(100vw - 20px)!important;max-width:560px!important;min-width:0!important;
-  margin:0!important;padding:6px!important;gap:3px!important;overflow:hidden!important;box-sizing:border-box!important;
+  position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+  transform:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:calc(100% - 24px)!important;max-width:560px!important;min-width:0!important;
+  margin:8px auto 12px!important;padding:6px!important;gap:3px!important;overflow:hidden!important;box-sizing:border-box!important;
   background:#101b2de8!important;border:1px solid #ffffff26;border-radius:999px;
-  box-shadow:0 18px 48px #0009;z-index:1000!important;
+  box-shadow:0 12px 32px #0005;z-index:6!important;
  }
  nav#nav button{display:flex!important;width:100%!important;min-width:0!important;flex:none!important;justify-content:center!important;white-space:nowrap;font-size:clamp(9px,2.7vw,11px);padding:11px 2px!important}
- main{padding:18px 13px calc(112px + env(safe-area-inset-bottom))}
+ main{padding:18px 13px 70px}
  .home-hero,.premium-dashboard-hero{border-radius:23px!important}
  .card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,.memory-photo-card,.stat-tile,.home-metric,.season-summary,.home-feature,.plan-card,.achievement,.stadium{border-radius:18px!important}
 }
