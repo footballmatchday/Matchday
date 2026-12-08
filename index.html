@@ -2978,6 +2978,11 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 #calendarMonthGrid>.calendar-day{display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:100%;box-sizing:border-box;}
 @media(max-width:700px){#calendarMonthGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important;grid-auto-rows:minmax(76px,auto)}#calendarMonthGrid>.calendar-day{min-height:76px;padding:5px 2px}}
 </style>
+<style>
+/* Diferenciar los partidos ya registrados de los planes futuros en la cuadrícula. */
+#calendarMonthGrid .calendar-planned-match.played>small{color:#58a987!important}
+#calendarMonthGrid .calendar-planned-match.played .calendar-match-vs{color:#58a987!important}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -4487,18 +4492,31 @@ let calendarViewDate = new Date();
 let calendarViewMode='month';
 let calendarSelectedDate=calendarDateKey(new Date());
 function calendarDateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function calendarGetEvents(){
- const out={};const add=(date,event)=>{if(date)(out[date]||(out[date]=[])).push(event)};
- (data.plans||[]).forEach(p=>{if(p.date)add(p.date,{type:'planned',title:p.teams||'Partido por definir',homeTeam:p.calendarHomeTeam||'',awayTeam:p.calendarAwayTeam||'',homeCrest:p.calendarHomeCrest||'',awayCrest:p.calendarAwayCrest||'',time:p.kickoffTime||'',id:p.id,stadium:p.stadium||'',place:p.transport||'',notes:p.notes||p.travelNotes||''})});
-
- Object.values(out).forEach(list=>list.sort((x,y)=>(x.time||'').localeCompare(y.time||'')));return out;
+function calendarNormalizeDateKey(value){
+ const key=String(value??'').trim().slice(0,10),match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+ if(!match)return '';
+ const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]),check=new Date(Date.UTC(year,month-1,day));
+ return check.getUTCFullYear()===year&&check.getUTCMonth()===month-1&&check.getUTCDate()===day?key:'';
 }
-function changeCalendarMonth(delta){if(calendarViewMode==='week'){const d=new Date(calendarSelectedDate+'T00:00:00');d.setDate(d.getDate()+delta*7);calendarSelectedDate=calendarDateKey(d);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1)}else{calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);/* Mantener la selección dentro del mes visible: evita mostrar el detalle de un día del mes anterior. */calendarSelectedDate=calendarDateKey(calendarViewDate)}renderMonthCalendar()}
-function goToCalendarToday(){const d=new Date();calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1);calendarSelectedDate=calendarDateKey(d);renderMonthCalendar()}
+function calendarDateFromKey(value){
+ const key=calendarNormalizeDateKey(value);if(!key)return new Date(NaN);
+ const [year,month,day]=key.split('-').map(Number);
+ return new Date(year,month-1,day,12,0,0,0);
+}
+function calendarGetEvents(){
+ const out={};
+ const add=(date,event)=>{const key=calendarNormalizeDateKey(date);if(key)(out[key]||(out[key]=[])).push(event)};
+ (data.plans||[]).forEach(p=>add(p.date,{type:'planned',title:p.teams||'Partido por definir',homeTeam:p.calendarHomeTeam||'',awayTeam:p.calendarAwayTeam||'',homeCrest:p.calendarHomeCrest||'',awayCrest:p.calendarAwayCrest||'',time:p.kickoffTime||'',id:p.id,stadium:p.stadium||'',place:p.transport||'',notes:p.notes||p.travelNotes||''}));
+ (data.matches||[]).forEach(m=>add(m.date,{type:'played',title:[m.homeTeam,m.awayTeam].filter(Boolean).join(' vs ')||'Partido registrado',homeTeam:m.homeTeam||'',awayTeam:m.awayTeam||'',homeCrest:m.homeCrest||'',awayCrest:m.awayCrest||'',time:m.kickoffTime||'',id:m.id,stadium:m.stadium||'',place:[m.city,m.country].filter(Boolean).join(', '),notes:m.competition||''}));
+ Object.values(out).forEach(list=>list.sort((x,y)=>(x.time||'').localeCompare(y.time||'')));
+ return out;
+}
+function changeCalendarMonth(delta){if(calendarViewMode==='week'){const d=calendarDateFromKey(calendarSelectedDate);d.setDate(d.getDate()+delta*7);calendarSelectedDate=calendarDateKey(d);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1,12)}else{calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);/* Mantener la selección dentro del mes visible: evita mostrar el detalle de un día del mes anterior. */calendarSelectedDate=calendarDateKey(calendarViewDate)}renderMonthCalendar()}
+function goToCalendarToday(){const d=new Date();calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1,12);calendarSelectedDate=calendarDateKey(d);renderMonthCalendar()}
 function setCalendarViewMode(mode){calendarViewMode=mode==='week'?'week':'month';renderMonthCalendar()}
-function selectCalendarDate(key){calendarSelectedDate=key;const d=new Date(key+'T00:00:00');calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1);renderMonthCalendar()}
+function selectCalendarDate(key){const normalized=calendarNormalizeDateKey(key);if(!normalized)return;calendarSelectedDate=normalized;const d=calendarDateFromKey(normalized);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1,12);renderMonthCalendar()}
 function renderCalendarSelectedDay(events){
- const host=$('calendarSelectedDay');if(!host)return;const d=new Date(calendarSelectedDate+'T00:00:00');
+ const host=$('calendarSelectedDay');if(!host)return;const d=calendarDateFromKey(calendarSelectedDate);
  const heading=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
  const list=events[calendarSelectedDate]||[];
  const cards=list.map(ev=>'<article class="calendar-selected-event '+ev.type+'"><div class="calendar-selected-event-main"><span class="calendar-selected-time">'+esc(ev.time||'Hora por confirmar')+'</span><b>'+esc(ev.title)+'</b>'+(ev.stadium?'<span class="meta">🏟️ '+esc(ev.stadium)+'</span>':'')+(ev.place?'<span class="meta">📍 '+esc(ev.place)+'</span>':'')+(ev.notes?'<span class="meta">'+esc(ev.notes)+'</span>':'')+'</div><button type="button" class="secondary" data-event-id="'+esc(String(ev.id))+'" onclick="'+(ev.type==='planned'?'editPlan(this.dataset.eventId)':'openMatchDetails(this.dataset.eventId)')+'">'+(ev.type==='planned'?'Editar plan':'Ver partido')+'</button></article>').join('');
@@ -4507,7 +4525,7 @@ function renderCalendarSelectedDay(events){
 function calendarOpenEvent(el){const id=el.dataset.eventId;if(el.dataset.eventType==='planned')editPlan(id);else openMatchDetails(id)}
 function renderMonthCalendar(){
  if(!matchCrestHydrationRunning)hydrateMissingMatchCrests();
- const events=calendarGetEvents(),selected=new Date(calendarSelectedDate+'T00:00:00');
+ const events=calendarGetEvents(),selected=calendarDateFromKey(calendarSelectedDate);
  let start,total,title,firstOffset=0,daysInMonth=0;
  if(calendarViewMode==='week'){
   start=new Date(selected);start.setDate(start.getDate()-((start.getDay()+6)%7));total=7;
@@ -4516,9 +4534,9 @@ function renderMonthCalendar(){
   title=fmt.format(start)+' – '+fmt.format(last)+' '+last.getFullYear();
  }else{
   const y=calendarViewDate.getFullYear(),m=calendarViewDate.getMonth();
-  const first=new Date(y,m,1);daysInMonth=new Date(y,m+1,0).getDate();
+  const first=new Date(y,m,1,12);daysInMonth=new Date(y,m+1,0,12).getDate();
   firstOffset=(first.getDay()+6)%7;
-  start=new Date(y,m,1);total=Math.ceil((firstOffset+daysInMonth)/7)*7;
+  start=new Date(y,m,1,12);total=Math.ceil((firstOffset+daysInMonth)/7)*7;
   const label=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(first);
   title=label.charAt(0).toUpperCase()+label.slice(1);
  }
@@ -4539,7 +4557,7 @@ function renderMonthCalendar(){
     const matchup=ev.homeTeam&&ev.awayTeam
       ?'<span class="calendar-matchup"><span class="calendar-match-side">'+home+'<b>'+esc(ev.homeTeam)+'</b></span><span class="calendar-match-vs">VS</span><span class="calendar-match-side">'+away+'<b>'+esc(ev.awayTeam)+'</b></span></span>'
       :'<span class="calendar-matchup calendar-matchup-pending"><span class="calendar-match-pending-icon">⚽</span><b>'+esc(ev.title||'Partido por definir')+'</b></span>';
-    return '<span class="calendar-planned-match">'+(ev.time?'<small>'+esc(ev.time)+'</small>':'')+matchup+'</span>';
+    return '<span class="calendar-planned-match '+(ev.type==='played'?'played':'planned')+'">'+(ev.time?'<small>'+esc(ev.time)+'</small>':'')+matchup+'</span>';
    }).join('');
    if(list.length>1)eventMarkup+='<span class="calendar-circle-more">+'+(list.length-1)+'</span>';
   }
