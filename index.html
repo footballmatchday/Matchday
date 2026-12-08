@@ -2845,6 +2845,81 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  #calendarMonthGrid .calendar-circle-crests img,#calendarMonthGrid .calendar-circle-fallback{width:clamp(12px,3.8vw,17px)!important;height:clamp(12px,3.8vw,17px)!important}
 }
 </style>
+<style>
+/* Vista tipo agenda futbolera: solo partidos planeados, en tarjetas rectangulares. */
+#calendarMonthGrid{
+ display:grid!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(104px,auto)!important;
+ align-items:stretch!important;
+ gap:7px!important;
+ width:100%!important;min-width:0!important;
+}
+#calendarMonthGrid .calendar-day{
+ aspect-ratio:auto!important;
+ width:100%!important;min-width:0!important;min-height:104px!important;
+ height:auto!important;box-sizing:border-box!important;
+ border-radius:11px!important;
+ padding:7px 5px!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:6px!important;
+}
+#calendarMonthGrid .calendar-day-empty{visibility:hidden!important}
+#calendarMonthGrid .calendar-day-number{
+ align-self:stretch!important;text-align:center!important;
+ width:auto!important;height:auto!important;min-height:22px!important;
+ border-radius:5px!important;font-size:12px!important;font-weight:900!important;
+}
+#calendarMonthGrid .calendar-circle-content{
+ display:flex!important;flex:1 1 auto!important;min-height:0!important;
+ width:100%!important;justify-content:flex-start!important;align-items:stretch!important;
+}
+#calendarMonthGrid .calendar-planned-match{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;
+}
+#calendarMonthGrid .calendar-planned-match>small{
+ text-align:center!important;font-size:9px!important;color:var(--muted)!important;font-weight:800!important;
+}
+#calendarMonthGrid .calendar-matchup{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr)!important;
+ align-items:center!important;gap:2px!important;width:100%!important;min-width:0!important;
+}
+#calendarMonthGrid .calendar-match-side{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:3px!important;min-width:0!important;
+}
+#calendarMonthGrid .calendar-match-side img,
+#calendarMonthGrid .calendar-match-crest-fallback{
+ width:clamp(20px,4vw,32px)!important;height:clamp(20px,4vw,32px)!important;
+ object-fit:contain!important;flex:none!important;
+}
+#calendarMonthGrid .calendar-match-side b{
+ display:block!important;width:100%!important;min-width:0!important;
+ font-size:clamp(7px,1.15vw,10px)!important;line-height:1.12!important;
+ text-align:center!important;overflow-wrap:anywhere!important;
+}
+#calendarMonthGrid .calendar-match-vs{font-size:8px!important;text-align:center!important;color:var(--muted)!important;font-weight:900!important}
+#calendarMonthGrid .calendar-matchup-pending{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:4px!important}
+#calendarMonthGrid .calendar-match-pending-icon{font-size:18px!important}
+#calendarMonthGrid .calendar-matchup-pending b{font-size:9px!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+#calendarMonthGrid .calendar-day.has-events{background:var(--surface-2)!important;border:1px solid var(--border)!important}
+#calendarMonthGrid .calendar-day.has-events.is-selected{border:2px solid var(--accent)!important}
+#calendarMonthGrid .calendar-circle-more{align-self:center!important;font-size:9px!important}
+@media(max-width:700px){
+ #calendarMonthGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:minmax(94px,auto)!important;gap:4px!important}
+ #calendarMonthGrid .calendar-day{min-height:94px!important;padding:5px 2px!important;border-radius:8px!important;gap:4px!important}
+ #calendarMonthGrid .calendar-day-number{font-size:11px!important;min-height:18px!important}
+ #calendarMonthGrid .calendar-matchup{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr)!important;gap:1px!important}
+ #calendarMonthGrid .calendar-match-side img,#calendarMonthGrid .calendar-match-crest-fallback{width:clamp(15px,4.4vw,25px)!important;height:clamp(15px,4.4vw,25px)!important}
+ #calendarMonthGrid .calendar-match-side b{font-size:clamp(6px,1.65vw,8px)!important;line-height:1.05!important}
+ #calendarMonthGrid .calendar-match-vs{font-size:6px!important}
+ #calendarMonthGrid .calendar-planned-match>small{font-size:8px!important}
+ #calendarMonthGrid .calendar-matchup-pending b{font-size:7px!important}
+ .calendar-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}
+ .calendar-weekdays span{min-width:0!important;text-align:center!important;font-size:clamp(8px,2.1vw,10px)!important;padding:6px 0!important}
+}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -4335,14 +4410,15 @@ function renderPassport(){
 function openPlan(){$("planForm").reset();$("planEditId").value='';$("planModal").querySelector('.modalhead h2').textContent='Nuevo partido que quiero ver';refreshPlanNotificationUI();openRouteModal("planModal")}
 function editPlan(id){const p=(data.plans||[]).find(x=>String(x.id)===String(id));if(!p)return;$("planForm").reset();$("planEditId").value=String(p.id);$("planTeams").value=p.teams||'';$("planDate").value=p.date||'';$("planKickoffTime").value=p.kickoffTime||'';$("planReminderLead").value=p.reminderLead||'';$("planStadium").value=p.stadium||'';$("planTransport").value=p.transport||'';$("planAccommodation").value=p.accommodation||'';$("planBudget").value=p.budget??'';$("planDistanceKm").value=p.distanceKm??'';$("planTravelNotes").value=p.travelNotes||'';$("planNotes").value=p.notes||'';$("planModal").querySelector('.modalhead h2').textContent='Editar plan';refreshPlanNotificationUI();openRouteModal("planModal")}
 $('planForm').onsubmit=e=>{e.preventDefault();const editId=$('planEditId').value,old=(data.plans||[]).find(p=>String(p.id)===String(editId))||{},date=$('planDate').value,kickoffTime=$('planKickoffTime').value,reminderLead=$('planReminderLead').value,kickoffAt=date&&kickoffTime?new Date(date+'T'+kickoffTime).getTime():NaN;if(reminderLead&&(!date||!kickoffTime||!Number.isFinite(kickoffAt)||kickoffAt<=Date.now())){alert('Para activar un recordatorio, indica una fecha y hora futuras.');return;}const updated={teams:$('planTeams').value.trim(),date,kickoffTime,reminderLead,reminderSentAt:(old.date!==date||old.kickoffTime!==kickoffTime||old.reminderLead!==reminderLead)?'':(old.reminderSentAt||''),stadium:$('planStadium').value,transport:$('planTransport').value,accommodation:$('planAccommodation').value,budget:$('planBudget').value,distanceKm:$('planDistanceKm').value,travelNotes:$('planTravelNotes').value,notes:$('planNotes').value};if(editId){const index=data.plans.findIndex(p=>String(p.id)===String(editId));if(index>=0)data.plans[index]={...data.plans[index],...updated};}else data.plans.push({id:Date.now(),...updated});save();closeModal('planModal')};
+let planCrestHydrationRunning=false;
 let calendarViewDate = new Date();
 let calendarViewMode='month';
 let calendarSelectedDate=calendarDateKey(new Date());
 function calendarDateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function calendarGetEvents(){
  const out={};const add=(date,event)=>{if(date)(out[date]||(out[date]=[])).push(event)};
- (data.plans||[]).forEach(p=>{if(p.date)add(p.date,{type:'planned',title:p.teams||'Partido por definir',time:p.kickoffTime||'',id:p.id,stadium:p.stadium||'',place:p.transport||'',notes:p.notes||p.travelNotes||''})});
- (data.matches||[]).forEach(m=>{if(m.date)add(m.date,{type:'played',title:[m.homeTeam,m.awayTeam].filter(Boolean).join(' vs ')||'Partido registrado',homeTeam:m.homeTeam||'',awayTeam:m.awayTeam||'',homeCrest:m.homeCrest||'',awayCrest:m.awayCrest||'',time:m.kickoffTime||m.time||'',id:m.id,stadium:m.stadium||'',place:[m.city,m.country].filter(Boolean).join(', '),notes:m.memory||''})});
+ (data.plans||[]).forEach(p=>{if(p.date)add(p.date,{type:'planned',title:p.teams||'Partido por definir',homeTeam:p.calendarHomeTeam||'',awayTeam:p.calendarAwayTeam||'',homeCrest:p.calendarHomeCrest||'',awayCrest:p.calendarAwayCrest||'',time:p.kickoffTime||'',id:p.id,stadium:p.stadium||'',place:p.transport||'',notes:p.notes||p.travelNotes||''})});
+
  Object.values(out).forEach(list=>list.sort((x,y)=>(x.time||'').localeCompare(y.time||'')));return out;
 }
 function changeCalendarMonth(delta){if(calendarViewMode==='week'){const d=new Date(calendarSelectedDate+'T00:00:00');d.setDate(d.getDate()+delta*7);calendarSelectedDate=calendarDateKey(d);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1)}else calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);renderMonthCalendar()}
@@ -4385,14 +4461,14 @@ function renderMonthCalendar(){
   const list=events[key]||[],isToday=key===today,isSelected=key===calendarSelectedDate;
   let eventMarkup='';
   if(list.length){
-   const ev=list[0];
-   if(ev.type==='played'){
-    const home=ev.homeCrest?'<img src="'+esc(ev.homeCrest)+'" alt="" loading="lazy">':'<span class="calendar-circle-fallback">⚽</span>';
-    const away=ev.awayCrest?'<img src="'+esc(ev.awayCrest)+'" alt="" loading="lazy">':'<span class="calendar-circle-fallback">⚽</span>';
-    eventMarkup='<span class="calendar-circle-event played"><span class="calendar-circle-crests">'+home+away+'</span><span class="calendar-circle-teams">'+esc(ev.homeTeam||'Local')+' · '+esc(ev.awayTeam||'Visitante')+'</span></span>';
-   }else{
-    eventMarkup='<span class="calendar-circle-event planned"><span class="calendar-circle-plan">⚽</span><span class="calendar-circle-teams">'+esc(ev.title||'Rival por confirmar')+'</span></span>';
-   }
+   eventMarkup=list.map(ev=>{
+    const home=ev.homeCrest?'<img src="'+esc(ev.homeCrest)+'" alt="'+esc(ev.homeTeam)+'" loading="lazy">':'<span class="calendar-match-crest-fallback">⚽</span>';
+    const away=ev.awayCrest?'<img src="'+esc(ev.awayCrest)+'" alt="'+esc(ev.awayTeam)+'" loading="lazy">':'<span class="calendar-match-crest-fallback">⚽</span>';
+    const matchup=ev.homeTeam&&ev.awayTeam
+      ?'<span class="calendar-matchup"><span class="calendar-match-side">'+home+'<b>'+esc(ev.homeTeam)+'</b></span><span class="calendar-match-vs">VS</span><span class="calendar-match-side">'+away+'<b>'+esc(ev.awayTeam)+'</b></span></span>'
+      :'<span class="calendar-matchup calendar-matchup-pending"><span class="calendar-match-pending-icon">⚽</span><b>'+esc(ev.title||'Partido por definir')+'</b></span>';
+    return '<span class="calendar-planned-match">'+(ev.time?'<small>'+esc(ev.time)+'</small>':'')+matchup+'</span>';
+   }).join('');
    if(list.length>1)eventMarkup+='<span class="calendar-circle-more">+'+(list.length-1)+'</span>';
   }
   const label=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(d);
@@ -4402,8 +4478,32 @@ function renderMonthCalendar(){
  $('calendarMonthGrid').classList.toggle('calendar-week-grid',calendarViewMode==='week');
  renderCalendarSelectedDay(events);
 }
+const planCrestHydrationAttempted=new Set();
+function splitPlannedTeams(value){
+ const parts=String(value||'').split(/\s+(?:vs?\.?|versus|contra)\s+/i).map(x=>x.trim()).filter(Boolean);
+ return parts.length===2?parts:['',''];
+}
+async function hydratePlannedMatchCrests(){
+ const targets=(data.plans||[]).filter(p=>p&&p.date&&(!p.calendarHomeCrest||!p.calendarAwayCrest)&&!planCrestHydrationAttempted.has(String(p.id)));
+ targets.forEach(p=>planCrestHydrationAttempted.add(String(p.id)));
+ let changed=false;
+ for(const p of targets){
+  const [home,away]=splitPlannedTeams(p.teams);
+  if(!home||!away)continue;
+  p.calendarHomeTeam=home;p.calendarAwayTeam=away;
+  const [homeCrest,awayCrest]=await Promise.all([
+   p.calendarHomeCrest?Promise.resolve(p.calendarHomeCrest):lookupHistoryTeamCrest(home,'',''),
+   p.calendarAwayCrest?Promise.resolve(p.calendarAwayCrest):lookupHistoryTeamCrest(away,'','')
+  ]);
+  if(homeCrest){p.calendarHomeCrest=homeCrest;changed=true;}
+  if(awayCrest){p.calendarAwayCrest=awayCrest;changed=true;}
+  if(home||away)changed=true;
+ }
+ if(changed){save();renderMonthCalendar();}
+}
 function renderPlans(){
  renderMonthCalendar();
+ if(!planCrestHydrationRunning){planCrestHydrationRunning=true;hydratePlannedMatchCrests().finally(()=>{planCrestHydrationRunning=false;});}
  const plans=[...(data.plans||[])],now=Date.now();
  const kickoffOf=p=>p.date&&p.kickoffTime?new Date(p.date+'T'+p.kickoffTime).getTime():p.date?new Date(p.date+'T23:59:59').getTime():Infinity;
  const upcoming=plans.filter(p=>!p.date||kickoffOf(p)>=now).sort((a,b)=>kickoffOf(a)-kickoffOf(b));
