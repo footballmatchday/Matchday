@@ -29,9 +29,7 @@ jobs:
         run: npm install
 
       - name: Preparar archivos web
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
+        run: npm run build
 
       - name: Añadir Android
         run: npx cap add android
