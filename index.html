@@ -2797,6 +2797,54 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  #calendarMonthGrid .calendar-circle-more{min-width:16px;height:14px;font-size:8px}
 }
 </style>
+<style>
+/* Calendario: mostrar el enfrentamiento en cada fecha con partido/plan. */
+#calendarMonthGrid .calendar-day.has-events{
+ border-radius:15px!important;
+}
+#calendarMonthGrid .calendar-day.has-events .calendar-circle-content{
+ flex:1 1 auto!important;
+ min-height:0!important;
+ justify-content:center!important;
+}
+#calendarMonthGrid .calendar-circle-event{
+ width:100%!important;
+ min-width:0!important;
+ gap:3px!important;
+}
+#calendarMonthGrid .calendar-circle-plan{
+ display:block!important;
+ font-size:11px!important;
+ line-height:1!important;
+ color:var(--accent)!important;
+}
+#calendarMonthGrid .calendar-circle-teams{
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ font-size:clamp(7px,2.1vw,10px)!important;
+ line-height:1.12!important;
+ font-weight:900!important;
+ text-align:center!important;
+ white-space:normal!important;
+ overflow:hidden!important;
+ display:-webkit-box!important;
+ -webkit-box-orient:vertical!important;
+ -webkit-line-clamp:3!important;
+ overflow-wrap:anywhere!important;
+ color:var(--text)!important;
+}
+#calendarMonthGrid .calendar-circle-event.planned .calendar-circle-teams{
+ color:var(--text)!important;
+}
+@media(max-width:700px){
+ #calendarMonthGrid .calendar-day.has-events{padding:5px 3px!important;border-radius:13px!important}
+ #calendarMonthGrid .calendar-circle-plan{font-size:10px!important}
+ #calendarMonthGrid .calendar-circle-teams{font-size:clamp(7px,2.25vw,9px)!important;line-height:1.08!important;-webkit-line-clamp:3!important}
+ #calendarMonthGrid .calendar-circle-crests{gap:3px!important}
+ #calendarMonthGrid .calendar-circle-crests img,#calendarMonthGrid .calendar-circle-fallback{width:clamp(12px,3.8vw,17px)!important;height:clamp(12px,3.8vw,17px)!important}
+}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -4343,7 +4391,7 @@ function renderMonthCalendar(){
     const away=ev.awayCrest?'<img src="'+esc(ev.awayCrest)+'" alt="" loading="lazy">':'<span class="calendar-circle-fallback">⚽</span>';
     eventMarkup='<span class="calendar-circle-event played"><span class="calendar-circle-crests">'+home+away+'</span><span class="calendar-circle-teams">'+esc(ev.homeTeam||'Local')+' · '+esc(ev.awayTeam||'Visitante')+'</span></span>';
    }else{
-    eventMarkup='<span class="calendar-circle-event planned"><span class="calendar-circle-plan">⚽ PLAN</span><span class="calendar-circle-teams">'+esc(ev.title||'Partido por definir')+'</span></span>';
+    eventMarkup='<span class="calendar-circle-event planned"><span class="calendar-circle-plan">⚽</span><span class="calendar-circle-teams">'+esc(ev.title||'Rival por confirmar')+'</span></span>';
    }
    if(list.length>1)eventMarkup+='<span class="calendar-circle-more">+'+(list.length-1)+'</span>';
   }
