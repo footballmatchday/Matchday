@@ -4578,17 +4578,20 @@ function calendarOpenEvent(el){const id=el.dataset.eventId;if(el.dataset.eventTy
 function renderMonthCalendar(){
  if(!matchCrestHydrationRunning)hydrateMissingMatchCrests();
  const events=calendarGetEvents(),selected=calendarDateFromKey(calendarSelectedDate);
- let start,total,title,firstOffset=0,daysInMonth=0;
+ let start,total,title,viewYear=calendarViewDate.getFullYear(),viewMonth=calendarViewDate.getMonth();
  if(calendarViewMode==='week'){
-  start=new Date(selected);start.setDate(start.getDate()-((start.getDay()+6)%7));total=7;
+  start=new Date(selected.getFullYear(),selected.getMonth(),selected.getDate(),12);
+  start.setDate(start.getDate()-((start.getDay()+6)%7));total=7;
   const last=new Date(start);last.setDate(last.getDate()+6);
   const fmt=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short'});
   title=fmt.format(start)+' – '+fmt.format(last)+' '+last.getFullYear();
  }else{
-  const y=calendarViewDate.getFullYear(),m=calendarViewDate.getMonth();
-  const first=new Date(y,m,1,12);daysInMonth=new Date(y,m+1,0,12).getDate();
-  firstOffset=(first.getDay()+6)%7;
-  start=new Date(y,m,1,12);total=Math.ceil((firstOffset+daysInMonth)/7)*7;
+  const first=new Date(viewYear,viewMonth,1,12);
+  const firstOffset=(first.getDay()+6)%7;
+  const daysInMonth=new Date(viewYear,viewMonth+1,0,12).getDate();
+  // La cuadrícula comienza en el lunes de la primera semana, no en el día 1.
+  start=new Date(viewYear,viewMonth,1-firstOffset,12);
+  total=Math.ceil((firstOffset+daysInMonth)/7)*7;
   const label=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(first);
   title=label.charAt(0).toUpperCase()+label.slice(1);
  }
@@ -4598,7 +4601,7 @@ function renderMonthCalendar(){
  const today=calendarDateKey(new Date()),cells=[];
  for(let i=0;i<total;i++){
   const d=new Date(start);d.setDate(start.getDate()+i);
-  const key=calendarDateKey(d),inMonth=calendarViewMode==='week'||(i>=firstOffset&&i<firstOffset+daysInMonth);
+  const key=calendarDateKey(d),inMonth=calendarViewMode==='week'||(d.getFullYear()===viewYear&&d.getMonth()===viewMonth);
   if(!inMonth){cells.push('<div class="calendar-day calendar-day-empty" aria-hidden="true"></div>');continue;}
   const list=events[key]||[],isToday=key===today,isSelected=key===calendarSelectedDate;
   let eventMarkup='';
