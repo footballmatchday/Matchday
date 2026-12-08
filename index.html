@@ -3118,15 +3118,10 @@ function scheduleCloudSync(){
  syncTimer=setTimeout(()=>syncCloud().catch(e=>{console.error(e);setAuthMessage('No se pudo sincronizar. Tus cambios siguen guardados en este móvil; comprueba tu conexión.');}),900);
 }
 async function saveTable(table,payload,userId){
- const {data:rows,error}=await supabaseClient.from(table).select('id').eq('user_id',userId).limit(1);
+ // A single row per user is enforced by a unique index on user_id.
+ // Upsert prevents duplicate snapshots when two tabs sync simultaneously.
+ const {error}=await supabaseClient.from(table).upsert({user_id:userId,data:payload},{onConflict:'user_id'});
  if(error)throw error;
- if(rows&&rows.length){
-  const {error:updateError}=await supabaseClient.from(table).update({data:payload}).eq('id',rows[0].id).eq('user_id',userId);
-  if(updateError)throw updateError;
- }else{
-  const {error:insertError}=await supabaseClient.from(table).insert({user_id:userId,data:payload});
-  if(insertError)throw insertError;
- }
 }
 async function syncCloud(){
  if(!currentUser||!cloudReady)return;
@@ -3212,6 +3207,8 @@ async function activateSession(user){
    matches:mergeRecords(cloudMatches,data.matches||[],data.deletedMatches||[]),
    plans:mergeRecords(cloudPlans,data.plans||[],data.deletedPlans||[]),
    favoriteTeam:String(data.favoriteTeam??user.user_metadata?.favorite_team??''),
+   favoriteTeamCategory:String(data.favoriteTeamCategory??user.user_metadata?.favorite_team_category??''),
+   favoriteTeamCrest:String(data.favoriteTeamCrest??user.user_metadata?.favorite_team_crest??''),
    deletedMatches:data.deletedMatches||[],deletedPlans:data.deletedPlans||[]
   };
   // Guardar primero en el móvil; después sincronizar la unión con la nube.
@@ -4278,11 +4275,72 @@ function selectFavoriteTeamResult(index){
  $('favoriteTeamInput').value=team.name;$('favoriteTeamCategoryInput').value=team.league||'';
  saveFavoriteTeam();
 }
-async function saveFavoriteTeam(){const name=$('favoriteTeamInput').value.trim();if(!name){alert('Escribe el nombre de tu equipo favorito.');return;}data.favoriteTeam=name;data.favoriteTeamCategory=$('favoriteTeamCategoryInput').value.trim();save();if(currentUser){const {error}=await supabaseClient.auth.updateUser({data:{favorite_team:name,favorite_team_category:data.favoriteTeamCategory,favorite_team_crest:data.favoriteTeamCrest||''}});if(error){setAuthMessage('Equipo guardado en este móvil, pero no se pudo sincronizar en tu cuenta.');return;}setAuthMessage('Tu equipo favorito está guardado en tu cuenta.');}showPage('home');}
+async function saveFavoriteTeam(){
+ const name=$('favoriteTeamInput').value.trim();
+ if(!name){alert('Escribe el nombre de tu equipo favorito.');return;}
+ const previousName=String(data.favoriteTeam||'').trim();
+ if(previousName&&normalizeTeamSearchText(previousName)!==normalizeTeamSearchText(name))data.favoriteTeamCrest='';
+ data.favoriteTeam=name;
+ data.favoriteTeamCategory=$('favoriteTeamCategoryInput').value.trim();
+ save();
+ if(currentUser){
+  const {error}=await supabaseClient.auth.updateUser({data:{
+   favorite_team:name,
+   favorite_team_category:data.favoriteTeamCategory,
+   favorite_team_crest:data.favoriteTeamCrest||''
+  }});
+  if(error){setAuthMessage('Equipo guardado en este móvil, pero no se pudo sincronizar en tu cuenta.');return;}
+  setAuthMessage('Tu equipo favorito está guardado en tu cuenta.');
+ }
+ showPage('home');
+}
 async function clearFavoriteTeam(){data.favoriteTeam='';data.favoriteTeamCategory='';data.favoriteTeamCrest='';$('favoriteTeamInput').value='';$('favoriteTeamCategoryInput').value='';save();if(currentUser){const {error}=await supabaseClient.auth.updateUser({data:{favorite_team:'',favorite_team_category:'',favorite_team_crest:''}});if(error)setAuthMessage('Se quitó en este móvil, pero no se pudo sincronizar en tu cuenta.');}renderFavoriteTeam();}
 function chooseFavoriteTeam(name){$('favoriteTeamInput').value=name;saveFavoriteTeam();}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='matchday-copia-seguridad.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.matches))throw Error();if(confirm('La importación sustituirá los datos actuales. ¿Continuar?')){data={matches:x.matches,plans:Array.isArray(x.plans)?x.plans:[],favoriteTeam:String(x.favoriteTeam||''),deletedMatches:[...(data.matches||[]).map(m=>String(m.id))],deletedPlans:[...(data.plans||[]).map(p=>String(p.id))]};save();alert('Copia restaurada correctamente.')}}catch(err){alert('El archivo no parece una copia de MATCHDAY válida.')}};r.readAsText(f);e.target.value=''}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='matchday-copia-seguridad.json';
+ document.body.appendChild(a);a.click();a.remove();
+ // Give the browser time to start the download before releasing the blob URL.
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function importData(e){
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=async()=>{
+  try{
+   const backup=JSON.parse(reader.result);
+   if(!backup||!Array.isArray(backup.matches))throw new Error('Formato no válido');
+   if(!confirm('La importación sustituirá los datos actuales. ¿Continuar?'))return;
+   const oldMatches=(data.matches||[]).filter(m=>m&&m.id!=null).map(m=>String(m.id));
+   const oldPlans=(data.plans||[]).filter(p=>p&&p.id!=null).map(p=>String(p.id));
+   data={
+    matches:backup.matches,
+    plans:Array.isArray(backup.plans)?backup.plans:[],
+    favoriteTeam:String(backup.favoriteTeam||''),
+    favoriteTeamCategory:String(backup.favoriteTeamCategory||''),
+    favoriteTeamCrest:String(backup.favoriteTeamCrest||''),
+    deletedMatches:[...new Set([...(data.deletedMatches||[]).map(String),...oldMatches])],
+    deletedPlans:[...new Set([...(data.deletedPlans||[]).map(String),...oldPlans])]
+   };
+   save();
+   if(currentUser){
+    const {error}=await supabaseClient.auth.updateUser({data:{
+     favorite_team:data.favoriteTeam,
+     favorite_team_category:data.favoriteTeamCategory,
+     favorite_team_crest:data.favoriteTeamCrest
+    }});
+    if(error){
+     alert('La copia se ha restaurado, pero el equipo favorito no pudo sincronizarse con tu cuenta. Se conserva en este dispositivo.');
+     setAuthMessage('Copia restaurada localmente; no se pudo sincronizar el equipo favorito.');
+     return;
+    }
+   }
+   alert('Copia restaurada correctamente.');
+  }catch(error){alert('El archivo no parece una copia de MATCHDAY válida.');}
+ };
+ reader.readAsText(file);e.target.value='';
+}
 document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)closeModal(modal.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=[...document.querySelectorAll('.modal.open')].pop();if(modal)closeModal(modal.id)}});
 // Los datos se cargan después de validar la sesión y separar cada cuenta.
