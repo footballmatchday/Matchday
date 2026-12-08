@@ -727,13 +727,12 @@ async function loadLeagueCatalog(force=false){
   const payload=await response.json();
   const countries=[...new Set((Array.isArray(payload.countries)?payload.countries:[]).map(leagueCountryName).filter(Boolean))];
   const available=[],failed=[],failedDisplayCountries=[];
-  for(let i=0;i<countries.length;i+=5){
-   const batch=countries.slice(i,i+5);
-   const results=await Promise.all(batch.map(async country=>{
-    try{return {country,leagues:await fetchCatalogLeagues(country)};}
-    catch(error){return {country,leagues:[],failed:true};}
-   }));
-   results.forEach(result=>{
+  for(let i=0;i<countries.length;i++){
+   const country=countries[i];
+   let result;
+   try{result={country,leagues:await fetchCatalogLeagues(country)};}
+   catch(error){result={country,leagues:[],failed:true};}
+   {
     const isSpain=/^(spain|españa)$/i.test(result.country);
     // Una consulta fallida nunca se interpreta como que el país no tenga ligas.
     // Se conservan sus datos anteriores si ya se habían cargado.
@@ -764,7 +763,7 @@ async function loadLeagueCatalog(force=false){
      available.push('España');
     }
    });
-   if(status)status.textContent='Comprobando países… '+Math.min(i+5,countries.length)+' de '+countries.length;
+   if(status)status.textContent='Comprobando países… '+(i+1)+' de '+countries.length;
   }
   // No borrar países ya conocidos por una consulta fallida en esta actualización.
   leagueCatalogCountries=[...new Set([...available,...leagueCatalogCountries.filter(country=>failedDisplayCountries.includes(country)&&leagueCatalogLeaguesByCountry.has(country))])].sort((a,b)=>a.localeCompare(b,'es'));
