@@ -4038,14 +4038,14 @@ function renderSeasonSummary(){
 function renderHome(){
  const ms=[...(data.matches||[])].filter(m=>m&&m.date).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  const last=ms[0]||null;
- const st=new Set((data.matches||[]).map(m=>(m.stadium||'').trim().toLocaleLowerCase('es')).filter(Boolean));
+ const st=getStadiums();
  const countries=new Set((data.matches||[]).map(m=>(m.country||'').trim().toLocaleLowerCase('es')).filter(Boolean));
  const today=new Date(),todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
  const datedPlans=[...(data.plans||[])].filter(p=>p&&p.date&&p.date>=todayKey).sort((a,b)=>a.date.localeCompare(b.date));
  const next=datedPlans[0]||[...(data.plans||[])].find(p=>p&&!p.date)||null;
  $('homeMetrics').innerHTML=[
   ['PARTIDOS VIVIDOS',(data.matches||[]).length],
-  ['ESTADIOS CONOCIDOS',st.size],
+  ['ESTADIOS CONOCIDOS',st.length],
   ['PAÍSES VISITADOS',countries.size],
   ['KM RECORRIDOS',(data.matches||[]).reduce((n,m)=>n+(Number(m.travelKm)||0),0).toLocaleString('es-ES',{maximumFractionDigits:1})]
  ].map(x=>'<div class="home-metric"><div class="metric-label">'+x[0]+'</div><strong>'+x[1]+'</strong></div>').join('');
@@ -4057,20 +4057,22 @@ function renderHome(){
   ? '<h2>'+esc(next.teams||'Partido pendiente')+'</h2><div class="home-detail">📅 '+esc(next.date||'Fecha por confirmar')+'<br>🏟️ '+esc(next.stadium||'Estadio por confirmar')+(next.transport?'<br>🚆 '+esc(next.transport):'')+(next.accommodation?'<br>🛏️ '+esc(next.accommodation):'')+(hasNumericValue(next.budget)?'<br>💶 Presupuesto: '+esc(formatMoney(next.budget)):'')+(next.notes?'<br>'+esc(next.notes):'')+'</div><div class="home-link"><button class="secondary" onclick="showPage(\'calendar\')">Ver calendario →</button></div>'
   : '<div class="empty" style="margin-top:14px">Todavía no tienes planes próximos. Guarda aquí el siguiente partido que quieres vivir.</div>';
 }
-function stadiumKey(m){return (m.stadium||'').trim().toLocaleLowerCase('es')}
+function stadiumKey(m){const norm=value=>String(value||'').trim().toLocaleLowerCase('es');const name=norm(m.stadium||m.name);return name?[name,norm(m.city),norm(m.country)].join('|'):''}
 function getStadiums(){
  const grouped=new Map();
  data.matches.forEach(m=>{
   const key=stadiumKey(m);if(!key)return;
-  if(!grouped.has(key))grouped.set(key,{name:m.stadium,city:m.city||'',lat:m.lat||'',lng:m.lng||'',matches:[]});
+  if(!grouped.has(key))grouped.set(key,{name:m.stadium,city:m.city||'',country:m.country||'',lat:m.lat??'',lng:m.lng??'',matches:[]});
   const st=grouped.get(key);st.matches.push(m);
   if(!st.city&&m.city)st.city=m.city;
-  if((!st.lat||!st.lng)&&m.lat&&m.lng){st.lat=m.lat;st.lng=m.lng;}
+  if(!st.country&&m.country)st.country=m.country;
+  if((st.lat===''||st.lng==='')&&m.lat!==''&&m.lat!=null&&m.lng!==''&&m.lng!=null){st.lat=m.lat;st.lng=m.lng;}
  });
- return [...grouped.values()].sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ return [...grouped.values()].sort((a,b)=>a.name.localeCompare(b.name,'es')||String(a.city||'').localeCompare(String(b.city||''),'es')||String(a.country||'').localeCompare(String(b.country||''),'es'));
 }
 function openStadiumDetail(key){
- const st=getStadiums().find(x=>stadiumKey({stadium:x.name})===key);if(!st)return;
+ const st=getStadiums().find(x=>stadiumKey(x)===key);if(!st)return;
+ const hasCoordinates=st.lat!==''&&st.lat!=null&&st.lng!==''&&st.lng!=null&&Number.isFinite(+st.lat)&&Number.isFinite(+st.lng);
  const rated=st.matches.filter(m=>m.rating!==''&&m.rating!=null).map(m=>+m.rating).filter(Number.isFinite);
  const avg=rated.length?(rated.reduce((a,b)=>a+b,0)/rated.length).toFixed(1):'—';
  $('stadiumModalTitle').textContent=st.name;
@@ -4078,19 +4080,19 @@ function openStadiumDetail(key){
  <div class="card"><div class="metric">${st.matches.length}</div><div class="metric-label">Partidos</div></div>
  <div class="card"><div class="metric">${avg}</div><div class="metric-label">Nota media</div></div>
  <div class="card"><div class="metric">${st.matches.filter(m=>m.photo).length}</div><div class="metric-label">Fotos</div></div></div>
- <p class="muted">📍 ${esc(st.city||'Ciudad sin indicar')} ${st.lat&&st.lng?'· Ubicación guardada':'· Sin ubicación en el mapa'}</p>
- ${st.lat&&st.lng?`<a class="badge" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(st.lat)}&mlon=${encodeURIComponent(st.lng)}#map=16/${encodeURIComponent(st.lat)}/${encodeURIComponent(st.lng)}">Abrir en OpenStreetMap ↗</a>`:''}
- <h3>Partidos que has visto aquí</h3>${[...st.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(m=>`<div class="stadium"><b>${esc(m.homeTeam)} ${hasMatchScore(m)?`${esc(m.homeGoals)} - ${esc(m.awayGoals)}`:'vs'} ${esc(m.awayTeam)}</b><div class="meta">${esc(m.date||'Fecha sin indicar')} · ${esc(m.competition||'Sin competición')}</div>${m.rating?`<span class="badge">Tu nota: ${esc(m.rating)}/10</span>`:''}${m.memory?`<p>${esc(m.memory)}</p>`:''}${m.photo?`<img class="photo" src="${esc(m.photo)}" alt="Recuerdo del partido">`:''}<div class="actions"><button class="secondary" data-match-id="'+esc(String(m.id))+'" onclick="closeModal('stadiumModal');openMatch(this.dataset.matchId)">Editar partido</button></div></div>`).join('')}`;
+ <p class="muted">📍 ${esc(st.city||'Ciudad sin indicar')} ${hasCoordinates?'· Ubicación guardada':'· Sin ubicación en el mapa'}</p>
+ ${hasCoordinates?`<a class="badge" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(st.lat)}&mlon=${encodeURIComponent(st.lng)}#map=16/${encodeURIComponent(st.lat)}/${encodeURIComponent(st.lng)}">Abrir en OpenStreetMap ↗</a>`:''}
+ <h3>Partidos que has visto aquí</h3>${[...st.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(m=>`<div class="stadium"><b>${esc(m.homeTeam)} ${hasMatchScore(m)?`${esc(m.homeGoals)} - ${esc(m.awayGoals)}`:'vs'} ${esc(m.awayTeam)}</b><div class="meta">${esc(m.date||'Fecha sin indicar')} · ${esc(m.competition||'Sin competición')}</div>${m.rating?`<span class="badge">Tu nota: ${esc(m.rating)}/10</span>`:''}${m.memory?`<p>${esc(m.memory)}</p>`:''}${m.photo?`<img class="photo" src="${esc(m.photo)}" alt="Recuerdo del partido">`:''}<div class="actions"><button class="secondary" data-match-id="${esc(String(m.id))}" onclick="closeModal('stadiumModal');openMatch(this.dataset.matchId)">Editar partido</button></div></div>`).join('')}`;
  openRouteModal('stadiumModal');
 }
 function renderStadiumList(){
  const host=$('stadiumList');if(!host)return;
  const q=String($('stadiumSearch')?.value||'').trim().toLocaleLowerCase('es');
  const stadiums=getStadiums().filter(st=>!q||[st.name,st.city].join(' ').toLocaleLowerCase('es').includes(q));
- host.innerHTML=stadiums.map(st=>'<div class="stadium"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><b>🏟️ '+esc(st.name)+'</b><div class="meta">'+esc(st.city||'Ciudad sin indicar')+' · '+st.matches.length+' partido'+(st.matches.length===1?'':'s')+' · '+(st.lat!==''&&st.lng!==''?'Marcado en el mapa':'Falta ubicación')+'</div></div><div class="actions"><button class="secondary" data-stadium-key="'+esc(stadiumKey({stadium:st.name}))+'" onclick="focusStadium(this.dataset.stadiumKey)">Ver en mapa</button><button class="secondary" data-stadium-key="'+esc(stadiumKey({stadium:st.name}))+'" onclick="openStadiumDetail(this.dataset.stadiumKey)">Ver ficha →</button></div></div></div>').join('')||(q?'<div class="empty">No hay estadios que coincidan con esa búsqueda.</div>':'<div class="empty">Aún no tienes estadios registrados. Añade tu primer partido para crear tu mapa de campos.</div>');
+ host.innerHTML=stadiums.map(st=>'<div class="stadium"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><b>🏟️ '+esc(st.name)+'</b><div class="meta">'+esc(st.city||'Ciudad sin indicar')+' · '+st.matches.length+' partido'+(st.matches.length===1?'':'s')+' · '+(st.lat!==''&&st.lng!==''?'Marcado en el mapa':'Falta ubicación')+'</div></div><div class="actions"><button class="secondary" data-stadium-key="'+esc(stadiumKey(st))+'" onclick="focusStadium(this.dataset.stadiumKey)">Ver en mapa</button><button class="secondary" data-stadium-key="'+esc(stadiumKey({stadium:st.name}))+'" onclick="openStadiumDetail(this.dataset.stadiumKey)">Ver ficha →</button></div></div></div>').join('')||(q?'<div class="empty">No hay estadios que coincidan con esa búsqueda.</div>':'<div class="empty">Aún no tienes estadios registrados. Añade tu primer partido para crear tu mapa de campos.</div>');
 }
 function focusStadium(key){
- const st=getStadiums().find(x=>stadiumKey({stadium:x.name})===key);
+ const st=getStadiums().find(x=>stadiumKey(x)===key);
  if(!st)return;
  if(st.lat===''||st.lng===''||!Number.isFinite(+st.lat)||!Number.isFinite(+st.lng)){alert('Este estadio todavía no tiene coordenadas. Edita uno de sus partidos para localizarlo.');return;}
  if(!map||!window.L)return;
