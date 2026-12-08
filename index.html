@@ -2188,10 +2188,11 @@ async function lookupWikidataCrest(teamName){
  for(const term of terms){
   try{
    const search=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term+' football club')+'&language=en&uselang=en&format=json&origin=*');
-   const candidates=(search.search||[]).slice(0,5).sort((a,b)=>{
-    const score=x=>/football club|association football|soccer club|football team/i.test(x.description||'')?2:/club/i.test(x.description||'')?1:0;
-    return score(b)-score(a);
-   });
+   const targetNames=new Set([teamName,...terms].map(normalizeTeamSearchText).filter(Boolean));
+   const candidates=(search.search||[]).filter(candidate=>
+    targetNames.has(normalizeTeamSearchText(candidate.label)) &&
+    /football club|association football|soccer club|football team/i.test(candidate.description||'')
+   ).slice(0,3);
    for(const candidate of candidates){
     const entity=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=claims&format=json&origin=*');
     const claims=entity.entities?.[candidate.id]?.claims||{};
@@ -2218,7 +2219,7 @@ async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
    const teams=apiRows(p,['teams','team']).map(normalizeTeam).filter(t=>t.name&&t.badge);
    const target=normalizeTeamSearchText(teamName);
-   const match=teams.find(t=>normalizeTeamSearchText(t.name)===target)||teams.find(t=>normalizeTeamSearchText(t.name).includes(target)||target.includes(normalizeTeamSearchText(t.name)))||teams[0];
+   const match=teams.find(t=>normalizeTeamSearchText(t.name)===target);
    if(match?.badge)return match.badge;
   }catch(error){}
  }
