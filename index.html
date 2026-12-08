@@ -363,14 +363,15 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 </div>
 </section>
 <section class="page" id="matches">
- <div class="page-heading"><div><div class="eyebrow">TU HISTORIAL EN DIRECTO</div><h1>Mis partidos</h1><p class="muted">Cada encuentro, resultado y recuerdo en orden. Busca y filtra tu historial sin perder de vista tus cifras.</p></div><div class="actions"><button class="secondary" id="bulkMatchDataBtn" type="button" onclick="updateAllSavedMatchDetails()">↻ Completar datos de mis partidos</button><button onclick="openMatch()">＋ Añadir partido</button></div></div>
+ <div class="page-heading"><div><div class="eyebrow">TU HISTORIAL EN DIRECTO</div><h1>Mis partidos</h1><p class="muted">Cada encuentro, resultado y recuerdo en orden. Busca y filtra tu historial sin perder de vista tus cifras.</p></div><div class="actions"><button class="secondary" id="bulkMatchDataBtn" type="button" onclick="updateAllSavedMatchDetails()">↻ Buscar datos automáticamente en todos mis partidos</button><button onclick="openMatch()">＋ Añadir partido</button></div></div>
  <div id="bulkMatchDataStatus" class="section-note" role="status" aria-live="polite" style="margin:8px 0 12px">Puedes buscar y completar automáticamente los datos disponibles de todos tus partidos guardados.</div>
  <div id="matchOverview" class="stat-strip"></div>
  <div class="match-tools"><div class="toolbar"><input id="matchSearch" placeholder="Buscar equipo, estadio o ciudad…" oninput="renderMatches()"><select id="seasonFilter" onchange="renderMatches()"><option value="">Todas las temporadas</option></select><select id="resultFilter" onchange="renderMatches()"><option value="">Todos los resultados</option><option value="win">Victoria local</option><option value="draw">Empate</option><option value="loss">Derrota local</option><option value="fav">Favoritos</option></select></div><div id="matchSummary" class="section-note" style="margin-top:10px"></div></div>
  <div class="matches-layout"><div class="matches-main"><div id="matchList"></div></div><aside class="matches-aside"><div class="card"><div class="eyebrow">TUS RIVALES FRECUENTES</div><h2 style="margin-top:7px">Equipos que más has visto</h2><div id="teamRanking" class="ranking-list"></div></div></aside></div>
 </section>
 <section class="page" id="matchDetailsPage">
- <div class="page-heading match-detail-page-heading"><div><div class="eyebrow">DETALLES DEL ENCUENTRO</div><h1 id="matchDetailsTitle">Ficha del partido</h1></div><button class="secondary" onclick="history.back()">← Volver a partidos</button></div>
+ <div class="page-heading match-detail-page-heading"><div><div class="eyebrow">DETALLES DEL ENCUENTRO</div><h1 id="matchDetailsTitle">Ficha del partido</h1></div><div class="actions"><button type="button" onclick="loadMatchDetailsAgain()">↻ Buscar datos automáticamente</button><button class="secondary" onclick="history.back()">← Volver a partidos</button></div></div>
+ <div class="section-note" style="margin:-8px 0 14px">MATCHDAY busca automáticamente el resultado, las estadísticas, la alineación y la cronología disponibles. Si la fuente no tiene algún dato, podrás añadirlo manualmente.</div>
  <div id="matchDetailsBody"><div class="empty">Selecciona un partido para consultar sus detalles.</div></div>
 </section>
 <section class="page" id="stadiums">
@@ -1327,7 +1328,7 @@ async function updateAllSavedMatchDetails(){
   if(status)status.textContent="Actualización terminada: "+found+" partidos identificados · "+withStats+" con estadísticas · "+withLineups+" con alineaciones · "+notFound+" sin encuentro en la fuente · "+failed+" errores. Los datos no disponibles en las fuentes no se inventan.";
  }finally{
   matchDataBulkRunning=false;
-  if(button){button.disabled=false;button.textContent="↻ Completar datos de mis partidos";}
+  if(button){button.disabled=false;button.textContent="↻ Buscar datos automáticamente en todos mis partidos";}
  }
 }
 function closeModal(id){const modal=$(id);if(!modal)return;if(modal.classList.contains('open')){if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal===id){history.back();return}modal.classList.remove('open')}}
