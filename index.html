@@ -2267,6 +2267,12 @@ html[data-theme="light"] .auth-help{color:#65788a!important}
 }
 
 </style>
+<style>
+/* Botones de copia: misma fila y mismo color de acción */
+.backup-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.backup-actions #exportBackupBtn,.backup-actions #importBackupLabel{min-height:42px;padding:11px 16px!important;line-height:1.35;box-sizing:border-box}
+html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -2419,7 +2425,7 @@ html[data-theme="light"] .auth-help{color:#65788a!important}
  </div>
  <div class="more-grid">
   <div class="card"><div class="explore-feature-icon">↓</div><h2 id="installTitle">Instalar MATCHDAY</h2><p class="muted" id="installDescription">Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación.</p><button id="installAppBtn" onclick="installMatchdayApp()">Instalar aplicación</button><p id="installAppStatus" class="muted" style="font-size:12px;margin:10px 0 0" role="status">Si tu navegador permite instalarla, aquí aparecerá la opción directa.</p></div>
-  <div class="card"><div class="explore-feature-icon">↗</div><h2 id="backupTitle">Copias de seguridad</h2><p class="muted" id="backupDescription">Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.</p><div class="toolbar"><button id="exportBackupBtn" onclick="exportData()">Exportar copia</button><label class="btn" id="importBackupLabel" style="display:inline-block;vertical-align:middle;margin:0;cursor:pointer">Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div>
+  <div class="card"><div class="explore-feature-icon">↗</div><h2 id="backupTitle">Copias de seguridad</h2><p class="muted" id="backupDescription">Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.</p><div class="toolbar backup-actions"><button id="exportBackupBtn" onclick="exportData()">Exportar copia</button><label class="btn backup-import-btn" id="importBackupLabel" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0;cursor:pointer">Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div>
  </div>
 </section>
 </main><footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
