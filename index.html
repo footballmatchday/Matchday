@@ -643,8 +643,9 @@ function selectWorldMatch(index){
 
 /* Búsqueda del historial de un equipo */
 let teamHistoryTeams=[],teamHistoryEvents=[],selectedHistoryTeam=null;
+$('teamHistoryQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchTeamHistory()});
 function apiRows(payload,keys){
- for(const key of keys){const value=payload?.[key];if(Array.isArray(value))return value;if(value&&typeof value==='object')return Object.values(value).filter(x=>x&&typeof x==='object');}
+ for(const key of keys){const value=payload?.[key];if(Array.isArray(value))return value;if(value&&typeof value==='object'){if(value.strTeam||value.strEvent||value.idTeam||value.idEvent||value.name)return [value];return Object.values(value).filter(x=>x&&typeof x==='object');}}
  return [];
 }
 async function fetchSportsJson(url){
