@@ -285,6 +285,17 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 #matchDetailsPage .match-detail-personal .photo{max-width:100%;max-height:180px}
 #matchDetailsPage .match-detail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){#matchDetailsPage .match-detail-stats{grid-template-columns:1fr}#matchDetailsPage .match-detail-page-heading{align-items:flex-start;flex-direction:column}#matchDetailsPage .match-detail-page-heading button{width:auto}}
+
+#matchDetailsPage .match-detail-editor-wrap{margin:14px 0}
+#matchDetailsPage .match-detail-editor-wrap>.secondary{width:100%;text-align:left}
+#matchDetailsPage #matchDetailsEditor[hidden]{display:none}
+#matchDetailsPage .match-detail-manual-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#matchDetailsPage .match-detail-manual-stats label,#matchDetailsPage .match-detail-lineup-editor label{display:block;font-size:12px;color:var(--muted);margin:7px 0}
+#matchDetailsPage .match-detail-manual-stats .two{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
+#matchDetailsPage .match-detail-lineup-editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#matchDetailsPage .match-detail-lineup-editor h3{font-size:14px}
+#matchDetailsPage .match-detail-lineup-editor textarea{width:100%;resize:vertical;margin-top:5px}
+@media(max-width:600px){#matchDetailsPage .match-detail-manual-stats,#matchDetailsPage .match-detail-lineup-editor{grid-template-columns:1fr}}
 #photoViewer{position:fixed;inset:0;z-index:5000;background:#03070df2;display:none;align-items:center;justify-content:center;padding:18px}
 #photoViewer.open{display:flex}
 #photoViewer img{display:block;max-width:min(96vw,1200px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:10px}
@@ -1075,6 +1086,32 @@ let activeDetailsMatchId=null;
 function loadMatchDetailsAgain(){if(activeDetailsMatchId)loadMatchDetails(activeDetailsMatchId)}
 function renderMatchDetailTabs(statsHtml,lineupHtml,timelineHtml,personalHtml,sourceHtml){return '<div class="match-detail-tabs"><button type="button" class="active" data-detail-tab="stats" onclick="switchMatchDetailTab(\'stats\')">Estadísticas</button><button type="button" data-detail-tab="lineup" onclick="switchMatchDetailTab(\'lineup\')">Alineación</button></div><div id="matchDetailStatsPane" class="match-detail-pane">'+detailSection("Estadísticas",statsHtml)+detailSection("Cronología",timelineHtml)+personalHtml+sourceHtml+'</div><div id="matchDetailLineupPane" class="match-detail-pane" hidden>'+detailSection("Alineación",lineupHtml)+'</div>'} 
 function switchMatchDetailTab(tab){const stats=tab==="stats";$("matchDetailStatsPane").hidden=!stats;$("matchDetailLineupPane").hidden=stats;document.querySelectorAll("[data-detail-tab]").forEach(b=>b.classList.toggle("active",b.dataset.detailTab===tab))} 
+function manualMatchStatsHTML(m){
+ const stats=m.matchDetailsManual?.stats||{},defs=[["possession","Posesión","%"],["shots","Tiros totales",""],["shotsOnTarget","Tiros a puerta",""],["corners","Córners",""],["fouls","Faltas",""],["offsides","Fueras de juego",""],["yellowCards","Tarjetas amarillas",""],["redCards","Tarjetas rojas",""]];
+ const rows=defs.filter(([key])=>stats[key]&&(stats[key].home!==""||stats[key].away!==""));
+ return rows.length?'<div class="match-detail-stats">'+rows.map(([key,label,unit])=>'<div class="match-detail-stat"><span>'+label+'</span><b>'+esc(stats[key].home||"—")+(unit||"")+' – '+esc(stats[key].away||"—")+(unit||"")+'</b></div>').join("")+'</div>':'';
+}
+function manualMatchLineupHTML(m){
+ const line=m.matchDetailsManual?.lineups;if(!line)return "";
+ const side=(key,name)=>{const item=line[key]||{},list=(v)=>Array.isArray(v)?v:[];return '<div class="match-detail-team"><h4>'+esc(name)+'</h4><b>Titulares</b><ol>'+list(item.starters).map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol><b>Suplentes</b><ul>'+list(item.subs).map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></div>'};
+ const has=["home","away"].some(k=>((line[k]?.starters||[]).length+(line[k]?.subs||[]).length)>0);
+ return has?'<div class="match-detail-lineups">'+side("home",m.homeTeam)+side("away",m.awayTeam)+'</div>':'';
+}
+function matchDetailsEditorHTML(m){
+ const manual=m.matchDetailsManual||{},line=manual.lineups||{},stats=manual.stats||{};
+ const val=(side,kind)=>((line[side]||{})[kind]||[]).join("\n");
+ const stat=(key,side)=>((stats[key]||{})[side]||"");
+ const fields=[["possession","Posesión","%"],["shots","Tiros totales",""],["shotsOnTarget","Tiros a puerta",""],["corners","Córners",""],["fouls","Faltas",""],["offsides","Fueras de juego",""],["yellowCards","Tarjetas amarillas",""],["redCards","Tarjetas rojas",""]];
+ return '<div class="match-detail-editor-wrap"><button type="button" class="secondary" onclick="toggleMatchDetailsEditor()">✎ Añadir o editar alineación y estadísticas</button><div id="matchDetailsEditor" class="card" style="margin-top:12px" hidden><div class="section-head"><h2>Estadísticas del encuentro</h2><span class="section-note">Introduce los datos de cada equipo</span></div><div class="match-detail-manual-stats">'+fields.map(([key,label,unit])=>'<label>'+label+(unit?' ('+unit+')':'')+'<div class="two"><input inputmode="decimal" data-manual-stat="'+key+'" data-side="home" placeholder="'+esc(m.homeTeam)+'" value="'+esc(stat(key,"home"))+'"><input inputmode="decimal" data-manual-stat="'+key+'" data-side="away" placeholder="'+esc(m.awayTeam)+'" value="'+esc(stat(key,"away"))+'"></div></label>').join("")+'</div><div class="section-head"><h2>Alineación</h2><span class="section-note">Un jugador por línea</span></div><div class="match-detail-lineup-editor"><div><h3>'+esc(m.homeTeam)+'</h3><label>Titulares<textarea rows="8" data-lineup="home" data-kind="starters" placeholder="Un titular por línea">'+esc(val("home","starters"))+'</textarea></label><label>Suplentes<textarea rows="5" data-lineup="home" data-kind="subs" placeholder="Un suplente por línea">'+esc(val("home","subs"))+'</textarea></label></div><div><h3>'+esc(m.awayTeam)+'</h3><label>Titulares<textarea rows="8" data-lineup="away" data-kind="starters" placeholder="Un titular por línea">'+esc(val("away","starters"))+'</textarea></label><label>Suplentes<textarea rows="5" data-lineup="away" data-kind="subs" placeholder="Un suplente por línea">'+esc(val("away","subs"))+'</textarea></label></div></div><div class="actions"><button type="button" onclick="saveMatchManualDetails()">Guardar datos del partido</button><button type="button" class="secondary" onclick="toggleMatchDetailsEditor()">Cancelar</button></div><p class="meta">Los datos se guardan en tu ficha del partido y se sincronizan con tu cuenta cuando hay conexión.</p></div></div>';
+}
+function toggleMatchDetailsEditor(){const panel=$("matchDetailsEditor");if(panel)panel.hidden=!panel.hidden}
+function saveMatchManualDetails(){
+ const m=data.matches.find(x=>String(x.id)===String(activeDetailsMatchId));if(!m)return;
+ const stats={},lineups={home:{starters:[],subs:[]},away:{starters:[],subs:[]}};
+ document.querySelectorAll("[data-manual-stat]").forEach(input=>{const key=input.dataset.manualStat,side=input.dataset.side;stats[key]=stats[key]||{home:"",away:""};stats[key][side]=input.value.trim()});
+ document.querySelectorAll("[data-lineup]").forEach(input=>{const side=input.dataset.lineup,kind=input.dataset.kind;lineups[side][kind]=input.value.split("\n").map(x=>x.trim()).filter(Boolean)});
+ m.matchDetailsManual={stats,lineups,updatedAt:new Date().toISOString()};save();loadMatchDetailsAgain();
+}
 function openMatchDetails(id){activeDetailsMatchId=id;const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$("matchDetailsTitle").textContent=m.homeTeam+" "+(m.homeGoals||"")+' – '+(m.awayGoals||"")+" "+m.awayTeam;$("matchDetailsBody").innerHTML='<div class="empty">Buscando información del partido…</div>';showPage("matchDetailsPage");loadMatchDetails(id)}
 async function loadMatchDetails(id){
  const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;const host=$("matchDetailsBody");
@@ -1089,7 +1126,7 @@ async function loadMatchDetails(id){
    const found=rows.find(e=>norm(e.strHomeTeam)===norm(m.homeTeam)&&norm(e.strAwayTeam)===norm(m.awayTeam)&&(!m.date||String(e.dateEvent||"")===String(m.date)));
    if(found){eventId=String(found.idEvent||"");m.externalId=eventId;m.externalSource="TheSportsDB";}
   }
-  if(!eventId){const hero='<div class="match-detail-hero"><div class="eyebrow">FICHA DEL ENCUENTRO</div><h3>'+esc(m.homeTeam)+' '+esc(m.homeGoals)+' – '+esc(m.awayGoals)+' '+esc(m.awayTeam)+'</h3><p class="muted">'+esc(m.date||"Fecha sin indicar")+(m.competition?' · '+esc(m.competition):"")+(m.stadium?' · '+esc(m.stadium):"")+'</p></div>';host.innerHTML=hero+renderMatchDetailTabs('<p class="muted">No se encontró una ficha estadística externa para este partido. Tus datos guardados siguen intactos.</p>','<p class="muted">No hay alineación disponible para este partido.</p>','<p class="muted">No hay cronología disponible.</p>',personalMatchDetails(m),'');return}
+  if(!eventId){const hero='<div class="match-detail-hero"><div class="eyebrow">FICHA DEL ENCUENTRO</div><h3>'+esc(m.homeTeam)+' '+esc(m.homeGoals)+' – '+esc(m.awayGoals)+' '+esc(m.awayTeam)+'</h3><p class="muted">'+esc(m.date||"Fecha sin indicar")+(m.competition?' · '+esc(m.competition):"")+(m.stadium?' · '+esc(m.stadium):"")+'</p></div>';host.innerHTML=hero+renderMatchDetailTabs(manualMatchStatsHTML(m)||'<p class="muted">No hay estadísticas automáticas para este partido. Puedes introducirlas manualmente.</p>',manualMatchLineupHTML(m)||'<p class="muted">No hay alineación automática. Puedes añadir titulares y suplentes manualmente.</p>','<p class="muted">No hay cronología disponible.</p>',personalMatchDetails(m),'')+matchDetailsEditorHTML(m);return}
   const base="https://www.thesportsdb.com/api/v1/json/123/";
   const results=await Promise.allSettled([
    fetchSportsJson(base+"lookupevent.php?id="+encodeURIComponent(eventId)),
@@ -1102,17 +1139,17 @@ async function loadMatchDetails(id){
   const lineup=results[2].status==="fulfilled"?detailRows(results[2].value,["lineup","lineups"]):[];
   const timeline=results[3].status==="fulfilled"?detailRows(results[3].value,["timeline","events"]):[];
   m.matchDetails={source:"TheSportsDB",eventId:eventId,stats:stats,lineup:lineup,timeline:timeline,event:event};save();
-  const statHtml=stats.length?'<div class="match-detail-stats">'+stats.map(x=>'<div class="match-detail-stat"><span>'+esc(detailVal(x,["strStat","name"])||"Estadística")+'</span><b>'+esc(detailVal(x,["intHome","strHome","home"]))+' – '+esc(detailVal(x,["intAway","strAway","away"]))+'</b></div>').join("")+'</div>':'<p class="muted">La fuente no ofrece estadísticas para este encuentro.</p>';
-  const lineupHtml=lineup.length?'<div class="match-detail-lineups">'+["1","0"].map(home=>{
+  const autoStatHtml=stats.length?'<div class="match-detail-stats">'+stats.map(x=>'<div class="match-detail-stat"><span>'+esc(detailVal(x,["strStat","name"])||"Estadística")+'</span><b>'+esc(detailVal(x,["intHome","strHome","home"]))+' – '+esc(detailVal(x,["intAway","strAway","away"]))+'</b></div>').join("")+'</div>':'<p class="muted">La fuente no ofrece estadísticas automáticas para este encuentro.</p>';const statHtml=manualMatchStatsHTML(m)||autoStatHtml;
+  const autoLineupHtml=lineup.length?'<div class="match-detail-lineups">'+["1","0"].map(home=>{
    const rows=lineup.filter(x=>{const v=String(x.strHome??x.home??"").toLowerCase();return home==="1"?["yes","1","true","home"].includes(v):["no","0","false","away"].includes(v)});
    const subs=rows.filter(x=>["yes","1","true"].includes(String(x.strSubstitute??x.substitute??"").toLowerCase()));
    const starters=rows.filter(x=>!subs.includes(x));
    return '<div class="match-detail-team"><h4>'+esc(home==="1"?m.homeTeam:m.awayTeam)+'</h4><b>Titulares</b><ul>'+(starters.map(p=>'<li>'+esc(detailVal(p,["strPlayer","player","name"]))+'</li>').join("")||"<li>No disponible</li>")+'</ul><b>Suplentes</b><ul>'+(subs.map(p=>'<li>'+esc(detailVal(p,["strPlayer","player","name"]))+'</li>').join("")||"<li>No disponible</li>")+'</ul></div>';
-  }).join("")+'</div>':'<p class="muted">No hay alineaciones disponibles para este partido.</p>';
+  }).join("")+'</div>':'<p class="muted">No hay alineaciones automáticas disponibles para este partido.</p>';const lineupHtml=manualMatchLineupHTML(m)||autoLineupHtml;
   const timelineHtml=timeline.length?'<ol class="match-detail-timeline">'+timeline.sort((a,b)=>(parseInt(a.intTime||0)-parseInt(b.intTime||0))).map(x=>'<li><b>'+esc(detailVal(x,["intTime","time"])||"?")+'′</b> '+esc(detailVal(x,["strEvent","strTimeline","event"])||"Acción")+' · '+esc(detailVal(x,["strPlayer","player"])||"Jugador no indicado")+'</li>').join("")+'</ol>':'<p class="muted">No hay cronología disponible.</p>';
   const meta=[detailVal(event,["strLeague"]),detailVal(event,["strSeason"]),detailVal(event,["intRound"])?"Jornada "+detailVal(event,["intRound"]):"",detailVal(event,["strVenue"]),detailVal(event,["strReferee"])].filter(Boolean).map(esc).join(" · ");
-  host.innerHTML='<div class="match-detail-hero"><div class="eyebrow">FICHA DEL ENCUENTRO · THESPORTSDB</div><h3>'+esc(m.homeTeam)+' '+esc(m.homeGoals)+' – '+esc(m.awayGoals)+' '+esc(m.awayTeam)+'</h3><p class="muted">'+esc(m.date||"Fecha sin indicar")+(meta?" · "+meta:"")+'</p></div>'+renderMatchDetailTabs(statHtml,lineupHtml,timelineHtml,personalMatchDetails(m),'<p class="meta">Fuente: <a href="https://www.thesportsdb.com/event/'+encodeURIComponent(eventId)+'" target="_blank" rel="noopener noreferrer">TheSportsDB ↗</a>. Los datos ausentes no se inventan.</p><div class="actions"><button class="secondary" onclick="loadMatchDetailsAgain()">Actualizar información</button></div>');
- }catch(e){host.innerHTML='<div class="empty">No se pudo cargar la información externa ahora. Tus datos guardados no se han modificado.</div>'+personalMatchDetails(m)}
+  host.innerHTML='<div class="match-detail-hero"><div class="eyebrow">FICHA DEL ENCUENTRO · THESPORTSDB</div><h3>'+esc(m.homeTeam)+' '+esc(m.homeGoals)+' – '+esc(m.awayGoals)+' '+esc(m.awayTeam)+'</h3><p class="muted">'+esc(m.date||"Fecha sin indicar")+(meta?" · "+meta:"")+'</p></div>'+renderMatchDetailTabs(statHtml,lineupHtml,timelineHtml,personalMatchDetails(m),'<p class="meta">Fuente: <a href="https://www.thesportsdb.com/event/'+encodeURIComponent(eventId)+'" target="_blank" rel="noopener noreferrer">TheSportsDB ↗</a>. Los datos automáticos dependen de la cobertura disponible.</p><div class="actions"><button class="secondary" onclick="loadMatchDetailsAgain()">Actualizar información</button></div>')+matchDetailsEditorHTML(m);
+ }catch(e){const hero='<div class="match-detail-hero"><div class="eyebrow">FICHA DEL ENCUENTRO</div><h3>'+esc(m.homeTeam)+' '+esc(m.homeGoals)+' – '+esc(m.awayGoals)+' '+esc(m.awayTeam)+'</h3><p class="muted">'+esc(m.date||"Fecha sin indicar")+'</p></div>';host.innerHTML=hero+renderMatchDetailTabs(manualMatchStatsHTML(m)||'<p class="muted">No se han podido cargar estadísticas externas. Puedes añadirlas manualmente.</p>',manualMatchLineupHTML(m)||'<p class="muted">No se ha podido cargar la alineación. Puedes añadirla manualmente.</p>','<p class="muted">Cronología no disponible.</p>',personalMatchDetails(m),'')+matchDetailsEditorHTML(m)}
 }
 
 function closeModal(id){const modal=$(id);if(!modal)return;if(modal.classList.contains('open')){if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal===id){history.back();return}modal.classList.remove('open')}}
