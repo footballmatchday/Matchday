@@ -1973,9 +1973,9 @@ function renderStadiumList(){
 }
 function focusStadium(key){
  const st=getStadiums().find(x=>stadiumKey({stadium:x.name})===key);
- if(!st||st.lat===''||st.lng===''||!Number.isFinite(+st.lat)||!Number.isFinite(+st.lng))return;
+ if(!st)return;
+ if(st.lat===''||st.lng===''||!Number.isFinite(+st.lat)||!Number.isFinite(+st.lng)){alert('Este estadio todavía no tiene coordenadas. Edita uno de sus partidos para localizarlo.');return;}
  if(!map||!window.L)return;
- const marker=markers.find(item=>item.options&&item.options.title===key);
  const target=markers.find(item=>item.getLatLng().lat===+st.lat&&item.getLatLng().lng===+st.lng);
  map.setView([+st.lat,+st.lng],15,{animate:true});
  if(target)target.openPopup();
