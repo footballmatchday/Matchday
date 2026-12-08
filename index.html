@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:5;background:#08111feF;backdrop-filter:blur
 .brand{font-weight:950;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--green)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}
 button,.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;background:var(--green);color:#062016;cursor:pointer}button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}button.danger{background:#46212b;color:#ffdce0}button:active{transform:scale(.98)}
 .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin-top:18px}.more-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:17px;font-size:15px}.more-grid .meta{font-weight:400;color:var(--muted)}
- .home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;max-width:900px}.home-actions .card{display:flex;flex-direction:column;align-items:flex-start}.home-actions .card p{flex:1}
+ .home-hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #28506a;border-radius:22px;background:radial-gradient(circle at 88% 18%,#1d5b55 0,transparent 34%),linear-gradient(125deg,#142c42,#0d1a2b 70%);box-shadow:0 16px 40px #0003}.home-hero h1{max-width:650px;font-size:clamp(30px,5vw,46px);margin:9px 0}.home-hero p{max-width:560px}.home-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.home-metric{background:linear-gradient(145deg,var(--panel),#0e1929);border:1px solid var(--line);border-radius:16px;padding:17px}.home-metric strong{display:block;font-size:clamp(25px,4vw,34px);font-weight:950;margin-top:5px}.home-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.home-feature{min-height:190px}.home-feature h2{margin:12px 0 5px}.home-feature .home-detail{color:var(--muted);font-size:13px;line-height:1.55}.home-feature .home-link{margin-top:16px}
 nav{display:flex;gap:7px;overflow:auto;padding:12px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line)}
 nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid transparent}nav button.active{background:#163b35;color:var(--green);border-color:#24634e}
 main{max-width:1180px;margin:auto;padding:22px 16px 70px}.page{display:none}.page.active{display:block}
@@ -34,7 +34,7 @@ input,select,textarea{width:100%;background:#0b1727;color:var(--txt);border:1px 
 .photo{max-width:100%;max-height:180px;border-radius:10px;margin-top:8px}.achievement{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.achievement .ico{font-size:25px}.locked{opacity:.42}
 #passportMap{height:390px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#142238}.passport-intro{max-width:760px;line-height:1.6}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
-@media(max-width:760px){.home-actions{grid-template-columns:1fr}.more-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.match{gap:10px;padding:10px}.team{gap:6px;font-size:13px}.team>div{min-width:0}.team b{overflow-wrap:anywhere}.score{padding:0 3px}.crest,.initial{width:32px;height:32px}.score{font-size:18px}header{padding:12px 15px}nav{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#08111ff2;backdrop-filter:blur(16px);border-top:1px solid var(--line);border-bottom:0;padding:6px 5px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}nav button{font-size:11px;padding:9px 7px;min-width:0}main{padding-bottom:100px}}
+@media(max-width:760px){.home-columns{grid-template-columns:1fr}.home-metrics{gap:8px}.home-metric{padding:13px 10px}.home-metric .metric-label{font-size:11px}.home-hero-actions button{flex:1}.more-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.match{gap:10px;padding:10px}.team{gap:6px;font-size:13px}.team>div{min-width:0}.team b{overflow-wrap:anywhere}.score{padding:0 3px}.crest,.initial{width:32px;height:32px}.score{font-size:18px}header{padding:12px 15px}nav{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#08111ff2;backdrop-filter:blur(16px);border-top:1px solid var(--line);border-bottom:0;padding:6px 5px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;gap:2px}nav button{font-size:11px;padding:9px 7px;min-width:0}main{padding-bottom:100px}}
 
 .auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 85% -10%,#183653 0,transparent 45%),var(--bg)}
 .auth-box{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 70px #0006}
@@ -64,12 +64,25 @@ body.authenticated .auth-gate{display:none}
 <button class="active" data-page="home">⌂ Inicio</button><button data-page="favoriteTeam">❤️ Mi equipo</button><button data-page="matches">⚽ Partidos</button><button data-page="more">☰ Más</button>
 </nav>
 <main>
-<section class="page active" id="home"><div class="eyebrow">MATCHDAY</div><h1>Tu espacio futbolero</h1><p class="muted">Organiza tus partidos, descubre estadios, guarda tus viajes y conserva tus recuerdos. Cada sección tiene su propio cometido.</p><div class="home-actions">
-<div class="card"><div class="eyebrow">HISTORIAL</div><h2>¿Has vivido un partido?</h2><p class="muted">Añádelo a tu diario de encuentros.</p><button onclick="openMatch()">＋ Añadir partido</button></div>
-<div class="card"><div class="eyebrow">PRÓXIMA AVENTURA</div><h2>¿Tienes un plan?</h2><p class="muted">Guarda el partido al que te gustaría ir.</p><button onclick="openPlan()">＋ Crear plan</button></div>
-<div class="card"><div class="eyebrow">LUGARES</div><h2>Explora tus estadios</h2><p class="muted">Consulta el mapa y las fichas de los campos.</p><button class="secondary" onclick="showPage('stadiums')">Ver estadios →</button></div>
-<div class="card"><div class="eyebrow">TUS VIAJES</div><h2>Descubre tu pasaporte</h2><p class="muted">Reúne ciudades y países de tus aventuras futboleras.</p><button class="secondary" onclick="showPage('passport')">Ver pasaporte →</button></div>
-</div></section>
+<section class="page active" id="home">
+<div class="home-hero">
+ <div class="eyebrow">TU HISTORIA · MATCHDAY</div>
+ <h1>Tu fútbol. Tus recuerdos.</h1>
+ <p class="muted">Todo lo que has vivido y lo que está por venir, en un solo vistazo.</p>
+ <div class="home-hero-actions"><button onclick="openMatch()">＋ Registrar partido</button><button class="secondary" onclick="openPlan()">＋ Añadir próximo plan</button></div>
+</div>
+<div class="home-metrics" id="homeMetrics"></div>
+<div class="home-columns">
+ <article class="card home-feature">
+  <div class="eyebrow">TU ÚLTIMA EXPERIENCIA</div>
+  <div id="homeLastMatch"></div>
+ </article>
+ <article class="card home-feature">
+  <div class="eyebrow">LO PRÓXIMO EN TU AGENDA</div>
+  <div id="homeNextPlan"></div>
+ </article>
+</div>
+</section>
 <section class="page" id="matches"><div class="eyebrow">HISTORIAL</div><h1>Mis partidos</h1><div class="toolbar"><input id="matchSearch" placeholder="Buscar equipo, estadio o ciudad…" oninput="renderMatches()" style="flex:1;min-width:190px"><select id="seasonFilter" onchange="renderMatches()" style="width:auto"><option value="">Todas las temporadas</option></select><select id="resultFilter" onchange="renderMatches()" style="width:auto"><option value="">Todos los resultados</option><option value="win">Victoria local</option><option value="draw">Empate</option><option value="loss">Derrota local</option><option value="fav">Favoritos</option></select><button onclick="openMatch()">＋ Añadir partido</button></div><div id="matchSummary" class="muted" style="font-size:13px;margin:8px 0"></div><div id="matchList"></div><div class="card" style="margin-top:14px"><h2>Equipos que más has visto</h2><div id="teamRanking"></div></div></section>
 <section class="page" id="stadiums"><div class="eyebrow">LUGARES QUE HAS VISITADO</div><h1>Mapa de estadios</h1><p class="muted">Cada campo tendrá su propia ficha con partidos, recuerdos y valoración. Los marcadores aparecen al añadir la ubicación.</p><div id="map"></div><div class="toolbar"><button class="secondary" onclick="showPage('matches')">Añadir o editar coordenadas en un partido</button></div><div id="stadiumList"></div></section>
 <section class="page" id="passport"><div class="eyebrow">TUS VIAJES FUTBOLEROS</div><h1>Pasaporte futbolero</h1><p class="muted passport-intro">Este apartado es solo para tus desplazamientos: ciudades, países, destinos y la ruta de tus aventuras. Los logros generales están en Colección.</p><div class="grid" id="passportMetrics"></div><div class="card"><h2>Mis destinos</h2><div id="passportDestinations"></div></div><div class="card" style="margin-top:14px"><h2>Mi ruta futbolera</h2><div id="passportTimeline"></div></div><p class="muted" style="font-size:12px;margin-top:12px">Para completar tu pasaporte, añade la ciudad y el país al guardar o editar cada partido. Los partidos antiguos se mantienen; puedes completar sus datos cuando quieras.</p></section>
@@ -250,7 +263,26 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function deleteMatch(id){if(confirm('¿Eliminar este partido?')){data.matches=data.matches.filter(x=>String(x.id)!==String(id));save()}}
 function renderMatches(){let q=($('matchSearch')?.value||'').toLowerCase(),season=$('seasonFilter')?.value||'',rf=$('resultFilter')?.value||'';let ms=[...data.matches].filter(m=>(!season||(m.date||'').startsWith(season))&&[m.homeTeam,m.awayTeam,m.stadium,m.city].join(' ').toLowerCase().includes(q)).filter(m=>{if(rf==='fav')return !!m.favorite;if(m.homeGoals===''||m.awayGoals==='')return !['win','draw','loss'].includes(rf);let a=+m.homeGoals,b=+m.awayGoals;return rf==='win'?a>b:rf==='draw'?a===b:rf==='loss'?a<b:true}).sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('matchSummary').textContent=`Mostrando ${ms.length} de ${data.matches.length} partidos guardados`;$('matchList').innerHTML=ms.length?ms.map(matchHTML).join(''):'<div class="empty">No hay partidos que coincidan con estos filtros.</div>';renderTeamRanking();let years=[...new Set(data.matches.map(m=>(m.date||'').slice(0,4)).filter(Boolean))].sort().reverse();let selectedYear=season;$('seasonFilter').innerHTML='<option value="">Todas las temporadas</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');$('seasonFilter').value=years.includes(selectedYear)?selectedYear:''}
 function stats(){let ms=data.matches,stad=new Set(ms.map(m=>(m.stadium||'').trim().toLowerCase()).filter(Boolean)),countries=0,goals=ms.reduce((n,m)=>n+(+m.homeGoals||0)+(+m.awayGoals||0),0);return {games:ms.length,stad:stad.size,goals,photos:ms.filter(m=>m.photo).length}}
-function renderHome(){/* Inicio es un punto de entrada: no duplica estadísticas, partidos, equipo favorito ni colección. */}
+function renderHome(){
+ const ms=[...(data.matches||[])].filter(m=>m&&m.date).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const last=ms[0]||null;
+ const st=new Set((data.matches||[]).map(m=>(m.stadium||'').trim().toLocaleLowerCase('es')).filter(Boolean));
+ const countries=new Set((data.matches||[]).map(m=>(m.country||'').trim().toLocaleLowerCase('es')).filter(Boolean));
+ const today=new Date(),todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ const datedPlans=[...(data.plans||[])].filter(p=>p&&p.date&&p.date>=todayKey).sort((a,b)=>a.date.localeCompare(b.date));
+ const next=datedPlans[0]||[...(data.plans||[])].find(p=>p&&!p.date)||null;
+ $('homeMetrics').innerHTML=[
+  ['PARTIDOS VIVIDOS',(data.matches||[]).length],
+  ['ESTADIOS CONOCIDOS',st.size],
+  ['PAÍSES VISITADOS',countries.size]
+ ].map(x=>'<div class="home-metric"><div class="metric-label">'+x[0]+'</div><strong>'+x[1]+'</strong></div>').join('');
+ $('homeLastMatch').innerHTML=last
+  ? '<h2>'+esc(last.homeTeam||'Equipo local')+' <span class="muted">vs</span> '+esc(last.awayTeam||'Equipo visitante')+'</h2><div class="home-detail">📅 '+esc(last.date)+'<br>🏟️ '+esc(last.stadium||'Estadio sin indicar')+(last.city?' · '+esc(last.city):'')+(last.homeGoals!==''&&last.awayGoals!==''?'<br>⚽ Resultado: '+esc(last.homeGoals)+' - '+esc(last.awayGoals):'')+'</div><div class="home-link"><button class="secondary" onclick="showPage(\'matches\')">Ver mi historial →</button></div>'
+  : '<div class="empty" style="margin-top:14px">Tu primera experiencia aparecerá aquí cuando registres un partido.</div>';
+ $('homeNextPlan').innerHTML=next
+  ? '<h2>'+esc(next.teams||'Partido pendiente')+'</h2><div class="home-detail">📅 '+esc(next.date||'Fecha por confirmar')+'<br>🏟️ '+esc(next.stadium||'Estadio por confirmar')+(next.notes?'<br>'+esc(next.notes):'')+'</div><div class="home-link"><button class="secondary" onclick="showPage(\'calendar\')">Ver calendario →</button></div>'
+  : '<div class="empty" style="margin-top:14px">Todavía no tienes planes próximos. Guarda aquí el siguiente partido que quieres vivir.</div>';
+}
 function stadiumKey(m){return (m.stadium||'').trim().toLocaleLowerCase('es')}
 function getStadiums(){
  const grouped=new Map();
