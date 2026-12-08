@@ -1158,6 +1158,12 @@ async function loadMatchDetails(id,forceRefresh=false){
    host.innerHTML=hero+renderMatchDetailTabs(manualMatchStatsHTML(m)||'<p class="muted">No hay estadísticas automáticas disponibles para este partido.</p>',manualMatchLineupHTML(m)||'<p class="muted">No hay alineación automática disponible para este partido.</p>','<p class="muted">No hay cronología disponible.</p>',personalMatchDetails(m),'<p class="meta">No se ha encontrado un encuentro que coincida exactamente con los equipos y la fecha. Se evita asociar datos de otro partido.</p>')+matchDetailsEditorHTML(m);return;
   }
   const base="https://www.thesportsdb.com/api/v1/json/123/";
+  if(event){
+   if((m.homeGoals===""||m.homeGoals==null)&&event.intHomeScore!==""&&event.intHomeScore!=null)m.homeGoals=String(event.intHomeScore);
+   if((m.awayGoals===""||m.awayGoals==null)&&event.intAwayScore!==""&&event.intAwayScore!=null)m.awayGoals=String(event.intAwayScore);
+   if(!m.competition&&event.strLeague)m.competition=String(event.strLeague);
+   $("matchDetailsTitle").textContent=m.homeTeam+" "+(m.homeGoals||"")+" – "+(m.awayGoals||"")+" "+m.awayTeam;
+  }
   const results=await Promise.allSettled([
    fetchSportsJson(base+"lookupeventstats.php?id="+encodeURIComponent(eventId)),
    fetchSportsJson(base+"lookuplineup.php?id="+encodeURIComponent(eventId)),
