@@ -1075,6 +1075,57 @@ async function addHistoryMatch(index){
 }
 function openMatch(id){$('matchForm').reset();['home','away'].forEach(side=>{const box=$(side+'TeamSuggestions'),preview=$(side+'TeamCrestPreview');if(box){box.classList.remove('open');box.innerHTML='';}if(preview)preview.innerHTML='';$(side+'CrestUrl').value='';});$('editId').value='';$('externalEventId').value='';$('modalTitle').textContent='Añadir partido';worldMatchResults=[];$('eventSearchQuery').value='';$('eventSearchDate').value='';$('eventSearchStatus').textContent='La búsqueda consulta una base de datos internacional. La cobertura depende de los datos disponibles.';$('eventSearchResults').innerHTML='';if(id){const m=data.matches.find(x=>String(x.id)===String(id));if(!m)return;$('modalTitle').textContent='Editar partido';$('editId').value=m.id;for(const k of ['homeTeam','awayTeam','homeGoals','awayGoals','date','competition','stadium','city','country','lat','lng','memory','rating','ticketPrice','company'])$(k).value=m[k]??'';$('favorite').value=String(!!m.favorite);$('externalEventId').value=m.externalId||'';['home','away'].forEach(side=>{const crest=m[side+'Crest']||'';if(crest.startsWith('http')){$(side+'CrestUrl').value=crest;$(side+'TeamCrestPreview').innerHTML='<img src="'+esc(crest)+'" alt="Escudo"><span>Escudo guardado</span>';}});} openRouteModal('matchModal')}
 
+function renderMatchDetailTabs(statsHtml,lineupHtml,timelineHtml,personalHtml,sourceHtml){
+ return '<div class="match-detail-tabs"><button type="button" class="active" data-detail-tab="stats" onclick="switchMatchDetailTab(\'stats\')">Estadísticas</button><button type="button" data-detail-tab="lineup" onclick="switchMatchDetailTab(\'lineup\')">Alineación</button></div><div id="matchDetailStatsPane" class="match-detail-pane">'+detailSection("Estadísticas",statsHtml)+detailSection("Cronología",timelineHtml)+personalHtml+sourceHtml+'</div><div id="matchDetailLineupPane" class="match-detail-pane" hidden>'+detailSection("Alineación",lineupHtml)+'</div>';
+}
+function switchMatchDetailTab(tab){
+ const stats=tab!=="lineup";
+ const statsPane=$("matchDetailStatsPane"),lineupPane=$("matchDetailLineupPane");
+ if(!statsPane||!lineupPane)return;
+ statsPane.hidden=!stats;lineupPane.hidden=stats;
+ document.querySelectorAll("[data-detail-tab]").forEach(button=>button.classList.toggle("active",button.dataset.detailTab===(stats?"stats":"lineup")));
+}
+function manualMatchStatsHTML(m){
+ const stats=m.matchDetailsManual?.stats||{};
+ const defs=[["possession","Posesión","%"],["shots","Tiros totales",""],["shotsOnTarget","Tiros a puerta",""],["corners","Córneres",""],["fouls","Faltas",""],["offsides","Fueras de juego",""],["yellowCards","Tarjetas amarillas",""],["redCards","Tarjetas rojas",""]];
+ const rows=defs.filter(([key])=>stats[key]&&(stats[key].home!==""||stats[key].away!==""));
+ return rows.length?'<div class="match-detail-stats">'+rows.map(([key,label,unit])=>'<div class="match-detail-stat"><span>'+label+'</span><b>'+esc(stats[key].home||"—")+(unit||"")+' – '+esc(stats[key].away||"—")+(unit||"")+'</b></div>').join("")+'</div>':'';
+}
+function manualMatchLineupHTML(m){
+ const line=m.matchDetailsManual?.lineups;if(!line)return "";
+ const side=(key,name)=>{
+  const item=line[key]||{},list=value=>Array.isArray(value)?value:[];
+  const starters=list(item.starters),subs=list(item.subs);
+  return '<div class="match-detail-team"><h4>'+esc(name)+'</h4><b>Titulares</b><ol>'+starters.map(player=>'<li>'+esc(player)+'</li>').join("")+'</ol><b>Suplentes</b><ul>'+subs.map(player=>'<li>'+esc(player)+'</li>').join("")+'</ul></div>';
+ };
+ const has=["home","away"].some(key=>((line[key]?.starters||[]).length+(line[key]?.subs||[]).length)>0);
+ return has?'<div class="match-detail-lineups">'+side("home",m.homeTeam)+side("away",m.awayTeam)+'</div>':'';
+}
+function matchDetailsEditorHTML(m){
+ const manual=m.matchDetailsManual||{},line=manual.lineups||{},stats=manual.stats||{};
+ const stat=(key,side)=>stats[key]?.[side]||"";
+ const players=(side,kind)=>(line[side]?.[kind]||[]).join("\n");
+ const fields=[["possession","Posesión","%"],["shots","Tiros totales",""],["shotsOnTarget","Tiros a puerta",""],["corners","Córneres",""],["fouls","Faltas",""],["offsides","Fueras de juego",""],["yellowCards","Tarjetas amarillas",""],["redCards","Tarjetas rojas",""]];
+ return '<div class="match-detail-editor-wrap"><button type="button" class="secondary" onclick="toggleMatchDetailsEditor()">✎ Añadir o editar alineación y estadísticas</button><div id="matchDetailsEditor" class="card" style="margin-top:12px" hidden><div class="section-head"><h2>Estadísticas del encuentro</h2><span class="section-note">Datos de cada equipo</span></div><div class="match-detail-manual-stats">'+fields.map(([key,label,unit])=>'<label>'+label+(unit?' ('+unit+')':'')+'<div class="two"><input inputmode="decimal" data-manual-stat="'+key+'" data-side="home" placeholder="'+esc(m.homeTeam)+'" value="'+esc(stat(key,"home"))+'"><input inputmode="decimal" data-manual-stat="'+key+'" data-side="away" placeholder="'+esc(m.awayTeam)+'" value="'+esc(stat(key,"away"))+'"></div></label>').join("")+'</div><div class="section-head"><h2>Alineación</h2><span class="section-note">Un jugador por línea</span></div><div class="match-detail-lineup-editor"><div><h3>'+esc(m.homeTeam)+'</h3><label>Titulares<textarea rows="8" data-lineup="home" data-kind="starters" placeholder="Un jugador por línea">'+esc(players("home","starters"))+'</textarea></label><label>Suplentes<textarea rows="5" data-lineup="home" data-kind="subs" placeholder="Un jugador por línea">'+esc(players("home","subs"))+'</textarea></label></div><div><h3>'+esc(m.awayTeam)+'</h3><label>Titulares<textarea rows="8" data-lineup="away" data-kind="starters" placeholder="Un jugador por línea">'+esc(players("away","starters"))+'</textarea></label><label>Suplentes<textarea rows="5" data-lineup="away" data-kind="subs" placeholder="Un jugador por línea">'+esc(players("away","subs"))+'</textarea></label></div></div><div class="actions"><button type="button" onclick="saveMatchManualDetails()">Guardar datos</button></div></div></div>';
+}
+function toggleMatchDetailsEditor(){
+ const editor=$("matchDetailsEditor");if(editor)editor.hidden=!editor.hidden;
+}
+function saveMatchManualDetails(){
+ const id=activeDetailsMatchId,m=data.matches.find(item=>String(item.id)===String(id));if(!m)return;
+ const stats={},lineups={home:{starters:[],subs:[]},away:{starters:[],subs:[]}};
+ document.querySelectorAll("#matchDetailsEditor [data-manual-stat]").forEach(input=>{
+  const key=input.dataset.manualStat,side=input.dataset.side;
+  if(!stats[key])stats[key]={home:"",away:""};
+  stats[key][side]=input.value.trim();
+ });
+ document.querySelectorAll("#matchDetailsEditor [data-lineup]").forEach(input=>{
+  const side=input.dataset.lineup,kind=input.dataset.kind;
+  lineups[side][kind]=input.value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
+ });
+ m.matchDetailsManual={stats,lineups,updatedAt:new Date().toISOString()};
+ save();loadMatchDetails(id);
+}
 function detailRows(p,keys){for(const k of keys){const v=p&&p[k];if(Array.isArray(v))return v;if(v&&typeof v==="object")return Object.values(v).filter(x=>x&&typeof x==="object")}return []}
 function openPhotoViewer(src,alt){const viewer=$("photoViewer"),img=$("photoViewerImage");if(!viewer||!img||!src)return;img.src=src;img.alt=alt||"Foto ampliada";viewer.classList.add("open");document.body.style.overflow="hidden"}
 function closePhotoViewer(){const viewer=$("photoViewer"),img=$("photoViewerImage");if(!viewer)return;viewer.classList.remove("open");if(img)img.src="";document.body.style.overflow=""}
