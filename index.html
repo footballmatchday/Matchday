@@ -2051,10 +2051,10 @@ function applyMatchdayPreferences(){
   labels[1].querySelector('.eyebrow').textContent=lang==='en'?'LANGUAGE':'IDIOMA';
   labels[1].querySelector('h2').textContent=t.language;labels[1].querySelector('p').textContent=t.languageDesc;
  }
- const theme=$('matchdayTheme'),size=$('matchdayDensity'),motion=$('matchdayMotion'),language=$('matchdayLanguage');
- if(theme)theme.value=theme==='dark'&&p.theme==null?'matte':(p.theme||'matte');
+ const prefTheme=$('matchdayTheme'),size=$('matchdayDensity'),motion=$('matchdayMotion'),language=$('matchdayLanguage');
+ if(prefTheme)prefTheme.value=p.theme||'matte';
  if(size)size.value=density;if(motion)motion.checked=!!p.reducedMotion;if(language)language.value=lang;
- if(theme){const opts=theme.options;[t.dark,t.matte,t.light,t.pitch].forEach((v,i)=>opts[i].textContent=v)}
+ if(prefTheme){const opts=prefTheme.options;[t.dark,t.matte,t.light,t.pitch].forEach((v,i)=>opts[i].textContent=v)}
  if(size){size.options[0].textContent=t.comfortable;size.options[1].textContent=t.compact}
  const installBtn=$('installAppBtn');if(installBtn&&!matchdayIsInstalled())installBtn.textContent=t.installButton;
 }
