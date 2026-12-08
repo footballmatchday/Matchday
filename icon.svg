@@ -1,8 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <title>MATCHDAY</title>
-  <rect width="512" height="512" fill="#080f1c"/>
-  <rect x="28" y="28" width="456" height="456" rx="112" fill="#111f32" stroke="#35d49a" stroke-width="16"/>
-  <circle cx="256" cy="235" r="164" fill="none" stroke="#35d49a" stroke-width="16"/>
-  <path d="M256 126 365 205 323 335 189 335 147 205Z" fill="#35d49a"/>
-  <text x="256" y="474" text-anchor="middle" fill="#35d49a" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="900" letter-spacing="-2">MATCHDAY</text>
-</svg>
+<title>MATCHDAY — estadio</title>
+<defs>
+ <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#43f5b0"/><stop offset="1" stop-color="#18c98a"/></linearGradient>
+ <clipPath id="round"><rect width="512" height="512" rx="104"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+ <rect width="512" height="512" fill="#061326"/>
+ <rect x="2" y="2" width="508" height="508" fill="none" stroke="#12618a" stroke-width="2" opacity=".55"/>
+ <g fill="url(#mint)">
+  <g transform="translate(0 0)">
+   <path d="M92 150V104h9v46zM78 105h38v10H78z"/>
+   <circle cx="82" cy="93" r="6"/><circle cx="100" cy="88" r="6"/><circle cx="118" cy="93" r="6"/>
+   <circle cx="82" cy="75" r="6"/><circle cx="100" cy="70" r="6"/><circle cx="118" cy="75" r="6"/>
+  </g>
+  <g transform="translate(310 0)">
+   <path d="M92 150V104h9v46zM78 105h38v10H78z"/>
+   <circle cx="82" cy="93" r="6"/><circle cx="100" cy="88" r="6"/><circle cx="118" cy="93" r="6"/>
+   <circle cx="82" cy="75" r="6"/><circle cx="100" cy="70" r="6"/><circle cx="118" cy="75" r="6"/>
+  </g>
+  <path d="M54 206Q256 104 458 206L458 244Q256 142 54 244Z"/>
+  <path d="M54 251Q256 150 458 251L458 287Q256 188 54 287Z"/>
+  <path d="M64 295Q256 214 448 295L426 321Q256 252 86 321Z"/>
+ </g>
+ <g fill="#061326">
+  <path d="M74 224Q256 137 438 224L438 237Q256 153 74 237Z"/>
+  <path d="M80 267Q256 180 432 267L432 278Q256 193 80 278Z"/>
+ </g>
+ <g stroke="url(#mint)" stroke-width="5" fill="none" stroke-linejoin="round">
+  <path d="M78 319L151 280H361L434 319L405 365H107Z"/>
+  <path d="M256 282V360M151 280L107 365M361 280L405 365"/>
+  <ellipse cx="256" cy="322" rx="31" ry="17"/>
+  <path d="M107 365H405M151 280H361"/>
+  <path d="M124 298h55v47h-55zM333 298h55v47h-55z" opacity=".8"/>
+ </g>
+ <path d="M66 377H446" stroke="url(#mint)" stroke-width="5"/>
+ <text x="256" y="443" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="48" font-style="italic" font-weight="900" letter-spacing="-2"><tspan fill="#fff">MATCH</tspan><tspan fill="#28e69b">DAY</tspan></text>
+ <path d="M112 461Q256 468 400 461" stroke="url(#mint)" stroke-width="4" fill="none"/>
+</g></svg>
