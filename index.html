@@ -1215,6 +1215,111 @@ footer{padding:26px;border-top:1px solid #26384d;color:#8294a9;letter-spacing:.1
 }
 @media(prefers-reduced-motion:reduce){.page,*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<style id="matchday-bubble-ui-v1">
+
+/* MATCHDAY BUBBLE UI — nueva identidad visual global */
+:root{
+ --bg:#080d18;--panel:#111d31;--panel2:#1a2b43;--line:#293b55;
+ --txt:#f4f7ff;--muted:#9baac0;--green:#c8ff55;--blue:#68e4ff;
+ --gold:#c8ff55;--gold-bright:#e1ff9b;--gold-deep:#83b52e;
+ --gold-line:#597c35;--gold-wash:#c8ff5518;
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% -8%,#203b60 0,transparent 36%),
+  radial-gradient(ellipse at 0% 38%,#142b49 0,transparent 34%),#080d18!important;
+ color:#f4f7ff;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:radial-gradient(#dceaff .65px,transparent .65px);background-size:22px 22px}
+header{
+ position:relative;top:auto;max-width:1220px;margin:18px auto 8px;padding:13px 20px;
+ border:1px solid #ffffff19;border-radius:22px;background:#111d31b8;
+ backdrop-filter:blur(24px);box-shadow:0 16px 50px #0004;
+}
+.brand{font-size:24px;letter-spacing:-1.1px}.brand span{color:var(--green)!important}
+.sub{letter-spacing:1.6px}
+nav#nav{
+ position:sticky;top:10px;z-index:30;width:max-content;max-width:calc(100% - 28px);
+ margin:14px auto 18px;padding:7px;gap:5px;overflow-x:auto;scrollbar-width:none;
+ border:1px solid #ffffff20;border-radius:999px;background:#dceaff12;
+ backdrop-filter:blur(26px) saturate(145%);box-shadow:0 14px 42px #0006;
+}
+nav#nav::-webkit-scrollbar{display:none}
+nav#nav button{
+ flex:none;border:1px solid transparent;border-radius:999px;padding:12px 19px;
+ color:#b9c6d9;background:transparent;font-size:12px;font-weight:800;
+ transition:transform .22s,background .22s,color .22s,box-shadow .22s;
+}
+nav#nav button:hover{background:#ffffff14;color:#fff;transform:translateY(-2px)}
+nav#nav button.active{
+ color:#101a25!important;background:linear-gradient(135deg,#d9ff83,#b9f33e)!important;
+ border-color:#efffc2!important;box-shadow:0 5px 22px #c8ff5545,inset 0 1px #fff9!important;
+}
+main{max-width:1220px;padding:24px 20px 82px}
+.page-heading,.dashboard-section-head,.section-head,.dashboard-topline{letter-spacing:.2px}
+.home-hero,.premium-dashboard-hero{
+ border:1px solid #ffffff20!important;border-radius:28px!important;
+ background:radial-gradient(circle at 85% 12%,#c8ff5520,transparent 31%),linear-gradient(145deg,#1c3451e8,#101a2beF 68%)!important;
+ box-shadow:0 24px 70px #0005,inset 0 1px #ffffff12!important;
+}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,.memory-photo-card,.stat-tile,.home-metric,.season-summary,.home-feature,.plan-card,.achievement,.stadium{
+ border:1px solid #ffffff17!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#17263dcc,#101a2bdc)!important;
+ box-shadow:0 12px 35px #0002,inset 0 1px #ffffff08;
+}
+.home-metric,.stat-tile{backdrop-filter:blur(16px)}
+.stat-tile strong,.home-metric strong,.metric{color:#dfff91!important}
+button,.btn{
+ border-radius:999px!important;transition:transform .2s,box-shadow .2s,filter .2s;
+}
+button:not(.secondary):not(.danger),.btn:not(.secondary):not(.danger){
+ background:linear-gradient(135deg,#d9ff83,#b9f33e)!important;color:#111b26!important;
+ border:1px solid #eaffbd!important;box-shadow:0 7px 23px #c8ff5528,inset 0 1px #fff9!important;
+}
+button.secondary,.btn.secondary{
+ border-radius:999px!important;background:#ffffff0c!important;color:#eaf1ff!important;
+ border:1px solid #ffffff20!important;backdrop-filter:blur(12px);
+}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+button:active,.btn:active{transform:scale(.97)}
+input,select,textarea{
+ border-radius:15px!important;background:#0b1729!important;border-color:#ffffff20!important;
+}
+input:focus,select:focus,textarea:focus{border-color:#c8ff55!important;box-shadow:0 0 0 3px #c8ff5522!important}
+.match,.match-open-details,.match-card-v2{
+ border-radius:21px!important;border-color:#ffffff1c!important;
+ background:linear-gradient(145deg,#17263dcc,#0e192bdc)!important;
+ box-shadow:0 12px 34px #0003,inset 0 1px #ffffff09!important;
+ transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.match:hover,.match-open-details:hover,.match-card-v2:hover{
+ transform:translateY(-3px);border-color:#c8ff5570!important;
+ box-shadow:0 20px 42px #0005,0 0 24px #c8ff550b!important;
+}
+.modalbox{border-radius:26px!important;background:#111d31f2!important;backdrop-filter:blur(24px);box-shadow:0 30px 90px #0008}
+.badge{border:1px solid #c8ff5533;background:#c8ff5516;color:#dfff91}
+.dashboard-live span{box-shadow:0 0 14px #c8ff55}
+#map,#passportMap{border-radius:22px!important}
+.photo,.ticket-preview{border-radius:18px!important}
+.more-grid button{border-radius:22px!important}
+footer{padding-bottom:28px}
+@media(max-width:760px){
+ header{margin:10px 12px 6px;padding:12px 14px;border-radius:20px}
+ nav#nav{
+  position:fixed;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;right:auto;
+  transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);
+  margin:0;padding:6px;justify-content:flex-start;gap:3px;
+  background:#101b2de8;border:1px solid #ffffff26;border-radius:999px;
+  box-shadow:0 18px 48px #0009;z-index:100;
+ }
+ nav#nav button{font-size:11px;padding:11px 13px}
+ main{padding:18px 13px calc(112px + env(safe-area-inset-bottom))}
+ .home-hero,.premium-dashboard-hero{border-radius:23px!important}
+ .card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,.memory-photo-card,.stat-tile,.home-metric,.season-summary,.home-feature,.plan-card,.achievement,.stadium{border-radius:18px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
