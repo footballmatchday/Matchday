@@ -1275,7 +1275,7 @@ function renderPlans(){
  const upcoming=plans.filter(p=>!p.date||p.date>=todayKey).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
  const past=plans.filter(p=>p.date&&p.date<todayKey).sort((a,b)=>b.date.localeCompare(a.date));
  $('calendarMetrics').innerHTML=[['TOTAL PLANES',plans.length],['PRÓXIMOS',upcoming.length],['YA PASARON',past.length],['SIN FECHA',plans.filter(p=>!p.date).length]].map(x=>'<div class="stat-tile"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
- const card=p=>'<article class="plan-card"><div class="plan-date">'+esc(p.date||'FECHA POR CONFIRMAR')+'</div><b>'+esc(p.teams||'Partido por definir')+'</b><div class="meta">🏟️ '+esc(p.stadium||'Estadio por confirmar')+'</div>'+(p.notes?'<p class="muted">'+esc(p.notes)+'</p>':'')+'<div class="actions"><button class="secondary" onclick="editPlan(\\''+p.id+'\\')">Editar</button><button class="secondary" onclick="removePlan(\''+p.id+'\')">Eliminar</button></div></article>';
+ const card=p=>'<article class="plan-card"><div class="plan-date">'+esc(p.date||'FECHA POR CONFIRMAR')+'</div><b>'+esc(p.teams||'Partido por definir')+'</b><div class="meta">🏟️ '+esc(p.stadium||'Estadio por confirmar')+'</div>'+(p.notes?'<p class="muted">'+esc(p.notes)+'</p>':'')+'<div class="actions"><button class="secondary" onclick="editPlan(\''+p.id+'\')">Editar</button><button class="secondary" onclick="removePlan(\''+p.id+'\')">Eliminar</button></div></article>';
  $('upcomingPlanList').innerHTML=upcoming.length?upcoming.map(card).join(''):'<div class="empty">No tienes próximos planes. Añade aquí el siguiente partido que quieres vivir.</div>';
  $('pastPlanList').innerHTML=past.length?past.map(card).join(''):'<div class="empty">Todavía no hay planes anteriores.</div>';
 }
