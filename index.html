@@ -749,6 +749,39 @@ html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *:before,htm
 .settings-toggle input{width:auto;accent-color:var(--green)}
 .settings-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
 @media(max-width:650px){.settings-grid{grid-template-columns:1fr}}
+
+/* Aplicar el tema a superficies reales, no solo a las variables */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="matte"]{color-scheme:dark}
+html[data-theme="pitch"]{color-scheme:dark}
+html[data-theme="light"] body{background:#edf2f5!important;color:#172536!important}
+html[data-theme="matte"] body{background:#101713!important;color:#e8eee8!important}
+html[data-theme="pitch"] body{background:#0b1c16!important;color:#edf5ed!important}
+html[data-theme="dark"] body{background:#08111f!important;color:#f2f6fc!important}
+html[data-theme="light"] header,html[data-theme="light"] nav{background:#f7fafcf5!important;border-color:#cbd7df!important}
+html[data-theme="matte"] header,html[data-theme="matte"] nav{background:#151e19f5!important;border-color:#34443a!important}
+html[data-theme="pitch"] header,html[data-theme="pitch"] nav{background:#10271df5!important;border-color:#31523e!important}
+html[data-theme="dark"] header,html[data-theme="dark"] nav{background:#08111ff2!important;border-color:#263951!important}
+html[data-theme="light"] .card,html[data-theme="light"] .match,html[data-theme="light"] .stadium,html[data-theme="light"] .plan-group,html[data-theme="light"] .plan-card,html[data-theme="light"] .memory-note,html[data-theme="light"] .match-tools,html[data-theme="light"] .stadium-panel,html[data-theme="light"] .stat-tile,html[data-theme="light"] .modalbox,html[data-theme="light"] .home-feature,html[data-theme="light"] .season-summary{background:#fff!important;color:#172536!important;border-color:#cbd7df!important}
+html[data-theme="matte"] .card,html[data-theme="matte"] .match,html[data-theme="matte"] .stadium,html[data-theme="matte"] .plan-group,html[data-theme="matte"] .plan-card,html[data-theme="matte"] .memory-note,html[data-theme="matte"] .match-tools,html[data-theme="matte"] .stadium-panel,html[data-theme="matte"] .stat-tile,html[data-theme="matte"] .modalbox,html[data-theme="matte"] .home-feature,html[data-theme="matte"] .season-summary{background:#1b2520!important;color:#e8eee8!important;border-color:#34443a!important}
+html[data-theme="pitch"] .card,html[data-theme="pitch"] .match,html[data-theme="pitch"] .stadium,html[data-theme="pitch"] .plan-group,html[data-theme="pitch"] .plan-card,html[data-theme="pitch"] .memory-note,html[data-theme="pitch"] .match-tools,html[data-theme="pitch"] .stadium-panel,html[data-theme="pitch"] .stat-tile,html[data-theme="pitch"] .modalbox,html[data-theme="pitch"] .home-feature,html[data-theme="pitch"] .season-summary{background:#142b20!important;color:#edf5ed!important;border-color:#31523e!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .match,html[data-theme="dark"] .stadium,html[data-theme="dark"] .plan-group,html[data-theme="dark"] .plan-card,html[data-theme="dark"] .memory-note,html[data-theme="dark"] .match-tools,html[data-theme="dark"] .stadium-panel,html[data-theme="dark"] .stat-tile,html[data-theme="dark"] .modalbox,html[data-theme="dark"] .home-feature,html[data-theme="dark"] .season-summary{background:#111e30!important;color:#f2f6fc!important;border-color:#263951!important}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#f7fafc!important;color:#172536!important;border-color:#cbd7df!important}
+html[data-theme="matte"] input,html[data-theme="matte"] select,html[data-theme="matte"] textarea{background:#121b16!important;color:#e8eee8!important;border-color:#34443a!important}
+html[data-theme="pitch"] input,html[data-theme="pitch"] select,html[data-theme="pitch"] textarea{background:#0d2118!important;color:#edf5ed!important;border-color:#31523e!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0b1727!important;color:#f2f6fc!important;border-color:#263951!important}
+html[data-theme="light"] button.secondary,html[data-theme="light"] .btn.secondary{background:#e5edf1!important;color:#172536!important;border-color:#cbd7df!important}
+html[data-theme="matte"] button.secondary,html[data-theme="matte"] .btn.secondary{background:#26332c!important;color:#e8eee8!important;border-color:#34443a!important}
+html[data-theme="pitch"] button.secondary,html[data-theme="pitch"] .btn.secondary{background:#1d392b!important;color:#edf5ed!important;border-color:#31523e!important}
+html[data-theme="light"] .muted,html[data-theme="light"] label,html[data-theme="light"] .metric-label{color:#607184!important}
+html[data-theme="matte"] .muted,html[data-theme="matte"] label,html[data-theme="matte"] .metric-label{color:#a0afa3!important}
+html[data-theme="pitch"] .muted,html[data-theme="pitch"] label,html[data-theme="pitch"] .metric-label{color:#a2b9a7!important}
+html[data-theme="light"] nav button.active{background:#d9f0e5!important;color:#126b4a!important;border-color:#a9d8c2!important}
+html[data-theme="matte"] nav button.active{background:#293c30!important;color:#a6c8ae!important;border-color:#58725f!important}
+html[data-theme="pitch"] nav button.active{background:#244a32!important;color:#b8d995!important;border-color:#52794d!important}
+html[data-theme="light"] .page-heading,html[data-theme="light"] .section-head{border-color:#cbd7df!important}
+html[data-theme="matte"] .page-heading,html[data-theme="matte"] .section-head{border-color:#34443a!important}
+html[data-theme="pitch"] .page-heading,html[data-theme="pitch"] .section-head{border-color:#31523e!important}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
