@@ -1261,6 +1261,38 @@ html[data-theme] .calendar-selected-day{color:var(--read-ink,var(--text))!import
 .premium-season-empty{padding:18px;border:1px dashed #52736d;border-radius:12px;color:#c3d2df}
 .premium-season-empty p{font-size:13px;line-height:1.55}
 @media(max-width:700px){.premium-season-preview{padding:13px}.premium-season-grid{grid-template-columns:1fr}.premium-season-photos img{height:82px}}
+/* MATCHDAY PREMIUM — informes detallados de temporada */
+.premium-report-preview{margin-top:30px;padding:20px;border:1px solid #536c5c;border-radius:18px;background:linear-gradient(145deg,#172b2d,#0b1725)}
+.premium-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.premium-report-card{min-width:0;padding:16px;border:1px solid #ffffff19;border-radius:15px;background:#ffffff08}
+.premium-report-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.premium-report-head h3{margin:4px 0 0;font-size:24px;letter-spacing:-.04em}
+.premium-report-label{font-size:9px;font-weight:900;letter-spacing:1px;color:#8ce5bd}
+.premium-report-badge{flex:none;padding:7px 9px;border:1px solid #ffffff20;border-radius:20px;color:#c5d5e2;font-size:9px;font-weight:850}
+.premium-report-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.premium-report-metrics>div{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 5px;border-radius:9px;background:#ffffff08;text-align:center}
+.premium-report-metrics strong{font-size:20px;color:#fff}
+.premium-report-metrics span{font-size:8px;letter-spacing:.45px;color:#a8bbcc;font-weight:850}
+.premium-report-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.premium-report-detail{min-width:0;padding:10px;border-radius:9px;background:#ffffff08}
+.premium-report-detail span,.premium-report-detail strong{display:block}
+.premium-report-detail span{margin-bottom:5px;color:#a8bbcc;font-size:9px;font-weight:800;letter-spacing:.5px}
+.premium-report-detail strong{font-size:12px;overflow-wrap:anywhere}
+.premium-report-months{display:grid;gap:7px;margin-top:14px}
+.premium-report-month{display:grid;grid-template-columns:76px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:10px;color:#c5d5e2}
+.premium-report-month-track{height:7px;overflow:hidden;border-radius:8px;background:#ffffff12}
+.premium-report-month-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#4c9c80,#8ce5bd)}
+.premium-report-month b{text-align:right}
+.premium-report-matches{display:grid;gap:5px;margin-top:13px}
+.premium-report-match{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 10px!important;text-align:left;background:#ffffff08!important;border:1px solid #ffffff12!important;color:#eaf1f7!important;box-shadow:none!important}
+.premium-report-match span:first-child{display:grid;gap:4px;min-width:0}
+.premium-report-match strong{font-size:11px;overflow-wrap:anywhere}
+.premium-report-match small{font-size:10px;color:#a8bbcc}
+.premium-report-match span:last-child{flex:none;color:#8ce5bd;font-size:12px;font-weight:800}
+.premium-report-footnote{margin:10px 2px 0;color:#9eb0c2;font-size:10px;line-height:1.5}
+.premium-report-empty{padding:18px;border:1px dashed #52736d;border-radius:12px;color:#c3d2df}
+.premium-report-empty p{font-size:13px;line-height:1.55}
+@media(max-width:700px){.premium-report-preview{padding:13px}.premium-report-grid{grid-template-columns:1fr}.premium-report-metrics strong{font-size:18px}.premium-report-month{grid-template-columns:68px minmax(0,1fr) 22px}}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -3280,6 +3312,10 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    <div class="premium-section-heading"><div><span class="eyebrow">TU HISTORIA FUTBOLERA</span><h2 id="premiumSeasonTitle">Álbum de temporadas</h2></div><p class="muted">Tus recuerdos agrupados por temporadas, del 1 de julio al 30 de junio.</p></div>
    <div id="premiumSeasonAlbums"><div class="premium-season-empty">Preparando tus temporadas…</div></div>
   </section>
+  <section class="premium-report-preview" aria-labelledby="premiumReportTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">INFORME PERSONAL</span><h2 id="premiumReportTitle">Informes de temporada</h2></div><p class="muted">Un resumen detallado de cada temporada, calculado con tus partidos guardados.</p></div>
+   <div id="premiumSeasonReports"><div class="premium-report-empty">Preparando tus informes…</div></div>
+  </section>
   <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREVISTOS</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
   <div class="premium-pricing-grid">
    <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
@@ -3722,7 +3758,56 @@ function renderPremiumSeasonAlbums(){
   return '<article class="premium-season-card"><div class="premium-season-card-head"><div><span class="premium-season-kicker">'+(season.startYear===currentStart?'TEMPORADA ACTUAL':'ÁLBUM DE TEMPORADA')+'</span><h3>'+esc(season.label)+'</h3></div><span class="premium-season-count">'+matches.length+' '+(matches.length===1?'PARTIDO':'PARTIDOS')+'</span></div>'+photoStrip+'<div class="premium-season-metrics"><div><b>'+stadiums.size+'</b><span>ESTADIOS</span></div><div><b>'+teams.size+'</b><span>EQUIPOS</span></div><div><b>'+competitions.size+'</b><span>COMPETICIONES</span></div><div><b>'+photos.length+'</b><span>FOTOS</span></div></div><div class="premium-season-match-list">'+list+'</div>'+(matches.length>featured.length?'<p class="premium-season-more">Y '+(matches.length-featured.length)+' partidos más en esta temporada</p>':'')+'</article>';
  }).join('')+'</div><p class="premium-stats-footnote">Cada álbum se calcula automáticamente a partir de las fechas y recuerdos que ya has guardado. No se modifica ningún partido.</p>';
 }
-function renderPage(name){if(name==='premium'){renderPremiumStats();renderPremiumSeasonAlbums();}if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPremiumSeasonReports(){
+ const host=$('premiumSeasonReports');if(!host)return;
+ const valid=(data.matches||[]).filter(m=>m&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(m.date||''))&&Number.isFinite(new Date(String(m.date)+'T12:00:00').getTime()));
+ const seasons=new Map();
+ valid.forEach(m=>{
+  const [year,month]=String(m.date).split('-').map(Number),startYear=month>=7?year:year-1,key=startYear+'/'+String(startYear+1).slice(-2);
+  if(!seasons.has(key))seasons.set(key,{label:key,startYear,matches:[]});
+  seasons.get(key).matches.push(m);
+ });
+ const rows=[...seasons.values()].sort((a,b)=>b.startYear-a.startYear);
+ if(!rows.length){
+  host.innerHTML='<div class="premium-report-empty"><strong>Tu primer informe está esperando.</strong><p>En cuanto guardes partidos con fecha, aparecerá aquí el resumen de cada temporada. No necesitas preparar nada manualmente.</p><button type="button" class="secondary" onclick="openMatch()">＋ Registrar primer partido</button></div>';
+  return;
+ }
+ const currentDate=new Date(),currentStart=currentDate.getMonth()+1>=7?currentDate.getFullYear():currentDate.getFullYear()-1;
+ const monthNames=['jul','ago','sep','oct','nov','dic','ene','feb','mar','abr','may','jun'];
+ host.innerHTML='<div class="premium-report-grid">'+rows.map(season=>{
+  const matches=season.matches.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const stadiums=new Map(),competitions=new Map(),months=new Array(12).fill(0);
+  let photos=0,scored=0,goals=0,ratingTotal=0,ratingCount=0;
+  matches.forEach(m=>{
+   const stadium=String(m.stadium||'').trim(),competition=String(m.competition||'').trim();
+   if(stadium)stadiums.set(stadium,(stadiums.get(stadium)||0)+1);
+   if(competition)competitions.set(competition,(competitions.get(competition)||0)+1);
+   if(m.photo)photos++;
+   const parts=String(m.date).split('-').map(Number),monthIndex=parts[1]>=7?parts[1]-7:parts[1]+5;
+   months[monthIndex]++;
+   const hasHome=m.homeGoals!==''&&m.homeGoals!=null&&Number.isFinite(Number(m.homeGoals));
+   const hasAway=m.awayGoals!==''&&m.awayGoals!=null&&Number.isFinite(Number(m.awayGoals));
+   if(hasHome&&hasAway){scored++;goals+=Number(m.homeGoals)+Number(m.awayGoals);}
+   const rating=Number(m.rating);
+   if(m.rating!==''&&m.rating!=null&&Number.isFinite(rating)&&rating>=1&&rating<=10){ratingTotal+=rating;ratingCount++;}
+  });
+  const topStadium=[...stadiums.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))[0];
+  const topCompetition=[...competitions.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es'))[0];
+  const maxMonth=Math.max(1,...months),average=ratingCount?(ratingTotal/ratingCount).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+'/10':'Sin valoraciones';
+  const recent=matches.slice(0,3).map(m=>{
+   const date=new Date(String(m.date)+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+   const hasScore=m.homeGoals!==''&&m.homeGoals!=null&&m.awayGoals!==''&&m.awayGoals!=null&&Number.isFinite(Number(m.homeGoals))&&Number.isFinite(Number(m.awayGoals));
+   const score=hasScore?Number(m.homeGoals)+'–'+Number(m.awayGoals):'Ver partido';
+   return '<button type="button" class="premium-report-match" data-match-id="'+esc(String(m.id))+'" onclick="openMatchDetails(this.dataset.matchId)"><span><strong>'+esc(m.homeTeam||'Equipo local')+' vs '+esc(m.awayTeam||'Equipo visitante')+'</strong><small>'+esc(date)+' · '+esc(m.stadium||'Estadio sin indicar')+'</small></span><span>'+esc(score)+'</span></button>';
+  }).join('');
+  const monthBars=months.map((count,i)=>'<div class="premium-report-month"><span>'+monthNames[i]+'</span><div class="premium-report-month-track"><i style="width:'+(count/maxMonth*100)+'%"></i></div><b>'+count+'</b></div>').join('');
+  return '<article class="premium-report-card"><div class="premium-report-head"><div><span class="premium-report-label">'+(season.startYear===currentStart?'TEMPORADA ACTUAL':'INFORME DE TEMPORADA')+'</span><h3>'+esc(season.label)+'</h3></div><span class="premium-report-badge">'+matches.length+' '+(matches.length===1?'PARTIDO':'PARTIDOS')+'</span></div>'+
+   '<div class="premium-report-metrics"><div><strong>'+matches.length+'</strong><span>PARTIDOS</span></div><div><strong>'+goals+'</strong><span>GOLES EN MARCADORES</span></div><div><strong>'+stadiums.size+'</strong><span>ESTADIOS</span></div><div><strong>'+photos+'</strong><span>FOTOS</span></div></div>'+
+   '<div class="premium-report-details"><div class="premium-report-detail"><span>ESTADIO MÁS VISITADO</span><strong>'+esc(topStadium?topStadium[0]+' · '+topStadium[1]+' visitas':'Sin datos')+'</strong></div><div class="premium-report-detail"><span>COMPETICIÓN MÁS FRECUENTE</span><strong>'+esc(topCompetition?topCompetition[0]+' · '+topCompetition[1]+' partidos':'Sin datos')+'</strong></div><div class="premium-report-detail"><span>VALORACIÓN MEDIA</span><strong>'+esc(average)+'</strong></div><div class="premium-report-detail"><span>MARCADORES REGISTRADOS</span><strong>'+scored+' de '+matches.length+' partidos</strong></div></div>'+
+   '<div class="premium-report-months" aria-label="Partidos por mes">'+monthBars+'</div><div class="premium-report-matches">'+recent+'</div><p class="premium-report-footnote">Los goles suman ambos equipos únicamente en partidos con marcador completo. El informe no modifica tus recuerdos ni interpreta resultados desde el punto de vista de un equipo concreto.</p></article>';
+ }).join('')+'</div>';
+}
+function renderPage(name){if(name==='premium'){renderPremiumStats();renderPremiumSeasonAlbums();renderPremiumSeasonReports();}if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
