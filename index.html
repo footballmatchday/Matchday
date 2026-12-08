@@ -684,7 +684,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
 
 let leagueCatalogCountries=[],leagueCatalogLeaguesByCountry=new Map(),leagueCatalogLoaded=false,leagueCatalogLoading=false,leagueCatalogSelected='';
 function spanishDivisionName(name){
- const n=String(name||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();
+ const n=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
  if(/primera federacion|primera rfef/.test(n))return 'Primera Federación';
  if(/segunda federacion|segunda rfef/.test(n))return 'Segunda Federación';
  if(/tercera federacion|tercera rfef/.test(n))return 'Tercera Federación';
