@@ -3941,7 +3941,78 @@ function selectMatchTeam(side,index){
  preview.innerHTML=team.badge?'<img src="'+esc(team.badge)+'" alt="Escudo"><span>Escudo añadido automáticamente</span>':'<span>Equipo seleccionado; no hay escudo disponible en la fuente</span>';
 }
 async function fileData(f){if(!f)return null;return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("No se pudo leer el archivo."));r.readAsDataURL(f)})}
-$('matchForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value;let old=data.matches.find(x=>String(x.id)===String(id))||{};const ticketPhotoFile=$('ticketPhoto').files[0],ticketAttachmentFile=$('ticketAttachment').files[0],photoFile=$('photo').files[0],homeCrestFile=$('homeCrest').files[0],awayCrestFile=$('awayCrest').files[0];if(ticketPhotoFile&&(!ticketPhotoFile.type.startsWith('image/')||ticketPhotoFile.size>1572864)){alert('La foto de entrada debe ser una imagen de hasta 1,5 MB.');return;}if(ticketAttachmentFile&&(!(ticketAttachmentFile.type==='application/pdf'||ticketAttachmentFile.type.startsWith('image/'))||ticketAttachmentFile.size>1572864)){alert('La entrada virtual debe ser PDF o imagen y pesar como máximo 1,5 MB.');return;}if(photoFile&&(!photoFile.type.startsWith('image/')||photoFile.size>1572864)){alert('La foto del partido debe ser una imagen de hasta 1,5 MB.');return;}if(homeCrestFile&&(!homeCrestFile.type.startsWith('image/')||homeCrestFile.size>1572864)){alert('El escudo local debe ser una imagen de hasta 1,5 MB.');return;}if(awayCrestFile&&(!awayCrestFile.type.startsWith('image/')||awayCrestFile.size>1572864)){alert('El escudo visitante debe ser una imagen de hasta 1,5 MB.');return;}let ticketPhoto=old.ticketPhoto||'',ticketAttachment=old.ticketAttachment||'',ticketAttachmentName=old.ticketAttachmentName||'',ticketAttachmentType=old.ticketAttachmentType||'',photo=old.photo||'',homeCrest=old.homeCrest||'',awayCrest=old.awayCrest||'';try{if($('removeTicketPhoto').checked)ticketPhoto='';if($('removeTicketAttachment').checked){ticketAttachment='';ticketAttachmentName='';ticketAttachmentType='';}if(ticketPhotoFile)ticketPhoto=await fileData(ticketPhotoFile);if(ticketAttachmentFile){ticketAttachment=await fileData(ticketAttachmentFile);ticketAttachmentName=ticketAttachmentFile.name;ticketAttachmentType=ticketAttachmentFile.type;}if(photoFile)photo=await fileData(photoFile);if(homeCrestFile)homeCrest=await fileData(homeCrestFile);if(awayCrestFile)awayCrest=await fileData(awayCrestFile);}catch(err){alert('No se pudo leer una de las imágenes o entradas adjuntas.');return;}const matchDate=$('date').value,kickoffTime=$('kickoffTime').value;let m={...old,id:id||Date.now(),homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:matchDate,kickoffTime,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,extraCost:$('extraCost').value,ticketSection:$('ticketSection').value,ticketSeat:$('ticketSeat').value,ticketPurchase:$('ticketPurchase').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:homeCrestFile?homeCrest:($('homeCrestUrl').value||homeCrest||await lookupHistoryTeamCrest($('homeTeam').value.trim(),'','')),awayCrest:awayCrestFile?awayCrest:($('awayCrestUrl').value||awayCrest||await lookupHistoryTeamCrest($('awayTeam').value.trim(),'','')),photo,ticketPhoto,ticketAttachment,ticketAttachmentName,ticketAttachmentType,travelMode:$('travelMode').value,travelKm:$('travelKm').value};delete m.reminderLead;delete m.reminderSentAt;if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);try{save();closeModal('matchModal')}catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}};
+async function createMatchMediaSignedUrl(path){
+ const {data,error}=await supabaseClient.storage.from('matchday-media').createSignedUrl(path,3600);
+ if(error)throw error;
+ return data.signedUrl;
+}
+function attachMatchMediaUrl(record,field,url){
+ if(!record||!url)return;
+ Object.defineProperty(record,field,{configurable:true,enumerable:false,writable:true,value:url});
+}
+async function uploadMatchMedia(file,matchId,field){
+ if(!currentUser||!cloudReady)throw new Error('Conecta con tu cuenta antes de subir fotos o entradas.');
+ const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','application/pdf':'pdf'})[file.type]||'bin';
+ const safeMatchId=String(matchId).replace(/[^a-zA-Z0-9_-]/g,'_');
+ const path=currentUser.id+'/'+safeMatchId+'/'+field+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await supabaseClient.storage.from('matchday-media').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(error)throw error;
+ try{return {path,url:await createMatchMediaSignedUrl(path)};}
+ catch(error){await supabaseClient.storage.from('matchday-media').remove([path]);throw error;}
+}
+async function hydrateMatchMediaUrls(records){
+ if(!currentUser||!Array.isArray(records))return;
+ const userId=currentUser.id;
+ await Promise.all(records.map(async record=>{
+  if(!record||typeof record!=='object')return;
+  const fields={photo:'photoStoragePath',ticketPhoto:'ticketPhotoStoragePath',ticketAttachment:'ticketAttachmentStoragePath',homeCrest:'homeCrestStoragePath',awayCrest:'awayCrestStoragePath'};
+  for(const [field,pathField] of Object.entries(fields)){
+   const path=String(record[pathField]||'');
+   if(!path||!path.startsWith(userId+'/'))continue;
+   try{attachMatchMediaUrl(record,field,await createMatchMediaSignedUrl(path));}
+   catch(error){console.warn('No se pudo preparar un archivo privado de MATCHDAY:',pathField,error);}
+  }
+ }));
+}
+function isMatchdayStorageSignedUrl(value){
+ return typeof value==='string'&&value.startsWith(SUPABASE_URL+'/storage/v1/object/sign/matchday-media/');
+}
+$('matchForm').onsubmit=async e=>{
+ e.preventDefault();
+ const id=$('editId').value;
+ const old=data.matches.find(x=>String(x.id)===String(id))||{};
+ const ticketPhotoFile=$('ticketPhoto').files[0],ticketAttachmentFile=$('ticketAttachment').files[0],photoFile=$('photo').files[0],homeCrestFile=$('homeCrest').files[0],awayCrestFile=$('awayCrest').files[0];
+ if(ticketPhotoFile&&(!ticketPhotoFile.type.startsWith('image/')||ticketPhotoFile.size>1572864)){alert('La foto de entrada debe ser una imagen de hasta 1,5 MB.');return;}
+ if(ticketAttachmentFile&&(!(ticketAttachmentFile.type==='application/pdf'||ticketAttachmentFile.type.startsWith('image/'))||ticketAttachmentFile.size>1572864)){alert('La entrada virtual debe ser PDF o imagen y pesar como máximo 1,5 MB.');return;}
+ if(photoFile&&(!photoFile.type.startsWith('image/')||photoFile.size>1572864)){alert('La foto del partido debe ser una imagen de hasta 1,5 MB.');return;}
+ if(homeCrestFile&&(!homeCrestFile.type.startsWith('image/')||homeCrestFile.size>1572864)){alert('El escudo local debe ser una imagen de hasta 1,5 MB.');return;}
+ if(awayCrestFile&&(!awayCrestFile.type.startsWith('image/')||awayCrestFile.size>1572864)){alert('El escudo visitante debe ser una imagen de hasta 1,5 MB.');return;}
+ let ticketPhoto=old.ticketPhoto||'',ticketAttachment=old.ticketAttachment||'',ticketAttachmentName=old.ticketAttachmentName||'',ticketAttachmentType=old.ticketAttachmentType||'',photo=old.photo||'',homeCrest=old.homeCrest||'',awayCrest=old.awayCrest||'';
+ const matchId=id||Date.now();
+ const mediaPaths={photoStoragePath:old.photoStoragePath||'',ticketPhotoStoragePath:old.ticketPhotoStoragePath||'',ticketAttachmentStoragePath:old.ticketAttachmentStoragePath||'',homeCrestStoragePath:old.homeCrestStoragePath||'',awayCrestStoragePath:old.awayCrestStoragePath||''};
+ const mediaUrls={};
+ try{
+  if($('removeTicketPhoto').checked){ticketPhoto='';mediaPaths.ticketPhotoStoragePath='';}
+  if($('removeTicketAttachment').checked){ticketAttachment='';ticketAttachmentName='';ticketAttachmentType='';mediaPaths.ticketAttachmentStoragePath='';}
+  if(ticketPhotoFile){const uploaded=await uploadMatchMedia(ticketPhotoFile,matchId,'ticket-photo');mediaPaths.ticketPhotoStoragePath=uploaded.path;mediaUrls.ticketPhoto=uploaded.url;ticketPhoto='';}
+  if(ticketAttachmentFile){const uploaded=await uploadMatchMedia(ticketAttachmentFile,matchId,'ticket-attachment');mediaPaths.ticketAttachmentStoragePath=uploaded.path;mediaUrls.ticketAttachment=uploaded.url;ticketAttachment='';ticketAttachmentName=ticketAttachmentFile.name;ticketAttachmentType=ticketAttachmentFile.type;}
+  if(photoFile){const uploaded=await uploadMatchMedia(photoFile,matchId,'match-photo');mediaPaths.photoStoragePath=uploaded.path;mediaUrls.photo=uploaded.url;photo='';}
+  if(homeCrestFile){const uploaded=await uploadMatchMedia(homeCrestFile,matchId,'home-crest');mediaPaths.homeCrestStoragePath=uploaded.path;mediaUrls.homeCrest=uploaded.url;homeCrest='';}
+  if(awayCrestFile){const uploaded=await uploadMatchMedia(awayCrestFile,matchId,'away-crest');mediaPaths.awayCrestStoragePath=uploaded.path;mediaUrls.awayCrest=uploaded.url;awayCrest='';}
+ }catch(err){console.error('No se pudo subir un archivo a Supabase Storage',err);alert('No se pudo subir una foto o entrada a la nube. El partido no se ha guardado. Comprueba la conexión e inténtalo de nuevo.');return;}
+ const matchDate=$('date').value,kickoffTime=$('kickoffTime').value;
+ let m={...old,id:matchId,homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:matchDate,kickoffTime,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,extraCost:$('extraCost').value,ticketSection:$('ticketSection').value,ticketSeat:$('ticketSeat').value,ticketPurchase:$('ticketPurchase').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:homeCrestFile?'':($('homeCrestUrl').value||homeCrest||await lookupHistoryTeamCrest($('homeTeam').value.trim(),'','')),awayCrest:awayCrestFile?'':($('awayCrestUrl').value||awayCrest||await lookupHistoryTeamCrest($('awayTeam').value.trim(),'','')),photo,ticketPhoto,ticketAttachment,ticketAttachmentName,ticketAttachmentType,...mediaPaths,travelMode:$('travelMode').value,travelKm:$('travelKm').value};
+ for(const [field,pathField] of Object.entries({photo:'photoStoragePath',ticketPhoto:'ticketPhotoStoragePath',ticketAttachment:'ticketAttachmentStoragePath',homeCrest:'homeCrestStoragePath',awayCrest:'awayCrestStoragePath'})){
+  if(m[pathField])attachMatchMediaUrl(m,field,mediaUrls[field]||old[field]||'');
+ }
+ delete m.reminderLead;delete m.reminderSentAt;
+ if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}
+ if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}
+ if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);
+ try{save();closeModal('matchModal')}
+ catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}
+};
+
 function crest(src,name){return src?'<img class="crest" src="'+esc(src)+'" alt="Escudo de '+esc(name||'equipo')+'">':'<div class="initial">'+esc((name||'?').slice(0,2).toUpperCase())+'</div>';}
 function hasNumericValue(value){return value!==''&&value!=null&&Number.isFinite(Number(value))}
 function hasMatchScore(match){return !!match&&hasNumericValue(match.homeGoals)&&hasNumericValue(match.awayGoals)}
