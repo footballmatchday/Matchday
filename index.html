@@ -1134,6 +1134,16 @@ function detailVal(o,keys){for(const k of keys){const v=o&&o[k];if(v!==undefined
 function detailSection(title,html){return '<section class="match-detail-section"><h3>'+title+'</h3>'+html+'</section>'}
 function personalMatchDetails(m){return detailSection("Tus recuerdos",'<p><b>Estadio:</b> '+esc(m.stadium||"Sin indicar")+'</p><p><b>Ciudad / país:</b> '+esc([m.city,m.country].filter(Boolean).join(", ")||"Sin indicar")+'</p><p><b>Tu valoración:</b> '+esc(m.rating?m.rating+"/10":"Sin valorar")+'</p><p><b>Con quién:</b> '+esc(m.company||"Sin indicar")+'</p>'+(m.memory?'<p>'+esc(m.memory)+'</p>':'<p class="muted">Aún no has añadido un recuerdo escrito.</p>')+(m.photo?'<img class="photo" src="'+esc(m.photo)+'" alt="Foto del partido" role="button" tabindex="0" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();event.stopPropagation();openPhotoViewer(this.src,this.alt)}">':""))}
 let activeDetailsMatchId=null;
+function openMatchDetails(id){
+ activeDetailsMatchId=String(id);
+ const match=data.matches.find(item=>String(item.id)===activeDetailsMatchId);
+ if(!match)return;
+ const title=$("matchDetailsTitle"),body=$("matchDetailsBody");
+ if(title)title.textContent=match.homeTeam+" "+(match.homeGoals||"")+" – "+(match.awayGoals||"")+" "+match.awayTeam;
+ if(body)body.innerHTML='<div class="empty">Buscando información del partido…</div>';
+ showPage("matchDetailsPage");
+ loadMatchDetails(activeDetailsMatchId);
+}
 function loadMatchDetailsAgain(){if(activeDetailsMatchId)loadMatchDetails(activeDetailsMatchId,true)}
 function normalizeMatchTeamKey(value){
  return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
