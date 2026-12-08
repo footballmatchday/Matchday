@@ -1873,6 +1873,92 @@ button:not(.secondary):not(.danger),.btn{background:var(--accent)!important;colo
 .settings-toggle input{accent-color:var(--accent)!important}
 
 
+
+
+/* Identidad visual propia para cada tema especial */
+html[data-theme="electric"]{
+ --theme-glow:rgba(48,151,255,.22);
+ --theme-edge:rgba(91,177,255,.34);
+ --theme-surface:linear-gradient(145deg,#102744 0%,#0b1c34 100%);
+ --theme-shadow:0 12px 34px rgba(0,91,190,.13);
+}
+html[data-theme="electric"] body{
+ background-color:#071326!important;
+ background-image:linear-gradient(rgba(76,157,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(76,157,255,.045) 1px,transparent 1px),radial-gradient(ellipse at 85% 0%,rgba(27,113,207,.2),transparent 42%)!important;
+ background-size:34px 34px,34px 34px,auto!important;
+}
+html[data-theme="electric"] header{background:rgba(7,19,38,.9)!important;border-bottom:1px solid var(--theme-edge)!important;box-shadow:0 8px 30px #020b18}
+html[data-theme="electric"] .brand span{ text-shadow:0 0 18px rgba(85,170,255,.6)}
+html[data-theme="electric"] nav{background:rgba(12,31,55,.76)!important;border:1px solid var(--theme-edge)!important;border-radius:14px}
+html[data-theme="electric"] nav button.active{background:linear-gradient(110deg,#1765a8,#238bd7)!important;color:#fff!important;box-shadow:0 0 22px var(--theme-glow)!important}
+html[data-theme="electric"] .card,html[data-theme="electric"] .stadium-panel,html[data-theme="electric"] .plan-group,html[data-theme="electric"] .destination-card,html[data-theme="electric"] .memory-note,html[data-theme="electric"] .stat-tile,html[data-theme="electric"] .home-metric,html[data-theme="electric"] .season-summary{
+ background:var(--theme-surface)!important;border:1px solid var(--theme-edge)!important;box-shadow:var(--theme-shadow),inset 0 1px rgba(255,255,255,.035)!important;border-radius:13px!important
+}
+html[data-theme="electric"] .page-heading:before{background:#55aaff!important;box-shadow:0 0 12px #55aaff}
+html[data-theme="electric"] button:not(.secondary):not(.danger),html[data-theme="electric"] .btn{background:linear-gradient(110deg,#2589d5,#56b7ff)!important;box-shadow:0 5px 18px rgba(27,129,218,.22)!important}
+html[data-theme="electric"] input:focus,html[data-theme="electric"] select:focus,html[data-theme="electric"] textarea:focus{box-shadow:0 0 0 3px rgba(85,170,255,.2)!important}
+
+html[data-theme="burgundy"]{
+ --theme-glow:rgba(177,67,111,.18);
+ --theme-edge:rgba(201,119,151,.27);
+ --theme-surface:linear-gradient(145deg,#382330,#261923);
+ --theme-shadow:0 13px 32px rgba(0,0,0,.2);
+}
+html[data-theme="burgundy"] body{background-color:#1a1018!important;background-image:radial-gradient(ellipse at 12% 0%,rgba(132,49,82,.24),transparent 38%),radial-gradient(ellipse at 100% 80%,rgba(90,43,69,.15),transparent 38%)!important}
+html[data-theme="burgundy"] header{background:rgba(26,16,24,.92)!important;border-bottom:1px solid var(--theme-edge)!important}
+html[data-theme="burgundy"] .brand span,html[data-theme="burgundy"] .page-heading h1{color:#e6a3bd!important}
+html[data-theme="burgundy"] nav{border-bottom:1px solid var(--theme-edge)!important}
+html[data-theme="burgundy"] nav button.active{background:linear-gradient(120deg,#63334d,#472638)!important;color:#f1b6cd!important;border:1px solid #986078!important}
+html[data-theme="burgundy"] .card,html[data-theme="burgundy"] .stadium-panel,html[data-theme="burgundy"] .plan-group,html[data-theme="burgundy"] .destination-card,html[data-theme="burgundy"] .memory-note,html[data-theme="burgundy"] .stat-tile,html[data-theme="burgundy"] .home-metric,html[data-theme="burgundy"] .season-summary{
+ background:var(--theme-surface)!important;border:1px solid var(--theme-edge)!important;border-radius:17px!important;box-shadow:var(--theme-shadow)!important
+}
+html[data-theme="burgundy"] .page-heading:before{background:#c47b99!important}
+html[data-theme="burgundy"] button:not(.secondary):not(.danger),html[data-theme="burgundy"] .btn{background:linear-gradient(115deg,#a84f75,#cf829f)!important;color:#24121c!important}
+html[data-theme="burgundy"] .eyebrow,html[data-theme="burgundy"] .badge{color:#e7a7c0!important}
+
+html[data-theme="graphite"]{
+ --theme-glow:rgba(172,187,197,.09);
+ --theme-edge:rgba(179,191,199,.19);
+ --theme-surface:linear-gradient(145deg,#292e32,#202427);
+ --theme-shadow:0 8px 22px rgba(0,0,0,.24);
+}
+html[data-theme="graphite"] body{background-color:#151719!important;background-image:linear-gradient(135deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.018) 50%,rgba(255,255,255,.018) 75%,transparent 75%)!important;background-size:8px 8px!important}
+html[data-theme="graphite"] header{background:#191d20!important;border-bottom:2px solid #596168!important}
+html[data-theme="graphite"] .brand span{color:#c3cdd3!important}
+html[data-theme="graphite"] nav{background:#202528!important;border:1px solid #424a50!important;border-radius:5px}
+html[data-theme="graphite"] nav button{border-radius:3px!important;text-transform:uppercase;letter-spacing:.06em}
+html[data-theme="graphite"] nav button.active{background:#3a444a!important;color:#e3ebef!important;border:1px solid #7d8b94!important}
+html[data-theme="graphite"] .card,html[data-theme="graphite"] .stadium-panel,html[data-theme="graphite"] .plan-group,html[data-theme="graphite"] .destination-card,html[data-theme="graphite"] .memory-note,html[data-theme="graphite"] .stat-tile,html[data-theme="graphite"] .home-metric,html[data-theme="graphite"] .season-summary{
+ background:var(--theme-surface)!important;border:1px solid var(--theme-edge)!important;border-radius:5px!important;box-shadow:var(--theme-shadow),inset 3px 0 #66747d!important
+}
+html[data-theme="graphite"] .page-heading{border-bottom:2px solid #485158!important}
+html[data-theme="graphite"] .page-heading:before{background:#aab8c0!important;width:3px!important}
+html[data-theme="graphite"] button:not(.secondary):not(.danger),html[data-theme="graphite"] .btn{background:#aebbc2!important;color:#171c1f!important;border-radius:4px!important}
+html[data-theme="graphite"] input,html[data-theme="graphite"] select,html[data-theme="graphite"] textarea{border-radius:4px!important;background:#1a1f22!important}
+
+html[data-theme="sunset"]{
+ --theme-glow:rgba(255,142,91,.18);
+ --theme-edge:rgba(255,174,128,.25);
+ --theme-surface:linear-gradient(145deg,#493027,#30201d);
+ --theme-shadow:0 12px 30px rgba(10,4,2,.22);
+}
+html[data-theme="sunset"] body{background-color:#211713!important;background-image:radial-gradient(ellipse at 0% 0%,rgba(199,86,52,.28),transparent 42%),radial-gradient(ellipse at 100% 15%,rgba(239,153,87,.14),transparent 36%),linear-gradient(180deg,transparent,#211713 75%)!important}
+html[data-theme="sunset"] header{background:rgba(33,23,19,.88)!important;border-bottom:1px solid var(--theme-edge)!important}
+html[data-theme="sunset"] .brand span{color:#ffb27f!important;text-shadow:0 0 20px rgba(255,144,90,.2)}
+html[data-theme="sunset"] nav{background:rgba(65,40,31,.65)!important;border:1px solid var(--theme-edge)!important;border-radius:22px}
+html[data-theme="sunset"] nav button{border-radius:18px!important}
+html[data-theme="sunset"] nav button.active{background:linear-gradient(110deg,#a84f35,#e28a55)!important;color:#27150e!important;box-shadow:0 5px 20px var(--theme-glow)!important}
+html[data-theme="sunset"] .card,html[data-theme="sunset"] .stadium-panel,html[data-theme="sunset"] .plan-group,html[data-theme="sunset"] .destination-card,html[data-theme="sunset"] .memory-note,html[data-theme="sunset"] .stat-tile,html[data-theme="sunset"] .home-metric,html[data-theme="sunset"] .season-summary{
+ background:var(--theme-surface)!important;border:1px solid var(--theme-edge)!important;border-radius:20px!important;box-shadow:var(--theme-shadow)!important
+}
+html[data-theme="sunset"] .page-heading:before{background:#ffad75!important;box-shadow:0 0 14px rgba(255,144,90,.38)}
+html[data-theme="sunset"] button:not(.secondary):not(.danger),html[data-theme="sunset"] .btn{background:linear-gradient(115deg,#d36b45,#ffb477)!important;color:#30170e!important;border-radius:16px!important}
+html[data-theme="sunset"] .eyebrow,html[data-theme="sunset"] .badge{color:#ffbd91!important}
+@media(max-width:760px){
+ html[data-theme="electric"] nav,html[data-theme="burgundy"] nav,html[data-theme="graphite"] nav,html[data-theme="sunset"] nav{backdrop-filter:blur(14px)}
+ html[data-theme="graphite"] nav button{letter-spacing:.025em}
+}
+
 </style>
 </head>
 <body>
