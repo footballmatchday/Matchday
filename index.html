@@ -2600,6 +2600,103 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 .agenda-empty-state{padding:42px 18px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}.agenda-empty-state>span{font-size:28px;color:var(--accent)}.agenda-empty-state b{display:block;margin:10px 0 5px;color:var(--text)}.agenda-empty-state p{font-size:12px}.agenda-empty-state button{margin-top:8px}
 .calendar-selected-day{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 @media(max-width:600px){.calendar-month-view{padding:13px!important;border-radius:15px!important}.calendar-board-heading{align-items:flex-start;flex-direction:column;gap:5px;margin-bottom:16px}.calendar-month-toolbar{grid-template-columns:36px minmax(0,1fr) auto 36px!important;gap:5px!important}.calendar-month-toolbar h2{font-size:20px!important}.calendar-month-toolbar button:not(.calendar-today){height:36px;min-width:36px;font-size:18px}.calendar-month-toolbar .calendar-today{padding:8px 10px!important;font-size:10px}.calendar-view-switch{margin-bottom:16px!important}.calendar-agenda-caption,.agenda-date-row{grid-template-columns:52px minmax(0,1fr);gap:10px}.calendar-agenda-caption{font-size:8px;padding-left:4px}.agenda-date-row{padding:13px 3px}.agenda-date-stamp{padding:7px 2px;border-radius:9px}.agenda-date-stamp strong{font-size:23px}.agenda-date-weekday,.agenda-date-month{font-size:8px}.agenda-date-label{font-size:11px;margin:1px 0 8px}.agenda-event-stack{grid-template-columns:minmax(0,1fr);gap:7px}.agenda-event-card{padding:11px 34px 11px 11px}.agenda-event-card b{font-size:13px}.calendar-selected-day{padding:13px}}
+
+/* SIMETRÍA DEL CALENDARIO: estructura de fechas y tarjetas */
+#calendarMonthGrid{width:100%;display:flex;flex-direction:column;gap:0}
+#calendarMonthGrid .agenda-date-row{
+ display:grid;
+ grid-template-columns:78px minmax(0,1fr);
+ align-items:stretch;
+ gap:16px;
+ width:100%;
+ padding:16px 10px;
+}
+#calendarMonthGrid .agenda-date-stamp{
+ width:100%;
+ min-height:104px;
+ align-self:stretch;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+#calendarMonthGrid .agenda-date-content{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ min-width:0;
+ width:100%;
+}
+#calendarMonthGrid .agenda-date-label{
+ min-height:24px;
+ display:flex;
+ align-items:center;
+ margin:0 0 10px;
+}
+#calendarMonthGrid .agenda-event-stack{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-auto-rows:1fr;
+ align-items:stretch;
+ gap:10px;
+ width:100%;
+}
+#calendarMonthGrid .agenda-event-card{
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ justify-content:flex-start;
+ width:100%;
+ height:100%;
+ min-width:0;
+ min-height:120px;
+ box-sizing:border-box;
+ padding:13px 36px 13px 13px;
+}
+#calendarMonthGrid .agenda-card-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ min-height:18px;
+ width:100%;
+}
+#calendarMonthGrid .agenda-card-match{
+ display:grid!important;
+ grid-template-columns:32px minmax(0,1fr) 28px minmax(0,1fr) 32px;
+ align-items:center!important;
+ gap:7px!important;
+ width:100%;
+ min-width:0;
+}
+#calendarMonthGrid .agenda-card-match>:first-child{grid-column:1;grid-row:1;justify-self:center}
+#calendarMonthGrid .agenda-card-match>b:nth-of-type(1){grid-column:2;grid-row:1;text-align:left;min-width:0;max-width:none!important}
+#calendarMonthGrid .agenda-card-match>.agenda-card-vs{grid-column:3;grid-row:1;text-align:center;justify-self:center}
+#calendarMonthGrid .agenda-card-match>:nth-child(4){grid-column:5;grid-row:1;justify-self:center}
+#calendarMonthGrid .agenda-card-match>b:nth-of-type(2){grid-column:4;grid-row:1;text-align:right;min-width:0;max-width:none!important}
+#calendarMonthGrid .agenda-card-match img,
+#calendarMonthGrid .agenda-card-match .agenda-crest-fallback{
+ width:32px!important;height:32px!important;min-width:32px;
+}
+#calendarMonthGrid .agenda-event-meta{margin-top:auto;width:100%;min-height:14px}
+#calendarMonthGrid .agenda-no-events{min-height:44px;display:flex;align-items:center}
+@media(max-width:700px){
+ #calendarMonthGrid .agenda-date-row{grid-template-columns:58px minmax(0,1fr);gap:10px;padding:12px 4px}
+ #calendarMonthGrid .agenda-date-stamp{min-height:90px;padding:7px 2px}
+ #calendarMonthGrid .agenda-date-label{min-height:20px;margin-bottom:7px;font-size:11px}
+ #calendarMonthGrid .agenda-event-stack{grid-template-columns:minmax(0,1fr);gap:8px}
+ #calendarMonthGrid .agenda-event-card{min-height:104px;padding:11px 33px 11px 11px}
+ #calendarMonthGrid .agenda-card-match{grid-template-columns:27px minmax(0,1fr) 24px minmax(0,1fr) 27px;gap:5px!important}
+ #calendarMonthGrid .agenda-card-match img,
+ #calendarMonthGrid .agenda-card-match .agenda-crest-fallback{width:27px!important;height:27px!important;min-width:27px}
+}
+@media(max-width:370px){
+ #calendarMonthGrid .agenda-date-row{grid-template-columns:50px minmax(0,1fr);gap:8px}
+ #calendarMonthGrid .agenda-card-match{grid-template-columns:23px minmax(0,1fr) 20px minmax(0,1fr) 23px;gap:4px!important}
+ #calendarMonthGrid .agenda-card-match img,
+ #calendarMonthGrid .agenda-card-match .agenda-crest-fallback{width:23px!important;height:23px!important;min-width:23px}
+ #calendarMonthGrid .agenda-card-match b{font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
