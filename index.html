@@ -370,8 +370,9 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <div class="matches-layout"><div class="matches-main"><div id="matchList"></div></div><aside class="matches-aside"><div class="card"><div class="eyebrow">TUS RIVALES FRECUENTES</div><h2 style="margin-top:7px">Equipos que más has visto</h2><div id="teamRanking" class="ranking-list"></div></div></aside></div>
 </section>
 <section class="page" id="matchDetailsPage">
- <div class="page-heading match-detail-page-heading"><div><div class="eyebrow">DETALLES DEL ENCUENTRO</div><h1 id="matchDetailsTitle">Ficha del partido</h1></div><div class="actions"><button type="button" onclick="loadMatchDetailsAgain()">↻ Buscar datos automáticamente</button><button class="secondary" onclick="history.back()">← Volver a partidos</button></div></div>
- <div class="section-note" style="margin:-8px 0 14px">MATCHDAY busca automáticamente el resultado, las estadísticas, la alineación y la cronología disponibles. Si la fuente no tiene algún dato, podrás añadirlo manualmente.</div>
+ <div class="page-heading match-detail-page-heading"><div><div class="eyebrow">DETALLES DEL ENCUENTRO</div><h1 id="matchDetailsTitle">Ficha del partido</h1></div><div class="actions"><button id="matchAutoSearchBtn" type="button" onclick="loadMatchDetailsAgain()">↻ Buscar datos automáticamente</button><button class="secondary" onclick="history.back()">← Volver a partidos</button></div></div>
+ <div class="section-note" style="margin:-8px 0 8px">MATCHDAY busca automáticamente el resultado, las estadísticas, la alineación y la cronología disponibles. Si la fuente no tiene algún dato, podrás añadirlo manualmente.</div>
+ <div id="matchAutoStatus" class="section-note" role="status" aria-live="polite" style="margin:0 0 14px">Pulsa «Buscar datos automáticamente» para consultar este encuentro.</div>
  <div id="matchDetailsBody"><div class="empty">Selecciona un partido para consultar sus detalles.</div></div>
 </section>
 <section class="page" id="stadiums">
@@ -1154,7 +1155,16 @@ function openMatchDetails(id){
  showPage("matchDetailsPage");
  loadMatchDetails(activeDetailsMatchId);
 }
-function loadMatchDetailsAgain(){if(activeDetailsMatchId)loadMatchDetails(activeDetailsMatchId,true)}
+async function loadMatchDetailsAgain(){
+ const id=activeDetailsMatchId;
+ const status=$("matchAutoStatus"),button=$("matchAutoSearchBtn"),host=$("matchDetailsBody");
+ if(!id){if(status)status.textContent="Abre primero un partido de tu historial.";return;}
+ if(button){button.disabled=true;button.textContent="Buscando…";}
+ if(status)status.textContent="Buscando el encuentro y consultando las estadísticas, alineaciones y cronología disponibles…";
+ if(host)host.innerHTML='<div class="empty">Consultando fuentes de fútbol…</div>';
+ try{await loadMatchDetails(id,true);}
+ finally{if(button){button.disabled=false;button.textContent="↻ Buscar datos automáticamente";}}
+}
 function normalizeMatchTeamKey(value){
  let key=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
   .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()
@@ -1274,6 +1284,7 @@ async function loadMatchDetails(id,forceRefresh=false){
   }
   if(!eventId){
    m.matchDetailsLookupAt=new Date().toISOString();save();
+   const autoStatus=$("matchAutoStatus");if(autoStatus)autoStatus.textContent="No se encontró este partido en la fuente automática. Puedes volver a intentarlo más tarde; no se han inventado datos.";
    host.innerHTML=hero+renderMatchDetailTabs(manualMatchStatsHTML(m)||'<p class="muted">No hay estadísticas automáticas disponibles para este partido.</p>',manualMatchLineupHTML(m)||'<p class="muted">No hay alineación automática disponible para este partido.</p>','<p class="muted">No hay cronología disponible.</p>',personalMatchDetails(m),'<p class="meta">No se ha encontrado un encuentro que coincida exactamente con los equipos y la fecha. Se evita asociar datos de otro partido.</p>')+matchDetailsEditorHTML(m);return;
   }
   const base="https://www.thesportsdb.com/api/v1/json/123/";
@@ -1294,7 +1305,9 @@ async function loadMatchDetails(id,forceRefresh=false){
   m.matchDetails={source:"TheSportsDB",eventId:eventId,stats:stats,lineup:lineup,timeline:timeline,event:event,updatedAt:new Date().toISOString()};
   m.matchDetailsFetchedAt=m.matchDetails.updatedAt;save();
   renderAutomaticMatchDetails(m,host,event,stats,lineup,timeline,eventId);
+  const autoStatus=$("matchAutoStatus");if(autoStatus)autoStatus.textContent="Consulta completada. "+(stats.length?"Estadísticas encontradas. ":"La fuente no ofrece estadísticas. ")+(lineup.length?"Alineaciones encontradas. ":"La fuente no ofrece alineaciones. ")+(timeline.length?"Cronología encontrada.":"Cronología no disponible.");
  }catch(error){
+  const autoStatus=$("matchAutoStatus");if(autoStatus)autoStatus.textContent="No se pudo completar la consulta: "+String(error&&error.message||error)+". Comprueba la conexión e inténtalo de nuevo.";
   host.innerHTML=hero+renderMatchDetailTabs(manualMatchStatsHTML(m)||'<p class="muted">No se han podido cargar estadísticas externas ahora.</p>',manualMatchLineupHTML(m)||'<p class="muted">No se ha podido cargar la alineación ahora.</p>','<p class="muted">Cronología no disponible.</p>',personalMatchDetails(m),'<p class="meta">Comprueba la conexión e inténtalo de nuevo con “Actualizar información”.</p>')+matchDetailsEditorHTML(m);
  }
 }
