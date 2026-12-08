@@ -780,10 +780,28 @@ function teamSearchTerms(query){
  const terms=[query.trim()];
  if(aliases[key])terms.push(...aliases[key]);
  // También prueba formatos habituales de nombres oficiales sin obligar al usuario a escribirlos.
- if(key.length>=3&&!/^(fc|cf|sc|ac|as|real|club) /.test(key)){
-  terms.push('FC '+query.trim(),query.trim()+' FC','Real '+query.trim());
+ if(key.length>=3&&!/^(fc|cf|sc|ac|as|real|club|cd|ud|sd|ad) /.test(key)){
+  terms.push('FC '+query.trim(),query.trim()+' FC','Real '+query.trim(),'CD '+query.trim(),'CF '+query.trim(),'UD '+query.trim(),'SD '+query.trim(),'Club Deportivo '+query.trim());
  }
- return [...new Set(terms.map(x=>x.trim()).filter(Boolean))].slice(0,6);
+ return [...new Set(terms.map(x=>x.trim()).filter(Boolean))].slice(0,9);
+}
+async function searchWikidataClubNames(query){
+ const names=[];
+ for(const term of [query.trim(),query.trim()+' football club']){
+  try{
+   const result=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term)+'&language=es&uselang=es&format=json&origin=*');
+   const candidates=(result.search||[]).filter(x=>/football club|association football|soccer club|club de futbol|club de fútbol|football team/i.test(x.description||'')).slice(0,4);
+   for(const candidate of candidates){
+    names.push(candidate.label||'');
+    try{
+     const detail=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=aliases&languages=es|en&format=json&origin=*');
+     const aliases=detail.entities?.[candidate.id]?.aliases||{};
+     for(const lang of ['es','en'])for(const alias of aliases[lang]||[])names.push(alias.value||'');
+    }catch(error){}
+   }
+  }catch(error){}
+ }
+ return [...new Set(names.map(x=>String(x||'').trim()).filter(x=>x.length>=3))].slice(0,8);
 }
 async function searchTeamHistory(){
  const query=$('teamHistoryQuery').value.trim(),status=$('teamHistoryStatus'),button=$('teamHistorySearchBtn');
@@ -792,7 +810,9 @@ async function searchTeamHistory(){
  renderTeamHistorySources();
  $('teamHistoryTeams').innerHTML='';$('teamHistorySelected').hidden=true;teamHistoryTeams=[];teamHistoryEvents=[];selectedHistoryTeam=null;
  try{
-  const terms=teamSearchTerms(query);
+  const directTerms=teamSearchTerms(query);
+  const wikidataNames=await searchWikidataClubNames(query);
+  const terms=[...new Set([...directTerms,...wikidataNames.flatMap(name=>teamSearchTerms(name))])].slice(0,14);
   const responses=await Promise.allSettled(terms.map(term=>fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term))));
   let teams=[];
   for(const result of responses){
@@ -830,7 +850,7 @@ function normalizeHistoryEvent(event){
  const away=event.strAwayTeam||event.awayTeam||event.away?.name||'';
  const homeScore=event.intHomeScore??event.homeScore??event.home?.score??'';
  const awayScore=event.intAwayScore??event.awayScore??event.away?.score??'';
- return {...event,strHomeTeam:String(home),strAwayTeam:String(away),intHomeScore:homeScore,intAwayScore:awayScore,dateEvent:String(event.dateEvent||event.date||event.strTimestamp?.slice(0,10)||''),strLeague:String(event.strLeague||event.league?.name||''),strVenue:String(event.strVenue||event.venue?.name||''),strCity:String(event.strCity||event.venue?.city||''),strCountry:String(event.strCountry||event.country||''),strStatus:String(event.strStatus||event.status||'')};
+ return {...event,strHomeTeam:String(home),strAwayTeam:String(away),idHomeTeam:String(event.idHomeTeam||event.home?.id||''),idAwayTeam:String(event.idAwayTeam||event.away?.id||''),intHomeScore:homeScore,intAwayScore:awayScore,dateEvent:String(event.dateEvent||event.date||event.strTimestamp?.slice(0,10)||''),strLeague:String(event.strLeague||event.league?.name||''),strVenue:String(event.strVenue||event.venue?.name||''),strCity:String(event.strCity||event.venue?.city||''),strCountry:String(event.strCountry||event.country||''),strStatus:String(event.strStatus||event.status||'')};
 }
 function isCompletedHistoryEvent(event){
  const h=event.intHomeScore,a=event.intAwayScore;
@@ -845,14 +865,30 @@ async function selectHistoryTeam(index){
  try{
   let events=[];
   if(selectedHistoryTeam.id){
-   try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v2/json/schedule/previous/team/'+encodeURIComponent(selectedHistoryTeam.id));events=apiRows(p,['events','schedule','results','event']);}catch(e){}
+   try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v2/json/schedule/previous/team/'+encodeURIComponent(selectedHistoryTeam.id));events.push(...apiRows(p,['events','schedule','results','event']));}catch(e){}
+   try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id='+encodeURIComponent(selectedHistoryTeam.id));events.push(...apiRows(p,['results','events','event']));}catch(e){}
    if(!events.length){
-    try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id='+encodeURIComponent(selectedHistoryTeam.id));events=apiRows(p,['results','events','event']);}catch(e){}
+    const now=new Date(),seasonStart=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
+    const seasons=[seasonStart+'-'+(seasonStart+1),(seasonStart-1)+'-'+seasonStart];
+    const seasonResults=await Promise.allSettled(seasons.map(season=>fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id='+encodeURIComponent(selectedHistoryTeam.id)+'&s='+encodeURIComponent(season))));
+    for(const result of seasonResults)if(result.status==='fulfilled')events.push(...apiRows(result.value,['events','results','event']));
    }
   }
-  const normalizeClubName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim();
+  const normalizeClubName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim().replace(/[^a-z0-9]+/g,' ');
   const teamKey=normalizeClubName(selectedHistoryTeam.name);
-  teamHistoryEvents=events.map(normalizeHistoryEvent).filter(e=>isCompletedHistoryEvent(e)&&[e.strHomeTeam,e.strAwayTeam].some(n=>normalizeClubName(n)===teamKey||normalizeClubName(n).includes(teamKey)||teamKey.includes(normalizeClubName(n)))).sort((a,b)=>(b.dateEvent||'').localeCompare(a.dateEvent||''));
+  const selectedId=String(selectedHistoryTeam.id||'');
+  const normalizedEvents=events.map(normalizeHistoryEvent);
+  const byId=selectedId?normalizedEvents.filter(e=>e.idHomeTeam===selectedId||e.idAwayTeam===selectedId):[];
+  const byName=normalizedEvents.filter(e=>{
+   const names=[e.strHomeTeam,e.strAwayTeam].map(normalizeClubName).filter(Boolean);
+   return names.some(n=>n===teamKey||(n.length>=4&&teamKey.length>=4&&(n.includes(teamKey)||teamKey.includes(n))));
+  });
+  const relevant=byId.length?byId:byName;
+  const seenEvents=new Set();
+  teamHistoryEvents=relevant.filter(e=>isCompletedHistoryEvent(e)).filter(e=>{
+   const key=String(e.idEvent||'')||[e.dateEvent,e.strHomeTeam,e.strAwayTeam].join('|');
+   if(seenEvents.has(key))return false;seenEvents.add(key);return true;
+  }).sort((a,b)=>(b.dateEvent||'').localeCompare(a.dateEvent||''));
   renderHistoryEvents();
  }catch(error){$('teamHistoryResults').innerHTML='<div class="empty">No se han podido cargar los encuentros. Inténtalo de nuevo más tarde.</div>';}
 }
