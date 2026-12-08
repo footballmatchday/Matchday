@@ -1094,6 +1094,63 @@ html[data-theme="light"] #home .empty{
 }
 @media(max-width:370px){.agenda-card-match{gap:4px}.agenda-card-match img,.agenda-crest-fallback{width:22px;height:22px;flex-basis:22px}.agenda-card-match b{font-size:11px}}
 
+
+/* Simetría de partidos: dos columnas equilibradas y marcador centrado */
+#matchList{align-items:stretch}
+#matchList .match-card-v2{height:100%;min-height:270px;display:flex;flex-direction:column}
+#matchList .match-scoreboard-v2{grid-template-columns:minmax(0,1fr) clamp(58px,7vw,86px) minmax(0,1fr);gap:clamp(5px,1vw,12px);width:100%;align-items:center}
+#matchList .match-club{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+#matchList .match-club-home{justify-content:initial;text-align:left}
+#matchList .match-club-away{grid-template-columns:minmax(0,1fr) 46px;justify-content:initial;text-align:right}
+#matchList .match-club-home>div{text-align:left;min-width:0}
+#matchList .match-club-away>div{text-align:right;min-width:0}
+#matchList .match-club .crest,#matchList .match-club .initial{width:42px!important;height:44px!important;flex:0 0 42px;object-fit:contain;justify-self:center}
+#matchList .match-club b{font-size:clamp(11px,1vw,13px);line-height:1.3;overflow-wrap:anywhere}
+#matchList .match-score-v2{width:100%;min-width:0}
+#matchList .match-card-bottom{margin-top:auto}
+@media(max-width:600px){
+ #matchList .match-scoreboard-v2{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:4px;padding:17px 0 14px}
+ #matchList .match-club{grid-template-columns:32px minmax(0,1fr);gap:5px}
+ #matchList .match-club-away{grid-template-columns:minmax(0,1fr) 32px}
+ #matchList .match-club .crest,#matchList .match-club .initial{width:30px!important;height:34px!important;flex-basis:30px}
+ #matchList .match-club b{font-size:10px}
+ #matchList .match-club small{font-size:7px}
+ #matchList .match-score-v2{padding:10px 3px;font-size:18px}
+}
+@media(max-width:370px){
+ #matchList .match-scoreboard-v2{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}
+ #matchList .match-club{grid-template-columns:27px minmax(0,1fr);gap:3px}
+ #matchList .match-club-away{grid-template-columns:minmax(0,1fr) 27px}
+ #matchList .match-club .crest,#matchList .match-club .initial{width:26px!important;height:29px!important;flex-basis:26px}
+ #matchList .match-club b{font-size:9px}
+}
+/* Contraste tipográfico adaptado a cada uno de los ocho temas */
+html[data-theme="dark"]{--read-ink:#f2f6fc;--read-muted:#a9bad0;--read-link:#8fc5ff;--match-surface:#111e30;--match-border:#263951}
+html[data-theme="matte"]{--read-ink:#e8eee8;--read-muted:#b3c0b6;--read-link:#b3d2c0;--match-surface:#1b2520;--match-border:#405247}
+html[data-theme="light"]{--read-ink:#172536;--read-muted:#607184;--read-link:#216e9d;--match-surface:#fff;--match-border:#cbd7df}
+html[data-theme="pitch"]{--read-ink:#edf5ed;--read-muted:#b2c7b5;--read-link:#c6e69b;--match-surface:#142b20;--match-border:#31523e}
+html[data-theme="electric"]{--read-ink:#edf5ff;--read-muted:#b7cce5;--read-link:#8ccaff;--match-surface:#102443;--match-border:#397db7}
+html[data-theme="burgundy"]{--read-ink:#f7edf3;--read-muted:#d8bdcb;--read-link:#f0abc6;--match-surface:#2b1a27;--match-border:#89536f}
+html[data-theme="graphite"]{--read-ink:#edf0f2;--read-muted:#c0c8ce;--read-link:#d4e0e6;--match-surface:#222629;--match-border:#697983}
+html[data-theme="sunset"]{--read-ink:#fff2e8;--read-muted:#e0c3b2;--read-link:#ffc18f;--match-surface:#34231e;--match-border:#a96747}
+html[data-theme] body{color:var(--read-ink)!important}
+html[data-theme] .card,html[data-theme] .stadium,html[data-theme] .plan-group,html[data-theme] .plan-card,html[data-theme] .memory-note,html[data-theme] .match,html[data-theme] .match-tools,html[data-theme] .stadium-panel,html[data-theme] .stat-tile,html[data-theme] .modalbox,html[data-theme] .season-summary{color:var(--read-ink)!important}
+html[data-theme] .muted,html[data-theme] .meta,html[data-theme] label,html[data-theme] small,html[data-theme] .settings-hint,html[data-theme] .section-subtitle,html[data-theme] .match-card-venue,html[data-theme] .match-card-memory{color:var(--read-muted)!important}
+html[data-theme] .page-heading h1,html[data-theme] .section-head h2,html[data-theme] .card h2,html[data-theme] .card h3{color:var(--read-ink)!important}
+html[data-theme] a:not(.button):not(.btn){color:var(--read-link)}
+html[data-theme] #matchList .match-card-v2{background:var(--match-surface)!important;color:var(--read-ink)!important;border-color:var(--match-border)!important;box-shadow:0 10px 25px #0002!important}
+html[data-theme] #matchList .match-card-v2 .match-card-date,html[data-theme] #matchList .match-card-v2 .match-club b{color:var(--read-ink)!important}
+html[data-theme] #matchList .match-card-v2 .match-card-competition,html[data-theme] #matchList .match-card-v2 .match-club small,html[data-theme] #matchList .match-card-v2 .match-card-venue,html[data-theme] #matchList .match-card-v2 .match-card-memory{color:var(--read-muted)!important}
+html[data-theme] #matchList .match-card-v2 .match-card-tags span{color:var(--read-ink)!important;border-color:var(--match-border)!important}
+html[data-theme] #matchList .match-card-v2 .match-score-v2{background:color-mix(in srgb,var(--match-surface) 70%,var(--bg));color:var(--accent)!important;border-color:var(--match-border)!important}
+html[data-theme] .agenda-event-card{background:var(--panel)!important;color:var(--read-ink)!important;border-color:var(--line)!important}
+html[data-theme] .agenda-event-card b,html[data-theme] .agenda-date-label{color:var(--read-ink)!important}
+html[data-theme] .agenda-event-meta,html[data-theme] .agenda-event-type,html[data-theme] .agenda-date-weekday,html[data-theme] .agenda-date-month,html[data-theme] .agenda-no-events{color:var(--read-muted)!important}
+html[data-theme="light"] .agenda-date-stamp{background:#fff!important;color:#172536!important}
+html[data-theme="light"] .agenda-date-row.is-today .agenda-date-stamp{background:var(--accent)!important;color:var(--accent-ink)!important}
+html[data-theme="light"] .agenda-date-row.is-today .agenda-date-stamp span{color:var(--accent-ink)!important}
+@media(max-width:600px){#matchList .match-card-v2{min-height:245px}}
+
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -3653,6 +3710,29 @@ function matchHTML(m){
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function deleteMatch(id){if(confirm('¿Eliminar este partido?')){data.deletedMatches=[...new Set([...(data.deletedMatches||[]).map(String),String(id)])];data.matches=data.matches.filter(x=>String(x.id)!==String(id));save()}}
+let matchCrestHydrationRunning=false;
+const matchCrestHydrationAttempted=new Set();
+async function hydrateMissingMatchCrests(){
+ if(matchCrestHydrationRunning||!currentUser)return;
+ const targets=(data.matches||[]).filter(m=>m&&m.homeTeam&&m.awayTeam&&(!m.homeCrest||!m.awayCrest)&&!matchCrestHydrationAttempted.has(String(m.id)));
+ if(!targets.length)return;
+ targets.forEach(m=>matchCrestHydrationAttempted.add(String(m.id)));
+ matchCrestHydrationRunning=true;
+ let changed=false;
+ try{
+  for(let i=0;i<targets.length;i+=3){
+   const batch=targets.slice(i,i+3);
+   await Promise.all(batch.map(async m=>{
+    const tasks=[];
+    if(!m.homeCrest)tasks.push(lookupHistoryTeamCrest(m.homeTeam,'','').then(src=>{if(src){m.homeCrest=src;changed=true}}));
+    if(!m.awayCrest)tasks.push(lookupHistoryTeamCrest(m.awayTeam,'','').then(src=>{if(src){m.awayCrest=src;changed=true}}));
+    await Promise.all(tasks);
+   }));
+  }
+  if(changed)save();
+ }catch(error){console.warn('No se pudieron completar todos los escudos automáticamente',error)}
+ finally{matchCrestHydrationRunning=false}
+}
 function renderMatches(){
  let q=($('matchSearch')?.value||'').toLowerCase(),season=$('seasonFilter')?.value||'',rf=$('resultFilter')?.value||'';
  let all=data.matches||[];
@@ -3666,6 +3746,7 @@ function renderMatches(){
  $('matchOverview').innerHTML=tiles.map(x=>'<div class="stat-tile"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
  $('matchSummary').textContent='Mostrando '+ms.length+' de '+all.length+' partidos guardados';
  $('matchList').innerHTML=ms.length?ms.map(matchHTML).join(''):'<div class="empty">No hay partidos que coincidan con estos filtros.</div>';
+ if(!matchCrestHydrationRunning)hydrateMissingMatchCrests();
  renderTeamRanking();
  let years=[...new Set(all.map(m=>(m.date||'').slice(0,4)).filter(Boolean))].sort().reverse(),selectedYear=season;
  $('seasonFilter').innerHTML='<option value="">Todas las temporadas</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
@@ -3871,7 +3952,7 @@ function renderMonthCalendar(){
  const today=calendarDateKey(new Date()),rows=[];
  for(let i=0;i<total;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=calendarDateKey(d),list=events[key]||[];if(!list.length&&key!==calendarSelectedDate)continue;
  const weekday=new Intl.DateTimeFormat('es-ES',{weekday:'short'}).format(d).replace('.',''),month=new Intl.DateTimeFormat('es-ES',{month:'short'}).format(d).replace('.','');
- const cards=list.map(ev=>'<button type="button" class="agenda-event-card '+ev.type+'" data-event-id="'+esc(String(ev.id))+'" data-event-type="'+ev.type+'" onclick="calendarOpenEvent(this)"><span class="agenda-card-top"><span class="agenda-event-type">'+(ev.type==='planned'?'PRÓXIMO PLAN':'PARTIDO REGISTRADO')+'</span>'+(ev.time?'<span class="agenda-card-time">◷ '+esc(ev.time)+'</span>':'')+'</span>'+(ev.type==='played'&&(ev.homeCrest||ev.awayCrest)?'<span class="agenda-card-match">'+(ev.homeCrest?'<img src="'+esc(ev.homeCrest)+'" alt="" loading="lazy">':'<span class="agenda-crest-fallback">⚽</span>')+'<b>'+esc(ev.homeTeam||'Local')+'</b><span class="agenda-card-vs">VS</span>'+(ev.awayCrest?'<img src="'+esc(ev.awayCrest)+'" alt="" loading="lazy">':'<span class="agenda-crest-fallback">⚽</span>')+'<b>'+esc(ev.awayTeam||'Visitante')+'</b></span>':'<b class="agenda-event-title">'+esc(ev.title)+'</b>')+'<span class="agenda-event-meta">'+(ev.stadium?'<span>🏟️ '+esc(ev.stadium)+'</span>':'')+(ev.place?'<span>📍 '+esc(ev.place)+'</span>':'')+'</span><span class="agenda-event-arrow">↗</span></button>').join('');
+ const cards=list.map(ev=>'<button type="button" class="agenda-event-card '+ev.type+'" data-event-id="'+esc(String(ev.id))+'" data-event-type="'+ev.type+'" onclick="calendarOpenEvent(this)"><span class="agenda-card-top"><span class="agenda-event-type">'+(ev.type==='planned'?'PRÓXIMO PLAN':'PARTIDO REGISTRADO')+'</span>'+(ev.time?'<span class="agenda-card-time">◷ '+esc(ev.time)+'</span>':'')+'</span>'+(ev.type==='played'?'<span class="agenda-card-match">'+(ev.homeCrest?'<img src="'+esc(ev.homeCrest)+'" alt="Escudo de '+esc(ev.homeTeam||'local')+'" loading="lazy">':'<span class="agenda-crest-fallback">⚽</span>')+'<b>'+esc(ev.homeTeam||'Local')+'</b><span class="agenda-card-vs">VS</span>'+(ev.awayCrest?'<img src="'+esc(ev.awayCrest)+'" alt="Escudo de '+esc(ev.awayTeam||'visitante')+'" loading="lazy">':'<span class="agenda-crest-fallback">⚽</span>')+'<b>'+esc(ev.awayTeam||'Visitante')+'</b></span>':'<b class="agenda-event-title">'+esc(ev.title)+'</b>')+'<span class="agenda-event-meta">'+(ev.stadium?'<span>🏟️ '+esc(ev.stadium)+'</span>':'')+(ev.place?'<span>📍 '+esc(ev.place)+'</span>':'')+'</span><span class="agenda-event-arrow">↗</span></button>').join('');
  rows.push('<article class="agenda-date-row'+(key===today?' is-today':'')+(key===calendarSelectedDate?' is-selected':'')+'"><button type="button" class="agenda-date-stamp" onclick="selectCalendarDate(\''+key+'\')" aria-pressed="'+(key===calendarSelectedDate)+'"><span class="agenda-date-weekday">'+esc(weekday)+'</span><strong>'+d.getDate()+'</strong><span class="agenda-date-month">'+esc(month)+'</span></button><div class="agenda-date-content"><div class="agenda-date-label">'+(key===today?'HOY · ':'')+esc(new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(d))+'</div>'+(cards?'<div class="agenda-event-stack">'+cards+'</div>':'<div class="agenda-no-events">Sin partidos ni planes este día</div>')+'</div></article>')}
  $('calendarMonthGrid').innerHTML=rows.length?rows.join(''):'<div class="agenda-empty-state"><span>◷</span><b>No hay partidos ni planes en este periodo</b><p>Añade un plan y aparecerá aquí organizado por fecha.</p><button type="button" onclick="openPlan()">＋ Añadir plan</button></div>';
  $('calendarMonthGrid').classList.toggle('calendar-week-agenda',calendarViewMode==='week');renderCalendarSelectedDay(events);
