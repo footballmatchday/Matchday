@@ -283,7 +283,25 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 #photoViewer .photo-viewer-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;font-size:25px;padding:0;background:#17283b;color:#fff;border:1px solid #53677d}
 #photoViewer .photo-viewer-hint{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#c5d0dc;font-size:12px}
 .match-open-details img.photo,.match-detail-personal img.photo,.memory-photo-card img{cursor:zoom-in}
-</style></head>
+</style><style>
+/* Mantener la silueta original de cada escudo */
+.crest,
+.team-history-team img,
+.team-pick-option img,
+.team-pick-preview img,
+.team-profile .team-identity img {
+ object-fit:contain!important;
+ background:transparent!important;
+ border-radius:0!important;
+ padding:0!important;
+}
+.crest{width:42px!important;height:46px!important}
+.team-history-team img{width:46px!important;height:50px!important}
+.team-pick-option img{width:38px!important;height:42px!important}
+.team-pick-preview img{width:34px!important;height:38px!important}
+.team-profile .team-identity img{width:76px!important;height:84px!important}
+</style>
+</head>
 <body>
 <section class="auth-gate" id="authGate">
  <div class="auth-box">
