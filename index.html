@@ -476,6 +476,29 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
 function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection'].includes(name)?'more':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+/* Navegación entre menús mediante deslizamiento horizontal en móvil */
+(()=>{
+ const menuPages=['home','favoriteTeam','matches','more'];
+ let startX=0,startY=0;
+ document.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  const target=e.target;
+  if(target.closest('input,textarea,select,button,a,[contenteditable="true"],.modal,.leaflet-container,.photo')){startX=0;return;}
+  startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+  if(!startX||!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-startX;
+  const dy=e.changedTouches[0].clientY-startY;
+  startX=0;
+  if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
+  const active=document.querySelector('nav button.active')?.dataset.page||'home';
+  const index=menuPages.indexOf(active);
+  if(index<0)return;
+  const next=menuPages[index+(dx<0?1:-1)];
+  if(next)showPage(next);
+ },{passive:true});
+})();
 function openRouteModal(id){const modal=$(id);if(!modal)return;modal.classList.add('open');history.pushState({matchday:true,type:'modal',modal:id,page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 function handleMatchdayPopState(event){const state=event.state;if(state&&state.matchday){if(state.type==='modal'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}if(state.type==='page'&&state.page){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page);return}if(state.type==='root'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page||'home');return}}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 if(!history.state||!history.state.matchday)history.replaceState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
