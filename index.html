@@ -1854,6 +1854,24 @@ nav button{padding:10px 8px!important}
  .page-heading{padding-left:25px!important}
 }
 
+
+/* MATCHDAY — paletas adicionales y acento coherente en toda la navegación */
+:root{--accent:#55e0a4;--accent-soft:#214b43;--accent-border:#3a8b70;--accent-ink:#062016}
+html[data-theme="dark"]{--accent:#55e0a4;--accent-soft:#214b43;--accent-border:#3a8b70;--accent-ink:#062016}
+html[data-theme="matte"]{--accent:#a5b7a5;--accent-soft:#34443a;--accent-border:#607567;--accent-ink:#17231b}
+html[data-theme="light"]{--accent:#2876bb;--accent-soft:#dcebf7;--accent-border:#a9cce7;--accent-ink:#102c43}
+html[data-theme="pitch"]{--accent:#a9cf72;--accent-soft:#29462c;--accent-border:#557b42;--accent-ink:#15230d}
+html[data-theme="electric"]{--bg:#071326;--panel:#102443;--panel2:#19365d;--line:#285080;--txt:#edf5ff;--muted:#a5bad6;--green:#55aaff;--blue:#77c7ff;--accent:#65b8ff;--accent-soft:#173b63;--accent-border:#397db7;--accent-ink:#071a2c;color-scheme:dark}
+html[data-theme="burgundy"]{--bg:#1a1018;--panel:#2b1a27;--panel2:#3b2635;--line:#5a3b50;--txt:#f7edf3;--muted:#c5aebc;--green:#d78ab0;--blue:#c39acb;--accent:#e0a0bf;--accent-soft:#4a2b3d;--accent-border:#89536f;--accent-ink:#2a1420;color-scheme:dark}
+html[data-theme="graphite"]{--bg:#151719;--panel:#222629;--panel2:#30363a;--line:#454d52;--txt:#edf0f2;--muted:#aab2b8;--green:#b7c1c8;--blue:#91a9bb;--accent:#c0cbd2;--accent-soft:#3a444b;--accent-border:#697983;--accent-ink:#1a2024;color-scheme:dark}
+html[data-theme="sunset"]{--bg:#211713;--panel:#34231e;--panel2:#493027;--line:#704738;--txt:#fff2e8;--muted:#d0b2a1;--green:#ffad75;--blue:#f1a08a;--accent:#ffad75;--accent-soft:#573426;--accent-border:#a96747;--accent-ink:#32190e;color-scheme:dark}
+html[data-theme="electric"] body,html[data-theme="burgundy"] body,html[data-theme="graphite"] body,html[data-theme="sunset"] body{background:var(--bg)!important;color:var(--txt)!important}
+#nav button.active,nav button.active{background:var(--accent-soft)!important;border-color:var(--accent-border)!important;color:var(--accent)!important;box-shadow:inset 0 1px #ffffff12,0 5px 18px #0003}
+button:not(.secondary):not(.danger),.btn{background:var(--accent)!important;color:var(--accent-ink)!important}
+.eyebrow,.badge,.league-country-arrow,.ground-history summary,.passport-badge-state,.plan-card .plan-date{color:var(--accent)!important}
+.badge{background:var(--accent-soft)!important}
+.settings-toggle input{accent-color:var(--accent)!important}
+
 </style>
 </head>
 <body>
@@ -1997,12 +2015,12 @@ nav button{padding:10px 8px!important}
  <div class="page-heading"><div><div class="eyebrow">AJUSTES Y UTILIDADES</div><h1>Herramientas</h1><p class="muted">Aquí solo encontrarás utilidades de la aplicación. Tus partidos, estadios, pasaporte y colección tienen sus propias secciones en Explorar.</p></div></div>
  <div class="settings-grid">
   <section class="card settings-card"><div class="eyebrow">PERSONALIZACIÓN</div><h2>Aspecto de MATCHDAY</h2><p class="muted">Elige cómo quieres ver la aplicación. El cambio se guarda en este dispositivo.</p>
-   <label for="matchdayTheme">Estilo visual</label><select id="matchdayTheme" onchange="updateMatchdayPreference('theme',this.value)"><option value="dark">Oscuro clásico</option><option value="matte">Oscuro mate</option><option value="light">Claro</option><option value="pitch">Verde estadio</option></select>
+   <label for="matchdayTheme">Estilo visual</label><select id="matchdayTheme" onchange="updateMatchdayPreference('theme',this.value)"><option value="dark">Oscuro clásico</option><option value="matte">Oscuro mate</option><option value="light">Claro</option><option value="pitch">Verde estadio</option><option value="electric">Azul eléctrico</option><option value="burgundy">Borgoña</option><option value="graphite">Grafito</option><option value="sunset">Atardecer</option></select>
    <label for="matchdayDensity">Tamaño de la interfaz</label><select id="matchdayDensity" onchange="updateMatchdayPreference('density',this.value)"><option value="comfortable">Cómodo</option><option value="compact">Compacto</option></select>
    <label class="settings-toggle"><input id="matchdayMotion" type="checkbox" onchange="updateMatchdayPreference('reducedMotion',this.checked)"> Reducir animaciones y movimientos</label>
   </section>
   <section class="card settings-card"><div class="eyebrow">IDIOMA</div><h2>Idioma de la interfaz</h2><p class="muted">Cambia el idioma de la navegación y de las herramientas. Los nombres y recuerdos que hayas escrito se mantienen tal como los guardaste.</p>
-   <label for="matchdayLanguage">Idioma</label><select id="matchdayLanguage" onchange="updateMatchdayPreference('language',this.value)"><option value="es">Español</option><option value="en">English</option></select><p class="settings-hint" id="languageStatus" role="status">Puedes cambiarlo cuando quieras.</p>
+   <label for="matchdayLanguage">Idioma</label><select id="matchdayLanguage" onchange="updateMatchdayPreference('language',this.value)"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option><option value="it">Italiano</option><option value="de">Deutsch</option></select><p class="settings-hint" id="languageStatus" role="status">Puedes cambiarlo cuando quieras.</p>
   </section>
  </div>
  <div class="more-grid">
@@ -2056,17 +2074,21 @@ let matchdayInstallPrompt=null;
 
 const MATCHDAY_PREFS_KEY='matchday-preferences-v1';
 const MATCHDAY_TEXTS={
+ pt:{home:'⌂ Início',agenda:'▦ Agenda',explore:'⌖ Explorar',collection:'▧ Coleção',settings:'Ferramentas',settingsIntro:'Personalize a aparência, o idioma e o comportamento do MATCHDAY.',appearance:'Aparência do MATCHDAY',appearanceDesc:'Escolha como deseja ver o aplicativo. A alteração é salva neste dispositivo.',visualStyle:'Estilo visual',dark:'Escuro clássico',matte:'Escuro mate',light:'Claro',pitch:'Verde estádio',electric:'Azul elétrico',burgundy:'Bordô',graphite:'Grafite',sunset:'Pôr do sol',interfaceSize:'Tamanho da interface',comfortable:'Confortável',compact:'Compacto',reduceMotion:'Reduzir animações e movimentos',language:'Idioma da interface',languageDesc:'Altera o idioma da navegação e das ferramentas. Nomes e memórias permanecem como foram guardados.',languageStatus:'Pode alterar quando quiser.',install:'Instalar MATCHDAY',installDesc:'Adicione MATCHDAY à tela inicial para abrir como aplicativo.',installButton:'Instalar aplicativo',backup:'Cópias de segurança',backupDesc:'Guarde uma cópia dos seus dados ou restaure uma cópia anterior neste dispositivo.',export:'Exportar cópia',import:'Importar cópia'},
+ fr:{home:'⌂ Accueil',agenda:'▦ Agenda',explore:'⌖ Explorer',collection:'▧ Collection',settings:'Outils',settingsIntro:'Personnalisez l’apparence, la langue et le comportement de MATCHDAY.',appearance:'Apparence de MATCHDAY',appearanceDesc:'Choisissez l’apparence de l’application. Le réglage est enregistré sur cet appareil.',visualStyle:'Style visuel',dark:'Sombre classique',matte:'Sombre mat',light:'Clair',pitch:'Vert stade',electric:'Bleu électrique',burgundy:'Bordeaux',graphite:'Graphite',sunset:'Coucher de soleil',interfaceSize:'Taille de l’interface',comfortable:'Confortable',compact:'Compact',reduceMotion:'Réduire les animations et les mouvements',language:'Langue de l’interface',languageDesc:'Modifie la langue de la navigation et des outils. Les noms et souvenirs restent inchangés.',languageStatus:'Vous pouvez changer à tout moment.',install:'Installer MATCHDAY',installDesc:'Ajoutez MATCHDAY à votre écran d’accueil.',installButton:'Installer l’application',backup:'Sauvegardes',backupDesc:'Enregistrez une copie de vos données ou restaurez une sauvegarde.',export:'Exporter la sauvegarde',import:'Importer une sauvegarde'},
+ it:{home:'⌂ Home',agenda:'▦ Agenda',explore:'⌖ Esplora',collection:'▧ Raccolta',settings:'Strumenti',settingsIntro:'Personalizza l’aspetto, la lingua e il comportamento di MATCHDAY.',appearance:'Aspetto di MATCHDAY',appearanceDesc:'Scegli come visualizzare l’app. La modifica viene salvata su questo dispositivo.',visualStyle:'Stile visivo',dark:'Scuro classico',matte:'Scuro opaco',light:'Chiaro',pitch:'Verde stadio',electric:'Blu elettrico',burgundy:'Borgogna',graphite:'Grafite',sunset:'Tramonto',interfaceSize:'Dimensione interfaccia',comfortable:'Comoda',compact:'Compatta',reduceMotion:'Riduci animazioni e movimenti',language:'Lingua dell’interfaccia',languageDesc:'Modifica la lingua della navigazione e degli strumenti. Nomi e ricordi restano invariati.',languageStatus:'Puoi cambiarla quando vuoi.',install:'Installa MATCHDAY',installDesc:'Aggiungi MATCHDAY alla schermata iniziale.',installButton:'Installa app',backup:'Backup',backupDesc:'Salva una copia dei tuoi dati o ripristina una copia precedente.',export:'Esporta backup',import:'Importa backup'},
+ de:{home:'⌂ Start',agenda:'▦ Spielplan',explore:'⌖ Entdecken',collection:'▧ Sammlung',settings:'Werkzeuge',settingsIntro:'Passe das Erscheinungsbild, die Sprache und das Verhalten von MATCHDAY an.',appearance:'MATCHDAY-Erscheinungsbild',appearanceDesc:'Wähle das Aussehen der App. Die Einstellung wird auf diesem Gerät gespeichert.',visualStyle:'Visueller Stil',dark:'Klassisch dunkel',matte:'Matt dunkel',light:'Hell',pitch:'Stadiongrün',electric:'Elektroblau',burgundy:'Burgunderrot',graphite:'Graphit',sunset:'Sonnenuntergang',interfaceSize:'Größe der Oberfläche',comfortable:'Komfortabel',compact:'Kompakt',reduceMotion:'Animationen und Bewegungen reduzieren',language:'Sprache der Oberfläche',languageDesc:'Ändert die Sprache der Navigation und Werkzeuge. Namen und Erinnerungen bleiben unverändert.',languageStatus:'Du kannst sie jederzeit ändern.',install:'MATCHDAY installieren',installDesc:'Füge MATCHDAY zum Startbildschirm hinzu.',installButton:'App installieren',backup:'Sicherungen',backupDesc:'Speichere eine Kopie deiner Daten oder stelle eine frühere Sicherung wieder her.',export:'Sicherung exportieren',import:'Sicherung importieren'},
  es:{home:'⌂ Inicio',agenda:'▦ Agenda',explore:'⌖ Explorar',collection:'▧ Colección',settings:'Herramientas',settingsIntro:'Personaliza el aspecto, el idioma y el comportamiento de MATCHDAY.',appearance:'Aspecto de MATCHDAY',appearanceDesc:'Elige cómo quieres ver la aplicación. El cambio se guarda en este dispositivo.',visualStyle:'Estilo visual',dark:'Oscuro clásico',matte:'Oscuro mate',light:'Claro',pitch:'Verde estadio',interfaceSize:'Tamaño de la interfaz',comfortable:'Cómodo',compact:'Compacto',reduceMotion:'Reducir animaciones y movimientos',language:'Idioma de la interfaz',languageDesc:'Cambia el idioma de la navegación y de las herramientas. Los nombres y recuerdos que hayas escrito se mantienen tal como los guardaste.',languageStatus:'Puedes cambiarlo cuando quieras.',install:'Instalar MATCHDAY',installDesc:'Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación.',installButton:'Instalar aplicación',backup:'Copias de seguridad',backupDesc:'Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.',export:'Exportar copia',import:'Importar copia'},
  en:{home:'⌂ Home',agenda:'▦ Schedule',explore:'⌖ Explore',collection:'▧ Collection',settings:'Tools',settingsIntro:'Personalize the appearance, language and behaviour of MATCHDAY.',appearance:'MATCHDAY appearance',appearanceDesc:'Choose how the app looks. This setting is saved on this device.',visualStyle:'Visual style',dark:'Classic dark',matte:'Matte dark',light:'Light',pitch:'Stadium green',interfaceSize:'Interface size',comfortable:'Comfortable',compact:'Compact',reduceMotion:'Reduce animations and motion',language:'Interface language',languageDesc:'Changes the navigation and tools language. Names and memories you have entered stay as saved.',languageStatus:'You can change this at any time.',install:'Install MATCHDAY',installDesc:'Add MATCHDAY to your home screen and use it like an app.',installButton:'Install app',backup:'Backups',backupDesc:'Save a copy of your data or restore an earlier backup on this device.',export:'Export backup',import:'Import backup'}
 };
 function readMatchdayPreferences(){try{return JSON.parse(localStorage.getItem(MATCHDAY_PREFS_KEY)||'{}')}catch(e){return {}}}
 function applyMatchdayPreferences(){
- const p=readMatchdayPreferences(),theme=['dark','matte','light','pitch'].includes(p.theme)?p.theme:'matte',density=p.density==='compact'?'compact':'comfortable',lang=p.language==='en'?'en':'es';
+ const p=readMatchdayPreferences(),theme=['dark','matte','light','pitch','electric','burgundy','graphite','sunset'].includes(p.theme)?p.theme:'matte',density=p.density==='compact'?'compact':'comfortable',lang=['es','en','pt','fr','it','de'].includes(p.language)?p.language:'es';
  document.documentElement.dataset.theme=theme==='dark'?'dark':theme;
  document.documentElement.dataset.density=density;
  document.documentElement.dataset.reducedMotion=p.reducedMotion?'true':'false';
  document.documentElement.lang=lang;
- const t=MATCHDAY_TEXTS[lang],nav=document.querySelectorAll('#nav button');
+ const t=MATCHDAY_TEXTS[lang]||MATCHDAY_TEXTS.es,nav=document.querySelectorAll('#nav button');
  ['home','agenda','explore','collection'].forEach((key,i)=>{if(nav[i])nav[i].textContent=t[key]});
  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  put('installTitle',t.install);put('installDescription',t.installDesc);put('backupTitle',t.backup);put('backupDescription',t.backupDesc);put('exportBackupBtn',t.export);
@@ -2075,18 +2097,18 @@ function applyMatchdayPreferences(){
  const pageTitle=$('more')?.querySelector('.page-heading h1');if(pageTitle)pageTitle.textContent=t.settings;
  const pageIntro=$('more')?.querySelector('.page-heading p');if(pageIntro)pageIntro.textContent=t.settingsIntro;
  const labels=$('more')?.querySelectorAll('.settings-card');if(labels&&labels.length===2){
-  labels[0].querySelector('.eyebrow').textContent=lang==='en'?'PERSONALIZATION':'PERSONALIZACIÓN';
+  labels[0].querySelector('.eyebrow').textContent=({en:'PERSONALIZATION',pt:'PERSONALIZAÇÃO',fr:'PERSONNALISATION',it:'PERSONALIZZAZIONE',de:'PERSONALISIERUNG'}[lang]||'PERSONALIZACIÓN');
   labels[0].querySelector('h2').textContent=t.appearance;labels[0].querySelector('p').textContent=t.appearanceDesc;
   labels[0].querySelector('label[for="matchdayTheme"]').textContent=t.visualStyle;
   labels[0].querySelector('label[for="matchdayDensity"]').textContent=t.interfaceSize;
   labels[0].querySelector('.settings-toggle').lastChild.textContent=' '+t.reduceMotion;
-  labels[1].querySelector('.eyebrow').textContent=lang==='en'?'LANGUAGE':'IDIOMA';
+  labels[1].querySelector('.eyebrow').textContent=({en:'LANGUAGE',pt:'IDIOMA',fr:'LANGUE',it:'LINGUA',de:'SPRACHE'}[lang]||'IDIOMA');
   labels[1].querySelector('h2').textContent=t.language;labels[1].querySelector('p').textContent=t.languageDesc;
  }
  const prefTheme=$('matchdayTheme'),size=$('matchdayDensity'),motion=$('matchdayMotion'),language=$('matchdayLanguage');
  if(prefTheme)prefTheme.value=p.theme||'matte';
  if(size)size.value=density;if(motion)motion.checked=!!p.reducedMotion;if(language)language.value=lang;
- if(prefTheme){const opts=prefTheme.options;[t.dark,t.matte,t.light,t.pitch].forEach((v,i)=>opts[i].textContent=v)}
+ if(prefTheme){const opts=prefTheme.options;[t.dark,t.matte,t.light,t.pitch,t.electric,t.burgundy,t.graphite,t.sunset].forEach((v,i)=>{if(opts[i]&&v)opts[i].textContent=v})}
  if(size){size.options[0].textContent=t.comfortable;size.options[1].textContent=t.compact}
  const installBtn=$('installAppBtn');if(installBtn&&!matchdayIsInstalled())installBtn.textContent=t.installButton;
 }
