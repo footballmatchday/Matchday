@@ -225,6 +225,18 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
 #nav{position:sticky!important;top:64px!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:4;background:#080f1cf2;backdrop-filter:blur(18px)}
 @media(min-width:761px){#nav{top:72px!important}}
 @media(max-width:760px){#nav{position:sticky!important;top:64px!important;bottom:auto!important;left:auto!important;right:auto!important;padding:8px 8px;z-index:4}}
+
+/* Gestos de navegación: arrastre directo y entrada lateral suave */
+@media(max-width:760px){
+ main{touch-action:pan-y}
+ main .page{will-change:transform,opacity}
+ .page.swipe-enter-from-right{animation:matchday-swipe-from-right .26s cubic-bezier(.2,.75,.25,1) both}
+ .page.swipe-enter-from-left{animation:matchday-swipe-from-left .26s cubic-bezier(.2,.75,.25,1) both}
+}
+@keyframes matchday-swipe-from-right{from{opacity:.72;transform:translate3d(24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes matchday-swipe-from-left{from{opacity:.72;transform:translate3d(-24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:reduce){.page.swipe-enter-from-right,.page.swipe-enter-from-left{animation:none!important}}
+
 </style></head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -476,28 +488,61 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
 function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection'].includes(name)?'more':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-/* Navegación entre menús mediante deslizamiento horizontal en móvil */
+/* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
  const menuPages=['home','favoriteTeam','matches','more'];
- let startX=0,startY=0;
- document.addEventListener('touchstart',e=>{
-  if(e.touches.length!==1)return;
-  const target=e.target;
-  if(target.closest('input,textarea,select,button,a,[contenteditable="true"],.modal,.leaflet-container,.photo')){startX=0;return;}
-  startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+ const area=document.querySelector('main');
+ if(!area)return;
+ let gesture=null;
+ const blocked='input,textarea,select,button,a,[contenteditable="true"],.modal,.leaflet-container,.photo,[role="button"]';
+ const activePage=()=>document.querySelector('.page.active');
+ const reset=()=>{
+  const page=activePage();
+  if(page){page.style.transition='transform .18s ease, opacity .18s ease';page.style.transform='';page.style.opacity='';}
+  gesture=null;
+ };
+ area.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'||!e.isPrimary||e.button!==0||e.target.closest(blocked))return;
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastTime:performance.now(),velocity:0};
  },{passive:true});
- document.addEventListener('touchend',e=>{
-  if(!startX||!e.changedTouches.length)return;
-  const dx=e.changedTouches[0].clientX-startX;
-  const dy=e.changedTouches[0].clientY-startY;
-  startX=0;
-  if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
-  const active=document.querySelector('nav button.active')?.dataset.page||'home';
-  const index=menuPages.indexOf(active);
-  if(index<0)return;
-  const next=menuPages[index+(dx<0?1:-1)];
-  if(next)showPage(next);
+ area.addEventListener('pointermove',e=>{
+  if(!gesture||e.pointerId!==gesture.id)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+  if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>12){reset();return;}
+  if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.1)return;
+  const page=activePage();if(!page)return;
+  const now=performance.now(),dt=Math.max(1,now-gesture.lastTime);
+  gesture.velocity=(e.clientX-gesture.lastX)/dt;
+  gesture.lastX=e.clientX;gesture.lastTime=now;
+  const index=menuPages.indexOf(document.querySelector('nav button.active')?.dataset.page||'home');
+  const atEdge=(dx>0&&index===0)||(dx<0&&index===menuPages.length-1);
+  const resisted=atEdge?dx*.16:dx*.34;
+  page.style.transition='none';
+  page.style.transform='translate3d('+resisted+'px,0,0)';
+  page.style.opacity=String(1-Math.min(Math.abs(dx)/900,.12));
  },{passive:true});
+ const finish=e=>{
+  if(!gesture||e.pointerId!==gesture.id)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+  const speed=Math.abs(gesture.velocity);
+  const threshold=Math.max(54,area.clientWidth*.14);
+  const committed=Math.abs(dx)>=threshold||(Math.abs(dx)>28&&speed>.48);
+  const horizontal=Math.abs(dx)>Math.abs(dy)*1.2;
+  const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  const index=menuPages.indexOf(current);
+  const next=committed&&horizontal?menuPages[index+(dx<0?1:-1)]:null;
+  const nextPage=next?document.getElementById(next):null;
+  reset();
+  if(nextPage){
+   nextPage.classList.remove('swipe-enter-from-left','swipe-enter-from-right');
+   nextPage.classList.add(dx<0?'swipe-enter-from-right':'swipe-enter-from-left');
+   showPage(next);
+   nextPage.addEventListener('animationend',()=>nextPage.classList.remove('swipe-enter-from-left','swipe-enter-from-right'),{once:true});
+   setTimeout(()=>nextPage.classList.remove('swipe-enter-from-left','swipe-enter-from-right'),420);
+  }
+ };
+ area.addEventListener('pointerup',finish,{passive:true});
+ area.addEventListener('pointercancel',reset,{passive:true});
 })();
 function openRouteModal(id){const modal=$(id);if(!modal)return;modal.classList.add('open');history.pushState({matchday:true,type:'modal',modal:id,page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 function handleMatchdayPopState(event){const state=event.state;if(state&&state.matchday){if(state.type==='modal'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}if(state.type==='page'&&state.page){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page);return}if(state.type==='root'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page||'home');return}}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
