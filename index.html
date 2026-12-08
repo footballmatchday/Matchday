@@ -403,25 +403,9 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <div class="team-history-search" id="teamHistorySources"><div class="eyebrow">FUENTES COMPLEMENTARIAS</div><p class="muted">Puedes contrastar el historial en BeSoccer y FotMob, además de las bases de datos regionales. Se abren en otra pestaña: MATCHDAY no extrae automáticamente sus páginas.</p><div id="teamHistorySourceLinks" class="toolbar"></div><p class="meta">BeSoccer podrá conectarse automáticamente cuando exista acceso autorizado a su API. FotMob requiere permiso expreso para una integración automática.</p></div>
  <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
 </section>
-<section class="page" id="categories">
- <div class="page-heading"><div><div class="eyebrow">FÚTBOL INTERNACIONAL</div><h1>Catálogo de ligas</h1><p class="muted">Competiciones de fútbol disponibles en países de todo el mundo. El catálogo está precargado y aparece completo al abrirlo.</p></div></div>
- <div class="stat-strip" id="leagueCatalogStats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat-tile"><strong>—</strong><span>PAÍSES</span></div><div class="stat-tile"><strong>—</strong><span>COMPETICIONES</span></div><div class="stat-tile"><strong>—</strong><span>FUENTE</span></div></div>
- <div class="team-history-search">
-  <label for="leagueCatalogSearch">Buscar país o competición</label>
-  <input id="leagueCatalogSearch" type="search" placeholder="Buscar país, por ejemplo Inglaterra o España…" oninput="filterLeagueCatalog()">
-  <div class="meta" id="leagueCatalogStatus" role="status">Cargando catálogo guardado…</div>
- </div>
- <div id="leagueCatalogCountries" class="league-catalog-grid"></div>
- <div id="leagueCatalogCountryView" hidden>
-  <div class="toolbar"><button class="secondary" type="button" onclick="showLeagueCatalogCountries()">← Todos los países</button><span class="eyebrow" id="leagueCatalogCountryTitle"></span></div>
-  <div id="leagueCatalogLeagues" class="league-catalog-grid"></div>
- </div>
- <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba los países de todo el mundo, no solo España, y muestra aquellos con ligas disponibles. Los datos se preparan previamente y se muestran juntos al abrir esta sección. En España se agrupan las competiciones disponibles en Primera División, Segunda División, Primera Federación, Segunda Federación y Tercera Federación, cuando la fuente las incluye.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
-</section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
 <button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
 
-<button class="secondary" onclick="showPage('categories')">🏆 Catálogo de categorías <span class="meta">Ligas disponibles en todo el mundo</span></button>
 <button class="secondary" onclick="showPage('stadiums')">📍 Estadios <span class="meta">Mapa y fichas de campos</span></button>
 <button class="secondary" onclick="showPage('passport')">🧭 Pasaporte <span class="meta">Ciudades, países y rutas</span></button>
 <button class="secondary" onclick="showPage('calendar')">▦ Calendario <span class="meta">Próximos partidos y planes</span></button>
@@ -625,7 +609,7 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(sessionData.session?.user)activateSession(sessionData.session.user);
  else showAuth();
 });
-function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch','categories'].includes(name)?'more':name==='matchDetailsPage'?'matches':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='categories')loadLeagueCatalog();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch'].includes(name)?'more':name==='matchDetailsPage'?'matches':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
