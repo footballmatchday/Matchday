@@ -923,29 +923,34 @@ async function searchWikidataClubNames(query){
 async function searchTeamHistory(){
  const query=$('teamHistoryQuery').value.trim(),status=$('teamHistoryStatus'),button=$('teamHistorySearchBtn');
  if(query.length<2){status.textContent='Escribe al menos dos letras del equipo.';$('teamHistoryQuery').focus();return;}
- status.textContent='Buscando equipos por nombre y alias…';button.disabled=true;button.textContent='Buscando…';
+ status.textContent='Buscando el equipo en la base de datos…';button.disabled=true;button.textContent='Buscando…';
  renderTeamHistorySources();
  $('teamHistoryTeams').innerHTML='';$('teamHistorySelected').hidden=true;teamHistoryTeams=[];teamHistoryEvents=[];selectedHistoryTeam=null;
- try{
-  const directTerms=teamSearchTerms(query);
-  const wikidataNames=await searchWikidataClubNames(query);
-  const terms=[...new Set([...directTerms,...wikidataNames.flatMap(name=>teamSearchTerms(name))])].slice(0,14);
+ const collectTeams=async terms=>{
   const responses=await Promise.allSettled(terms.map(term=>fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term))));
-  let teams=[];
-  for(const result of responses){
-   if(result.status==='fulfilled')teams.push(...apiRows(result.value,['teams','team']));
-  }
-  const normalized=teams.map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
+  const found=[];
+  for(const result of responses)if(result.status==='fulfilled')found.push(...apiRows(result.value,['teams','team']));
+  const normalized=found.map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
   const seen=new Set();
-  teamHistoryTeams=normalized.filter(t=>{
-   const key=t.id||normalizeTeamSearchText(t.name);
-   if(seen.has(key))return false;
-   seen.add(key);return true;
-  }).slice(0,20);
+  return normalized.filter(t=>{const key=t.id||normalizeTeamSearchText(t.name);if(seen.has(key))return false;seen.add(key);return true;}).slice(0,20);
+ };
+ try{
+  // Primero consultamos directamente TheSportsDB: no bloqueamos la búsqueda con Wikidata.
+  teamHistoryTeams=await collectTeams(teamSearchTerms(query));
+  // Wikidata solo se usa como respaldo si la búsqueda directa no devuelve equipos.
+  if(!teamHistoryTeams.length){
+   status.textContent='Ampliando la búsqueda con nombres alternativos…';
+   const wikidataNames=await searchWikidataClubNames(query);
+   const fallbackTerms=[...new Set(wikidataNames.flatMap(name=>teamSearchTerms(name)))].slice(0,8);
+   if(fallbackTerms.length)teamHistoryTeams=await collectTeams(fallbackTerms);
+  }
   renderHistoryTeams();
   status.textContent=teamHistoryTeams.length?'He encontrado estos equipos. Elige el correcto para consultar sus últimos partidos.':'No se han encontrado equipos. Prueba con el nombre corto, un apodo o una parte del nombre.';
- }catch(error){status.textContent='No se pudo consultar la base de datos ahora. Comprueba tu conexión e inténtalo de nuevo.';}
- finally{button.disabled=false;button.textContent='Buscar equipo';}
+ }catch(error){
+  status.textContent='No se pudo consultar la base de datos ahora. Comprueba tu conexión e inténtalo de nuevo.';
+ }finally{
+  button.disabled=false;button.textContent='Buscar equipo';
+ }
 }
 function renderTeamHistorySources(){
  const query=$('teamHistoryQuery')?.value.trim()||selectedHistoryTeam?.name||'';
