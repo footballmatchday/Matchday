@@ -3927,7 +3927,7 @@ async function lookupWikidataCrest(teamName){
     const entity=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=claims&format=json&origin=*');
     const claims=entity.entities?.[candidate.id]?.claims||{};
     const file=claims.P154?.[0]?.mainsnak?.datavalue?.value||'';
-    if(file&&/\\.(svg|png|jpe?g|webp)$/i.test(file)){
+    if(file&&/\.(svg|png|jpe?g|webp)$/i.test(file)){
      return {name:candidate.label||teamName,badge:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=256'};
     }
    }
