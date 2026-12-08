@@ -1191,6 +1191,33 @@ html[data-theme] .calendar-selected-day{color:var(--read-ink,var(--text))!import
 @media(max-width:600px){#matchList .match-card-v2{min-height:245px}}
 
 
+/* MATCHDAY PREMIUM — página de presentación y planes previstos */
+.premium-page{max-width:980px;margin:0 auto}
+.premium-hero{position:relative;overflow:hidden;min-height:290px;padding:clamp(24px,5vw,44px);border:1px solid #326b69;border-radius:22px;background:radial-gradient(circle at 85% 22%,#2b8a7355,transparent 34%),linear-gradient(125deg,#142f40,#0b1728 72%);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.premium-hero-content{position:relative;z-index:1;max-width:620px}
+.premium-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#7ce6bd}
+.premium-wordmark{font-size:clamp(18px,3vw,24px);font-weight:950;letter-spacing:1.6px;margin-top:17px}.premium-wordmark span{color:#75e4b7}
+.premium-hero h1{font-size:clamp(34px,6vw,52px);margin:8px 0}.premium-hero h1 em{font-style:normal;color:#75e4b7}
+.premium-hero p{max-width:510px;color:#c0d0df;line-height:1.6}
+.premium-status{display:inline-flex;margin-top:12px;padding:7px 10px;border:1px solid #4e9e84;border-radius:30px;color:#a6f1d0;font-size:10px;font-weight:850;letter-spacing:1px}
+.premium-hero-ball{font-size:clamp(80px,15vw,150px);filter:drop-shadow(0 18px 22px #0006);opacity:.9;transform:rotate(-14deg);padding:0 12px}
+.premium-orbit{position:absolute;border:1px solid #7ce6bd22;border-radius:50%;pointer-events:none}.premium-orbit-one{width:290px;height:290px;right:5%;top:-90px}.premium-orbit-two{width:410px;height:410px;right:-2%;top:-150px}
+.premium-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:30px 0 14px}.premium-section-heading h2{margin:5px 0 0}.premium-section-heading>p{max-width:340px;margin:0;font-size:13px}
+.premium-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.premium-feature-card{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel),#0d1928)}
+.premium-feature-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#163b35;color:#7ce6bd;font-size:22px}
+.premium-feature-card h3{margin:1px 0 5px;font-size:15px}.premium-feature-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.premium-coming{display:inline-block;margin-top:9px;color:#83d9b7;font-size:9px;font-weight:900;letter-spacing:.8px}
+.premium-plans-heading{margin-top:34px}.premium-pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.premium-price-card{padding:21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel),#0d1928)}
+.premium-price-featured{border-color:#39866b;background:radial-gradient(circle at 90% 0%,#1d5b5533,transparent 45%),linear-gradient(145deg,#142b35,#0d1928)}
+.premium-plan-label{font-size:10px;font-weight:900;letter-spacing:1.3px;color:#8eb2c6}.premium-price-featured .premium-plan-label{color:#81e6b9}
+.premium-price-card h3{font-size:19px;margin:9px 0}.premium-price{font-size:clamp(29px,4vw,38px);font-weight:950;letter-spacing:-1px;font-variant-numeric:tabular-nums}.premium-price small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.premium-price-card p{min-height:38px;color:var(--muted);font-size:12px;line-height:1.5}.premium-plan-foot{font-size:11px;color:var(--muted)}
+.premium-savings{display:inline-block;margin-top:5px;color:#83e5b7;font-size:10px;font-weight:900;letter-spacing:.5px}
+.premium-notice{display:flex;align-items:flex-start;gap:11px;margin-top:17px;padding:14px;border:1px solid #42556b;border-radius:13px;background:#ffffff08;color:var(--muted);font-size:12px;line-height:1.6}.premium-notice>span{font-size:19px;color:#8eb2c6}.premium-notice p{margin:0}.premium-notice strong{color:var(--txt)}
+.premium-bottom-action{display:flex;justify-content:center;margin:20px 0 5px}
+@media(max-width:650px){.premium-hero{min-height:250px}.premium-hero-ball{font-size:76px;position:absolute;right:8px;bottom:15px;opacity:.28}.premium-hero-content{max-width:100%}.premium-feature-grid,.premium-pricing-grid{grid-template-columns:1fr}.premium-price-card p{min-height:0}}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -3055,7 +3082,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 </section>
 <header><div><div class="brand">MATCH<span>DAY</span> <small style="font-size:11px;color:#91a4bc">8.0</small></div><div class="sub">TU HISTORIA EN LOS ESTADIOS</div></div><div style="display:flex;align-items:center;gap:8px"><span id="accountEmail" class="muted" style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis"></span><button class="secondary" onclick="logout()">Salir</button><button onclick="event.stopPropagation();openMatch()">＋ Añadir partido</button></div></header>
 <nav id="nav" aria-label="Navegación principal">
-<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button data-page="explore">⌖ Explorar</button>
+<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button data-page="explore">⌖ Explorar</button><button data-page="premium">✦ Premium</button>
 </nav>
 <main>
 <section class="page active" id="home">
@@ -3180,6 +3207,36 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  <div class="section-head"><div><h2>Mis retos futboleros</h2><p class="muted">Objetivos que avanzan automáticamente con tus experiencias guardadas.</p></div><span class="section-note">Tu progreso personal</span></div>
  <div id="personalChallenges" class="personal-challenges" aria-live="polite"></div>
  <p class="challenge-footnote">Los retos se calculan a partir de tus partidos y estadios registrados. No modifican ni duplican tus datos.</p>
+</section>
+<section class="page" id="premium">
+ <div class="premium-page">
+  <div class="premium-hero">
+   <div class="premium-orbit premium-orbit-one"></div><div class="premium-orbit premium-orbit-two"></div>
+   <div class="premium-hero-content">
+    <span class="premium-kicker">✦ UNA NUEVA FORMA DE VIVIR TU HISTORIA</span>
+    <div class="premium-wordmark">MATCHDAY <span>PREMIUM</span></div>
+    <h1>Tu pasión. <em>Sin límites.</em></h1>
+    <p>Más formas de descubrir, organizar y revivir cada experiencia futbolera.</p>
+    <span class="premium-status">LANZAMIENTO EN PREPARACIÓN</span>
+   </div>
+   <div class="premium-hero-ball" aria-hidden="true">⚽</div>
+  </div>
+  <div class="premium-section-heading"><div><span class="eyebrow">VENTAJAS EXCLUSIVAS</span><h2>Tu historia, todavía más completa</h2></div><p class="muted">Estas son las funciones que estamos preparando para Premium.</p></div>
+  <div class="premium-feature-grid">
+   <article class="premium-feature-card"><span class="premium-feature-icon">▥</span><div><h3>Estadísticas avanzadas</h3><p>Récords personales, comparativas entre temporadas y análisis de tus partidos.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
+   <article class="premium-feature-card"><span class="premium-feature-icon">▤</span><div><h3>Álbumes por temporada</h3><p>Organiza tus partidos, fotografías y recuerdos en colecciones especiales.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
+   <article class="premium-feature-card"><span class="premium-feature-icon">✧</span><div><h3>Personalización exclusiva</h3><p>Más opciones visuales para que MATCHDAY tenga tu propio estilo.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
+   <article class="premium-feature-card"><span class="premium-feature-icon">⌖</span><div><h3>Mapa avanzado de estadios</h3><p>Explora tus visitas y descubre de un vistazo tu recorrido futbolero.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
+   <article class="premium-feature-card"><span class="premium-feature-icon">▧</span><div><h3>Informes de temporada</h3><p>Resúmenes visuales con tus partidos, estadios y experiencias del año.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
+  </div>
+  <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREVISTOS</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
+  <div class="premium-pricing-grid">
+   <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
+   <article class="premium-price-card premium-price-featured"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span></article>
+  </div>
+  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>Estamos construyendo MATCHDAY PREMIUM.</strong> Estos precios y funciones son una propuesta; todavía no hay suscripciones, compras ni cobros activos. MATCHDAY seguirá ofreciendo gratuitamente sus funciones esenciales.</p></div>
+  <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
+ </div>
 </section>
 <section class="page" id="more">
  <div class="page-heading"><div><div class="eyebrow">AJUSTES Y UTILIDADES</div><h1>Herramientas</h1><p class="muted">Aquí solo encontrarás utilidades de la aplicación. Tus partidos, estadios, pasaporte y colección tienen sus propias secciones en Explorar.</p></div></div>
@@ -3560,7 +3617,7 @@ function showPage(name){if(!document.getElementById(name))return;const current=d
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
- const menuPages=['home','calendar','collection','explore'];
+ const menuPages=['home','calendar','collection','explore','premium'];
  const area=document;
  if(!area)return;
  let gesture=null;
