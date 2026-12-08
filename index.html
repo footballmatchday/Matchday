@@ -4488,7 +4488,7 @@ function calendarGetEvents(){
 
  Object.values(out).forEach(list=>list.sort((x,y)=>(x.time||'').localeCompare(y.time||'')));return out;
 }
-function changeCalendarMonth(delta){if(calendarViewMode==='week'){const d=new Date(calendarSelectedDate+'T00:00:00');d.setDate(d.getDate()+delta*7);calendarSelectedDate=calendarDateKey(d);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1)}else calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);renderMonthCalendar()}
+function changeCalendarMonth(delta){if(calendarViewMode==='week'){const d=new Date(calendarSelectedDate+'T00:00:00');d.setDate(d.getDate()+delta*7);calendarSelectedDate=calendarDateKey(d);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1)}else{calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);/* Mantener la selección dentro del mes visible: evita mostrar el detalle de un día del mes anterior. */calendarSelectedDate=calendarDateKey(calendarViewDate)}renderMonthCalendar()}
 function goToCalendarToday(){const d=new Date();calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1);calendarSelectedDate=calendarDateKey(d);renderMonthCalendar()}
 function setCalendarViewMode(mode){calendarViewMode=mode==='week'?'week':'month';renderMonthCalendar()}
 function selectCalendarDate(key){calendarSelectedDate=key;const d=new Date(key+'T00:00:00');calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1);renderMonthCalendar()}
