@@ -19,6 +19,7 @@ header{position:sticky;top:0;z-index:5;background:#08111feF;backdrop-filter:blur
 .brand{font-weight:950;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--green)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px}
 button,.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;background:var(--green);color:#062016;cursor:pointer}button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}button.danger{background:#46212b;color:#ffdce0}button:active{transform:scale(.98)}
 .more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin-top:18px}
+.league-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.league-country-card{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;min-width:0;padding:16px}.league-country-name{font-weight:850}.league-country-arrow{color:var(--green);font-size:12px;white-space:nowrap}.league-catalog-league{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}.league-catalog-league b{overflow-wrap:anywhere}@media(max-width:600px){.league-catalog-grid{grid-template-columns:1fr}.league-country-card{flex-wrap:wrap}}
 .category-groups-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category-groups-grid .stadium,.category-group-list .stadium{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:10px 12px}.category-groups-grid .badge,.category-group-list .badge{white-space:nowrap}@media(max-width:600px){.category-groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.more-grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:17px;font-size:15px}.more-grid .meta{font-weight:400;color:var(--muted)}
  .home-hero{position:relative;overflow:hidden;padding:clamp(22px,5vw,42px);border:1px solid #28506a;border-radius:22px;background:radial-gradient(circle at 88% 18%,#1d5b55 0,transparent 34%),linear-gradient(125deg,#142c42,#0d1a2b 70%);box-shadow:0 16px 40px #0003}.home-hero h1{max-width:650px;font-size:clamp(30px,5vw,46px);margin:9px 0}.home-hero p{max-width:560px}.home-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.home-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:112px;background:linear-gradient(145deg,var(--panel),#0e1929);border:1px solid var(--line);border-radius:16px;padding:17px}.home-metric .metric-label{display:flex;align-items:center;justify-content:center;min-height:2.6em;line-height:1.25;text-align:center}.home-metric strong{display:block;font-size:clamp(25px,4vw,34px);font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.1;margin-top:4px}.home-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.home-feature{min-height:190px}.home-feature h2{margin:12px 0 5px}.home-feature .home-detail{color:var(--muted);font-size:13px;line-height:1.55}.home-feature .home-link{margin-top:16px}
 nav{display:flex;gap:7px;overflow:auto;padding:12px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line)}
@@ -403,21 +404,19 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
  <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
 </section>
 <section class="page" id="categories">
- <div class="page-heading"><div><div class="eyebrow">FÚTBOL ESPAÑOL</div><h1>Catálogo de categorías</h1><p class="muted">Estas son las categorías y grupos que MATCHDAY tiene disponibles actualmente en el buscador.</p></div></div>
- <div class="stat-strip"><div class="stat-tile"><strong>1</strong><span>PAÍS</span></div><div class="stat-tile"><strong>3</strong><span>LIGAS</span></div><div class="stat-tile"><strong>25</strong><span>GRUPOS</span></div><div class="stat-tile"><strong>ACTUAL</strong><span>CATÁLOGO WEB</span></div></div>
- <div id="categoryCountries">
-  <p class="muted">Selecciona un país para consultar todas las ligas que MATCHDAY tiene disponibles actualmente.</p>
-  <button class="secondary plan-group" style="width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px" onclick="document.getElementById('categoryCountries').style.display='none';document.getElementById('categorySpain').style.display='block'"><span style="display:flex;align-items:center;gap:12px"><span style="font-size:30px">🇪🇸</span><span><b>España</b><span class="meta" style="display:block">3 ligas · 25 grupos disponibles</span></span></span><span>Ver ligas →</span></button>
+ <div class="page-heading"><div><div class="eyebrow">FÚTBOL INTERNACIONAL</div><h1>Catálogo de ligas</h1><p class="muted">Consulta los países y las competiciones de fútbol que aparecen en la base de datos internacional utilizada por MATCHDAY, además de las categorías españolas configuradas en la aplicación.</p></div></div>
+ <div class="stat-strip" id="leagueCatalogStats"><div class="stat-tile"><strong>—</strong><span>PAÍSES</span></div><div class="stat-tile"><strong>—</strong><span>LIGAS</span></div><div class="stat-tile"><strong>—</strong><span>GRUPOS ESPAÑOLES</span></div><div class="stat-tile"><strong>—</strong><span>FUENTE</span></div></div>
+ <div class="team-history-search">
+  <label for="leagueCatalogSearch">Buscar país o competición</label>
+  <input id="leagueCatalogSearch" type="search" placeholder="Ej. Inglaterra, Premier League, España…" oninput="filterLeagueCatalog()">
+  <div class="meta" id="leagueCatalogStatus" role="status">Cargando las competiciones disponibles…</div>
  </div>
- <div id="categorySpain" style="display:none">
-  <div class="toolbar" style="margin:12px 0"><button class="secondary" onclick="document.getElementById('categorySpain').style.display='none';document.getElementById('categoryCountries').style.display='block'">← Países</button><span class="eyebrow">🇪🇸 ESPAÑA · LIGAS DISPONIBLES</span></div>
-  <div class="plan-columns">
-   <section class="plan-group"><div class="eyebrow">TERCERA CATEGORÍA NACIONAL</div><h2>Primera Federación</h2><p class="muted">Dos grupos.</p><div class="category-group-list"><div class="stadium"><b>Grupo 1</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 2</b><span class="badge">Disponible</span></div></div></section>
-   <section class="plan-group"><div class="eyebrow">CUARTA CATEGORÍA NACIONAL</div><h2>Segunda Federación</h2><p class="muted">Cinco grupos.</p><div class="category-group-list"><div class="stadium"><b>Grupo 1</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 2</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 3</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 4</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 5</b><span class="badge">Disponible</span></div></div></section>
-  </div>
-  <section class="plan-group" style="margin-top:14px"><div class="eyebrow">QUINTA CATEGORÍA NACIONAL</div><h2>Tercera Federación</h2><p class="muted">Dieciocho grupos.</p><div class="category-groups-grid"><div class="stadium"><b>Grupo 1</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 2</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 3</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 4</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 5</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 6</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 7</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 8</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 9</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 10</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 11</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 12</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 13</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 14</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 15</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 16</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 17</b><span class="badge">Disponible</span></div><div class="stadium"><b>Grupo 18</b><span class="badge">Disponible</span></div></div></section>
+ <div id="leagueCatalogCountries" class="league-catalog-grid"></div>
+ <div id="leagueCatalogCountryView" hidden>
+  <div class="toolbar"><button class="secondary" type="button" onclick="showLeagueCatalogCountries()">← Todos los países</button><span class="eyebrow" id="leagueCatalogCountryTitle"></span></div>
+  <div id="leagueCatalogLeagues" class="league-catalog-grid"></div>
  </div>
- <div class="card" style="margin-top:16px"><h2>¿Qué significa «disponible»?</h2><p class="muted">MATCHDAY incluye estas categorías en el selector del buscador para afinar las consultas de equipos y partidos. La presencia en este catálogo no garantiza que todos los clubes o resultados estén cubiertos automáticamente: depende de las fuentes de datos disponibles.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
+ <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">Las ligas internacionales se cargan desde TheSportsDB, la misma base de datos que MATCHDAY consulta para buscar equipos y partidos. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación que están configurados en el buscador. Que una competición aparezca aquí no significa que todos sus equipos o resultados tengan cobertura automática.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
 </section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
 <button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
@@ -625,7 +624,7 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(sessionData.session?.user)activateSession(sessionData.session.user);
  else showAuth();
 });
-function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch'].includes(name)?'more':name==='matchDetailsPage'?'matches':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','calendar','collection','teamSearch','categories'].includes(name)?'more':name==='matchDetailsPage'?'matches':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='categories')loadLeagueCatalog();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
@@ -680,6 +679,83 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
  area.addEventListener('pointerup',finish,{passive:true});
  area.addEventListener('pointercancel',reset,{passive:true});
 })();
+let leagueCatalogRows=[],leagueCatalogCountries=[],leagueCatalogLoaded=false,leagueCatalogLoading=false,leagueCatalogSelected='';
+const spanishConfiguredLeagues=[
+ {name:'Primera Federación',groups:['Grupo 1','Grupo 2']},
+ {name:'Segunda Federación',groups:['Grupo 1','Grupo 2','Grupo 3','Grupo 4','Grupo 5']},
+ {name:'Tercera Federación',groups:Array.from({length:18},(_,i)=>'Grupo '+(i+1))}
+];
+function leagueCatalogNormalize(row){
+ const name=String(row.strLeague||row.name||'').trim();
+ const country=String(row.strCountry||row.country||'').trim();
+ return name?{name,country,sport:String(row.strSport||'Soccer'),id:String(row.idLeague||row.id||'')}:null;
+}
+async function loadLeagueCatalog(force=false){
+ if(leagueCatalogLoading||leagueCatalogLoaded&&!force)return;
+ leagueCatalogLoading=true;
+ const status=$('leagueCatalogStatus');
+ if(status)status.textContent='Consultando las ligas de fútbol disponibles…';
+ try{
+  const response=await fetch('https://www.thesportsdb.com/api/v1/json/123/all_leagues.php?l=Soccer',{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  const raw=Array.isArray(payload.leagues)?payload.leagues:Array.isArray(payload.league)?payload.league:[];
+  leagueCatalogRows=raw.map(leagueCatalogNormalize).filter(x=>x&&(!x.sport||/soccer|football/i.test(x.sport)));
+  const seen=new Set();
+  leagueCatalogRows=leagueCatalogRows.filter(x=>{const key=(x.country+'|'+x.name).toLocaleLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+  leagueCatalogLoaded=true;
+  renderLeagueCatalog();
+  if(status)status.textContent=leagueCatalogRows.length?'Competiciones cargadas desde TheSportsDB.':'La base de datos no ha devuelto ligas en este momento.';
+ }catch(error){
+  if(status)status.textContent='No se ha podido cargar el catálogo internacional. Comprueba tu conexión y vuelve a entrar en esta sección.';
+  renderLeagueCatalog();
+ }finally{leagueCatalogLoading=false;}
+}
+function getLeagueCatalogData(){
+ const byCountry=new Map();
+ leagueCatalogRows.forEach(row=>{
+  const country=row.country||'País no indicado';
+  if(!byCountry.has(country))byCountry.set(country,[]);
+  byCountry.get(country).push({name:row.name,source:'TheSportsDB'});
+ });
+ const spain=byCountry.get('Spain')||byCountry.get('España')||[];
+ const spanishNames=new Set(spain.map(x=>x.name.toLocaleLowerCase()));
+ spanishConfiguredLeagues.forEach(league=>league.groups.forEach(group=>{
+  const name=league.name+' · '+group;
+  if(!spanishNames.has(name.toLocaleLowerCase()))spain.push({name,source:'MATCHDAY'});
+ }));
+ if(spain.length){byCountry.delete('España');byCountry.set('España',spain);}
+ return [...byCountry.entries()].map(([country,leagues])=>({country,leagues:leagues.sort((a,b)=>a.name.localeCompare(b.name,'es'))})).sort((a,b)=>a.country.localeCompare(b.country,'es'));
+}
+function renderLeagueCatalog(){
+ leagueCatalogCountries=getLeagueCatalogData();
+ const total=leagueCatalogCountries.reduce((n,c)=>n+c.leagues.length,0);
+ const stats=$('leagueCatalogStats');
+ if(stats)stats.innerHTML=[[''+leagueCatalogCountries.length,'PAÍSES'],[''+total,'COMPETICIONES'],['25','GRUPOS ESPAÑOLES'],['TheSportsDB','FUENTE INTERNACIONAL']].map(x=>'<div class="stat-tile"><strong>'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span></div>').join('');
+ const host=$('leagueCatalogCountries');if(!host)return;
+ const q=String($('leagueCatalogSearch')?.value||'').trim().toLocaleLowerCase();
+ const filtered=leagueCatalogCountries.filter(c=>!q||c.country.toLocaleLowerCase().includes(q)||c.leagues.some(l=>l.name.toLocaleLowerCase().includes(q)));
+ host.innerHTML=filtered.length?filtered.map(c=>'<button type="button" class="secondary league-country-card" data-country="'+esc(c.country)+'" onclick="openLeagueCatalogCountry(this.dataset.country)"><span class="league-country-name">🌍 '+esc(c.country)+'</span><span class="meta">'+c.leagues.length+' competiciones</span><span class="league-country-arrow">Ver ligas →</span></button>').join(''):'<div class="empty">No se han encontrado países o competiciones con esa búsqueda.</div>';
+ if(leagueCatalogSelected)renderLeagueCatalogCountry(leagueCatalogSelected);
+}
+function filterLeagueCatalog(){renderLeagueCatalog();if(leagueCatalogSelected)showLeagueCatalogCountries();}
+function openLeagueCatalogCountry(country){
+ leagueCatalogSelected=country;
+ $('leagueCatalogCountries').hidden=true;
+ $('leagueCatalogCountryView').hidden=false;
+ renderLeagueCatalogCountry(country);
+}
+function showLeagueCatalogCountries(){
+ leagueCatalogSelected='';
+ $('leagueCatalogCountryView').hidden=true;
+ $('leagueCatalogCountries').hidden=false;
+ renderLeagueCatalog();
+}
+function renderLeagueCatalogCountry(country){
+ const item=leagueCatalogCountries.find(c=>c.country===country);if(!item)return;
+ $('leagueCatalogCountryTitle').textContent='🌍 '+item.country+' · '+item.leagues.length+' competiciones';
+ $('leagueCatalogLeagues').innerHTML=item.leagues.map(l=>'<article class="league-catalog-league"><b>🏆 '+esc(l.name)+'</b><span class="badge">'+(l.source==='MATCHDAY'?'Grupo configurado':'En TheSportsDB')+'</span></article>').join('')||'<div class="empty">No hay competiciones registradas para este país.</div>';
+}
 function openRouteModal(id){const modal=$(id);if(!modal)return;modal.classList.add('open');history.pushState({matchday:true,type:'modal',modal:id,page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 function handleMatchdayPopState(event){const state=event.state;if(state&&state.matchday){if(state.type==='modal'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}if(state.type==='page'&&state.page){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page);return}if(state.type==='root'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page||'home');return}}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 if(!history.state||!history.state.matchday)history.replaceState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
