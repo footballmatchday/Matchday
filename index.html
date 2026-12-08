@@ -1293,6 +1293,25 @@ html[data-theme] .calendar-selected-day{color:var(--read-ink,var(--text))!import
 .premium-report-empty{padding:18px;border:1px dashed #52736d;border-radius:12px;color:#c3d2df}
 .premium-report-empty p{font-size:13px;line-height:1.55}
 @media(max-width:700px){.premium-report-preview{padding:13px}.premium-report-grid{grid-template-columns:1fr}.premium-report-metrics strong{font-size:18px}.premium-report-month{grid-template-columns:68px minmax(0,1fr) 22px}}
+
+/* MATCHDAY — separación clara entre Gratis y Premium */
+.explore-feature-premium{border-color:#9c804e!important;background:linear-gradient(120deg,#1d2b35,#182235)!important}
+.explore-premium-tag{display:inline-block;margin-left:6px;padding:3px 6px;border:1px solid #9c804e;border-radius:20px;color:#e3c47e;font-size:8px;letter-spacing:.7px;vertical-align:middle}
+.premium-plan-comparison{margin-top:30px;padding:20px;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(145deg,#132338,#0b1725)}
+.premium-plan-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.premium-plan-column{min-width:0;padding:17px;border:1px solid var(--stroke);border-radius:14px;background:#ffffff06}
+.premium-plan-paid{border-color:#9c804e;background:linear-gradient(145deg,#302b20aa,#ffffff05)}
+.premium-plan-column-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.premium-plan-symbol{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:#183c34;color:#85e6bb;font-size:20px;font-weight:900}
+.premium-plan-paid .premium-plan-symbol{background:#443923;color:#e3c47e}
+.premium-plan-column h3{margin:0 0 3px;font-size:17px}.premium-plan-column-head div>span{font-size:11px;color:var(--muted)}
+.premium-plan-column ul{display:grid;gap:9px;margin:14px 0;padding-left:19px;color:var(--txt);font-size:12px;line-height:1.45}
+.premium-plan-column li::marker{color:var(--green)}.premium-plan-paid li::marker{color:#e3c47e}
+.premium-plan-access{display:inline-block;margin-top:3px;padding:6px 9px;border-radius:20px;background:#163b35;color:#8ce5bd;font-size:9px;font-weight:900;letter-spacing:.8px}
+.premium-plan-paid .premium-plan-access{background:#443923;color:#e3c47e}
+.premium-preview-notice{margin-top:13px;padding:12px 14px;border:1px solid #52677d;border-radius:11px;background:#ffffff08;color:var(--muted);font-size:12px;line-height:1.55}
+.premium-preview-notice strong{color:var(--txt)}.premium-data-promise{margin:10px 2px 0;color:var(--muted);font-size:11px;line-height:1.55}
+@media(max-width:650px){.premium-plan-comparison{padding:13px}.premium-plan-columns{grid-template-columns:1fr}}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -3281,7 +3300,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
   <button class="explore-feature" onclick="showPage('passport')"><span class="explore-feature-icon">◎</span><span><b>Pasaporte futbolero</b><small>Ciudades, países e insignias</small></span><i>↗</i></button>
   <button class="explore-feature" onclick="showPage('teamSearch')"><span class="explore-feature-icon">⌕</span><span><b>Buscar partidos</b><small>Consulta el historial de otros equipos</small></span><i>↗</i></button>
   <button class="explore-feature" onclick="showPage('more')"><span class="explore-feature-icon">⚙</span><span><b>Herramientas</b><small>Instalación y copias de seguridad</small></span><i>↗</i></button>
-  <button class="explore-feature" onclick="showPage('premium')"><span class="explore-feature-icon">✦</span><span><b>MATCHDAY PREMIUM</b><small>Estadísticas avanzadas, álbumes e informes de temporada</small></span><i>↗</i></button>
+  <button class="explore-feature explore-feature-premium" onclick="showPage('premium')"><span class="explore-feature-icon">✦</span><span><b>MATCHDAY PREMIUM <small class="explore-premium-tag">EXCLUSIVO</small></b><small>Estadísticas avanzadas, álbumes, informes y mapa avanzado</small></span><i>↗</i></button>
  </div>
  <div class="section-head"><div><h2>Mis retos futboleros</h2><p class="muted">Objetivos que avanzan automáticamente con tus experiencias guardadas.</p></div><span class="section-note">Tu progreso personal</span></div>
  <div id="personalChallenges" class="personal-challenges" aria-live="polite"></div>
@@ -3302,12 +3321,44 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
   </div>
   <div class="premium-section-heading"><div><span class="eyebrow">VENTAJAS EXCLUSIVAS</span><h2>Tu historia, todavía más completa</h2></div><p class="muted">Estas son las funciones que estamos preparando para Premium.</p></div>
   <div class="premium-feature-grid">
-   <article class="premium-feature-card"><span class="premium-feature-icon">▥</span><div><h3>Estadísticas avanzadas</h3><p>Récords personales, comparativas entre temporadas y análisis de tus partidos.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
+   <article class="premium-feature-card"><span class="premium-feature-icon">▥</span><div><h3>Estadísticas avanzadas</h3><p>Récords personales, comparativas entre temporadas y análisis de tus partidos.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
    <article class="premium-feature-card"><span class="premium-feature-icon">▤</span><div><h3>Álbumes por temporada</h3><p>Organiza tus partidos, fotografías y recuerdos en colecciones especiales.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
    <article class="premium-feature-card"><span class="premium-feature-icon">✧</span><div><h3>Personalización exclusiva</h3><p>Más opciones visuales para que MATCHDAY tenga tu propio estilo.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
    <article class="premium-feature-card"><span class="premium-feature-icon">⌖</span><div><h3>Mapa avanzado de estadios</h3><p>Explora tus visitas y descubre de un vistazo tu recorrido futbolero.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
    <article class="premium-feature-card"><span class="premium-feature-icon">▧</span><div><h3>Informes de temporada</h3><p>Resúmenes visuales con tus partidos, estadios y experiencias del año.</p><span class="premium-coming">EN PREPARACIÓN</span></div></article>
   </div>
+  <section class="premium-plan-comparison" aria-labelledby="premiumPlanComparisonTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">DOS FORMAS DE VIVIR MATCHDAY</span><h2 id="premiumPlanComparisonTitle">Elige tu experiencia</h2></div><p class="muted">Lo esencial siempre será gratuito. Premium añade herramientas para profundizar en tu historia futbolera.</p></div>
+   <div class="premium-plan-columns">
+    <article class="premium-plan-column premium-plan-free">
+     <div class="premium-plan-column-head"><span class="premium-plan-symbol">✓</span><div><h3>MATCHDAY Gratis</h3><span>Todo lo esencial para guardar tu historia.</span></div></div>
+     <ul>
+      <li>Registrar partidos y consultar la agenda.</li>
+      <li>Consultar tu colección básica.</li>
+      <li>Guardar fotos, entradas y recuerdos.</li>
+      <li>Buscar equipos y competiciones.</li>
+      <li>Consultar fichas básicas de estadios.</li>
+      <li>Copias de seguridad y recuperación.</li>
+      <li>Ajustes básicos de la aplicación.</li>
+     </ul>
+     <span class="premium-plan-access">SIEMPRE GRATIS</span>
+    </article>
+    <article class="premium-plan-column premium-plan-paid">
+     <div class="premium-plan-column-head"><span class="premium-plan-symbol">✦</span><div><h3>MATCHDAY Premium</h3><span>Más profundidad para cada experiencia.</span></div></div>
+     <ul>
+      <li>Estadísticas avanzadas y récords personales.</li>
+      <li>Álbumes completos organizados por temporada.</li>
+      <li>Informes detallados de cada temporada.</li>
+      <li>Mapa interactivo avanzado de estadios y visitas.</li>
+      <li>Temas y opciones de personalización exclusivos.</li>
+      <li>Experiencia sin anuncios cuando se incorporen.</li>
+     </ul>
+     <span class="premium-plan-access">VENTAJAS EXCLUSIVAS</span>
+    </article>
+   </div>
+   <div class="premium-preview-notice"><strong>Acceso de pruebas abierto:</strong> las funciones Premium siguen disponibles temporalmente mientras desarrollamos MATCHDAY. Todavía no hay suscripciones, cobros ni bloqueos activos.</div>
+   <p class="premium-data-promise">Tus partidos, fotos, entradas y recuerdos guardados seguirán siendo tuyos y permanecerán accesibles aunque algún día dejes de tener Premium.</p>
+  </section>
   <section class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">TU RECORRIDO FUTBOLERO</span><h2 id="premiumGroundhopperTitle">Mapa avanzado de estadios</h2></div><p class="muted">Todos los campos que has visitado, reunidos en un mapa interactivo.</p></div>
    <div id="premiumGroundMetrics" class="premium-ground-metrics"></div>
@@ -3331,7 +3382,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
    <article class="premium-price-card premium-price-featured"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span></article>
   </div>
-  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>Estamos construyendo MATCHDAY PREMIUM.</strong> Estos precios y funciones son una propuesta; todavía no hay suscripciones, compras ni cobros activos. MATCHDAY seguirá ofreciendo gratuitamente sus funciones esenciales.</p></div>
+  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay suscripciones, compras ni cobros activos. Las funciones esenciales seguirán siendo gratuitas y las ventajas Premium se activarán cuando exista un sistema de suscripción y verificación seguro.</p></div>
   <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
  </div>
 </section>
