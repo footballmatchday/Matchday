@@ -416,7 +416,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
   <div class="toolbar"><button class="secondary" type="button" onclick="showLeagueCatalogCountries()">← Todos los países</button><span class="eyebrow" id="leagueCatalogCountryTitle"></span></div>
   <div id="leagueCatalogLeagues" class="league-catalog-grid"></div>
  </div>
- <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba las ligas de fútbol país por país y oculta los países sin competiciones disponibles. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación configurados en el buscador.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
+ <div class="card" style="margin-top:16px"><h2>Sobre este catálogo</h2><p class="muted">MATCHDAY comprueba los países de todo el mundo, no solo España, y muestra aquellos con ligas disponibles. La primera comprobación puede tardar varios minutos; los resultados se guardan en este dispositivo durante 7 días. En España también se muestran los 25 grupos de Primera, Segunda y Tercera Federación configurados en el buscador.</p><div class="toolbar"><button onclick="showPage('teamSearch')">Ir a Buscar partidos →</button></div></div>
 </section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
 <button class="secondary" onclick="showPage('teamSearch')">🔎 Buscar partidos <span class="meta">Historial de cualquier equipo</span></button>
@@ -786,8 +786,11 @@ async function loadLeagueCatalog(force=false){
     available.push(displayCountry);
    }
    checked++;
+   if(i%5===4||i===countries.length-1){
+    leagueCatalogCountries=[...new Set(available)].sort((a,b)=>a.localeCompare(b,'es'));
+    renderLeagueCatalog();
+   }
    if(status)status.textContent='Revisando el catálogo mundial… '+checked+' de '+countries.length+' países. '+available.length+' con ligas encontradas.';
-   if(i%5===4)renderLeagueCatalog();
   }
   leagueCatalogCountries=[...new Set(available)].sort((a,b)=>a.localeCompare(b,'es'));
   leagueCatalogLoaded=failed.length===0;
