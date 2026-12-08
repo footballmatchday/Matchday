@@ -348,6 +348,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
   <div class="eyebrow">HISTORIAL DEL EQUIPO</div><h2 id="teamHistoryTitle">Últimos encuentros</h2>
   <div id="teamHistoryResults" class="team-history-results"></div>
  </div>
+ <div class="team-history-search" id="teamHistorySources"><div class="eyebrow">MÁS FUENTES PARA COMPROBAR</div><p class="muted">Si no aparecen suficientes resultados, busca también el equipo en otras bases de datos y en la federación. Estas búsquedas se abren en una pestaña aparte.</p><div id="teamHistorySourceLinks" class="toolbar"></div></div>
  <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
 </section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
@@ -667,6 +668,7 @@ async function searchTeamHistory(){
  const query=$('teamHistoryQuery').value.trim(),status=$('teamHistoryStatus'),button=$('teamHistorySearchBtn');
  if(query.length<2){status.textContent='Escribe al menos dos letras del equipo.';$('teamHistoryQuery').focus();return;}
  status.textContent='Buscando equipos…';button.disabled=true;button.textContent='Buscando…';
+ renderTeamHistorySources();
  $('teamHistoryTeams').innerHTML='';$('teamHistorySelected').hidden=true;teamHistoryTeams=[];teamHistoryEvents=[];selectedHistoryTeam=null;
  const encoded=encodeURIComponent(query.toLowerCase().trim().replace(/\s+/g,'_'));
  try{
@@ -696,6 +698,19 @@ async function searchTeamHistory(){
  }catch(error){status.textContent='No se pudo consultar la base de datos ahora. Comprueba tu conexión e inténtalo de nuevo.';}
  finally{button.disabled=false;button.textContent='Buscar equipo';}
 }
+function renderTeamHistorySources(){
+ const query=$('teamHistoryQuery')?.value.trim()||selectedHistoryTeam?.name||'';
+ const host=$('teamHistorySourceLinks');if(!host)return;
+ if(!query){host.innerHTML='<span class="muted">Escribe un equipo para preparar las búsquedas complementarias.</span>';return;}
+ const q='"'+query+'"';
+ const sources=[
+  ['WanaFutbol · regional y base','site:wanafutbol.com/equipo '+q],
+  ['Futbuteo · fútbol territorial','site:futbuteo.com '+q],
+  ['Federación Cántabra · oficial','site:rfcf.es '+q+' resultados partidos'],
+  ['Búsqueda general','fútbol '+q+' últimos resultados partidos']
+ ];
+ host.innerHTML=sources.map(([label,term])=>'<a class="badge" style="text-decoration:none;padding:9px 12px" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(term)+'">'+label+' ↗</a>').join('');
+}
 function normalizeHistoryEvent(event){
  const home=event.strHomeTeam||event.homeTeam||event.home?.name||event.strEvent?.split(' vs ')[0]||'';
  const away=event.strAwayTeam||event.awayTeam||event.away?.name||'';
@@ -710,6 +725,7 @@ function isCompletedHistoryEvent(event){
 async function selectHistoryTeam(index){
  const raw=teamHistoryTeams[index];if(!raw)return;
  selectedHistoryTeam=normalizeTeam(raw);
+ renderTeamHistorySources();
  $('teamHistorySelected').hidden=false;$('teamHistoryTitle').textContent=selectedHistoryTeam.name+' · últimos encuentros';
  $('teamHistoryResults').innerHTML='<div class="empty">Cargando resultados…</div>';
  try{
