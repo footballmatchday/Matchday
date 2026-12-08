@@ -1146,23 +1146,25 @@ function openMatchDetails(id){
 }
 function loadMatchDetailsAgain(){if(activeDetailsMatchId)loadMatchDetails(activeDetailsMatchId,true)}
 function normalizeMatchTeamKey(value){
- let key=String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()
+ let key=String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
   .replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim()
-  .replace(/\\b(football club|soccer club|club de futbol|club de football|fc|cf|sc|ac|afc|rc|cd|ud|sd|real|de|the)\\b/g," ")
-  .replace(/\\s+/g," ").trim();
+  .replace(/\b(football club|soccer club|club de futbol|club de football|fc|cf|sc|ac|afc|rc|cd|ud|sd|real|de|the)\b/g," ")
+  .replace(/\s+/g," ").trim();
  const aliases={
-  "barca":"barcelona","barcelona":"barcelona",
-  "atleti":"atletico madrid","atletico":"atletico madrid",
-  "man utd":"manchester united","man united":"manchester united",
-  "man city":"manchester city",
-  "spurs":"tottenham hotspur",
-  "psg":"paris saint germain",
-  "inter":"inter milan",
-  "juve":"juventus",
-  "bayern munchen":"bayern munich",
-  "sporting cp":"sporting lisbon"
+  "barca":"barcelona","atleti":"atletico madrid","atletico":"atletico madrid",
+  "man utd":"manchester united","man united":"manchester united","man city":"manchester city",
+  "spurs":"tottenham hotspur","psg":"paris saint germain","inter":"inter milan",
+  "juve":"juventus","bayern munchen":"bayern munich","sporting cp":"sporting lisbon"
  };
  return aliases[key]||key;
+}
+function teamNamesMatch(saved,provider){
+ if(!saved||!provider)return false;
+ if(saved===provider)return true;
+ // Los nombres cortos guardados (p. ej. "Gimnástica") pueden omitir la ciudad
+ // que sí aparece en el proveedor ("Gimnástica Torrelavega").
+ return saved.length>=5&&(provider.startsWith(saved+" ")||provider.endsWith(" "+saved))
+  ||provider.length>=5&&(saved.startsWith(provider+" ")||saved.endsWith(" "+provider));
 }
 function matchDateDistanceDays(a,b){
  if(!a||!b)return 0;
@@ -1174,7 +1176,7 @@ function eventMatchesSavedMatch(event,m){
  const home=normalizeMatchTeamKey(event.strHomeTeam||event.homeTeam||"");
  const away=normalizeMatchTeamKey(event.strAwayTeam||event.awayTeam||"");
  const savedHome=normalizeMatchTeamKey(m.homeTeam),savedAway=normalizeMatchTeamKey(m.awayTeam);
- if(!home||!away||!savedHome||!savedAway||home!==savedHome||away!==savedAway)return false;
+ if(!teamNamesMatch(savedHome,home)||!teamNamesMatch(savedAway,away))return false;
  const eventDate=event.dateEvent||event.date||"";
  if(m.date&&eventDate&&matchDateDistanceDays(eventDate,m.date)>1)return false;
  return true;
