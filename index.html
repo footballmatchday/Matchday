@@ -725,6 +725,31 @@ hr,.divider{border-color:var(--stroke)}
 
 
 
+<style>
+/* Preferencias personales de MATCHDAY */
+html[data-theme="light"]{--bg:#edf2f5;--panel:#fff;--panel2:#e5edf1;--line:#cbd7df;--txt:#172536;--muted:#607184;--green:#16845c;--blue:#2876bb;--red:#c74756;color-scheme:light}
+html[data-theme="light"] body{background:#edf2f5;color:var(--txt)}
+html[data-theme="light"] header,html[data-theme="light"] nav{background:#f7fafcf2;border-color:var(--line)}
+html[data-theme="light"] .card,html[data-theme="light"] .stadium,html[data-theme="light"] .plan-group,html[data-theme="light"] .plan-card,html[data-theme="light"] .memory-note,html[data-theme="light"] .match,html[data-theme="light"] .match-tools,html[data-theme="light"] .stadium-panel{background:#fff}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#f7fafc;color:#172536}
+html[data-theme="light"] nav button.active{background:#d9f0e5;color:#126b4a;border-color:#a9d8c2}
+html[data-theme="matte"]{--bg:#101713;--panel:#1b2520;--panel2:#26332c;--line:#34443a;--txt:#e8eee8;--muted:#a0afa3;--green:#8eb59a;--blue:#8daeb0;--red:#d58b8b}
+html[data-theme="matte"] body{background:#101713}
+html[data-theme="matte"] .card,html[data-theme="matte"] .stadium,html[data-theme="matte"] .plan-group,html[data-theme="matte"] .plan-card,html[data-theme="matte"] .memory-note{background:#1b2520}
+html[data-theme="pitch"]{--bg:#0b1c16;--panel:#142b20;--panel2:#1d392b;--line:#31523e;--txt:#edf5ed;--muted:#a2b9a7;--green:#9bc77a;--blue:#91b9a2;--red:#d78383}
+html[data-theme="pitch"] body{background:#0b1c16}
+html[data-density="compact"] main{padding-top:14px}
+html[data-density="compact"] .card,html[data-density="compact"] .stadium,html[data-density="compact"] .plan-group{padding:11px}
+html[data-density="compact"] .grid,html[data-density="compact"] .home-metrics{gap:8px;margin:12px 0}
+html[data-density="compact"] .section-head{margin:15px 0 9px}
+html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *:before,html[data-reduced-motion="true"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.settings-card h2{margin:7px 0}.settings-card>p{font-size:13px;line-height:1.55}
+.settings-toggle{display:flex;align-items:center;gap:9px;margin-top:16px;color:var(--txt);font-size:13px}
+.settings-toggle input{width:auto;accent-color:var(--green)}
+.settings-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+@media(max-width:650px){.settings-grid{grid-template-columns:1fr}}
+</style>
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -1938,9 +1963,19 @@ nav button{padding:10px 8px!important}
 </section>
 <section class="page" id="more">
  <div class="page-heading"><div><div class="eyebrow">AJUSTES Y UTILIDADES</div><h1>Herramientas</h1><p class="muted">Aquí solo encontrarás utilidades de la aplicación. Tus partidos, estadios, pasaporte y colección tienen sus propias secciones en Explorar.</p></div></div>
+ <div class="settings-grid">
+  <section class="card settings-card"><div class="eyebrow">PERSONALIZACIÓN</div><h2>Aspecto de MATCHDAY</h2><p class="muted">Elige cómo quieres ver la aplicación. El cambio se guarda en este dispositivo.</p>
+   <label for="matchdayTheme">Estilo visual</label><select id="matchdayTheme" onchange="updateMatchdayPreference('theme',this.value)"><option value="dark">Oscuro clásico</option><option value="matte">Oscuro mate</option><option value="light">Claro</option><option value="pitch">Verde estadio</option></select>
+   <label for="matchdayDensity">Tamaño de la interfaz</label><select id="matchdayDensity" onchange="updateMatchdayPreference('density',this.value)"><option value="comfortable">Cómodo</option><option value="compact">Compacto</option></select>
+   <label class="settings-toggle"><input id="matchdayMotion" type="checkbox" onchange="updateMatchdayPreference('reducedMotion',this.checked)"> Reducir animaciones y movimientos</label>
+  </section>
+  <section class="card settings-card"><div class="eyebrow">IDIOMA</div><h2>Idioma de la interfaz</h2><p class="muted">Cambia el idioma de la navegación y de las herramientas. Los nombres y recuerdos que hayas escrito se mantienen tal como los guardaste.</p>
+   <label for="matchdayLanguage">Idioma</label><select id="matchdayLanguage" onchange="updateMatchdayPreference('language',this.value)"><option value="es">Español</option><option value="en">English</option></select><p class="settings-hint" id="languageStatus" role="status">Puedes cambiarlo cuando quieras.</p>
+  </section>
+ </div>
  <div class="more-grid">
-  <div class="card"><div class="explore-feature-icon">↓</div><h2>Instalar MATCHDAY</h2><p class="muted">Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación.</p><button id="installAppBtn" onclick="installMatchdayApp()">Instalar aplicación</button><p id="installAppStatus" class="muted" style="font-size:12px;margin:10px 0 0" role="status">Si tu navegador permite instalarla, aquí aparecerá la opción directa.</p></div>
-  <div class="card"><div class="explore-feature-icon">↗</div><h2>Copias de seguridad</h2><p class="muted">Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.</p><div class="toolbar"><button onclick="exportData()">Exportar copia</button><label class="btn" style="display:inline-block;vertical-align:middle;margin:0;cursor:pointer">Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div>
+  <div class="card"><div class="explore-feature-icon">↓</div><h2 id="installTitle">Instalar MATCHDAY</h2><p class="muted" id="installDescription">Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación.</p><button id="installAppBtn" onclick="installMatchdayApp()">Instalar aplicación</button><p id="installAppStatus" class="muted" style="font-size:12px;margin:10px 0 0" role="status">Si tu navegador permite instalarla, aquí aparecerá la opción directa.</p></div>
+  <div class="card"><div class="explore-feature-icon">↗</div><h2 id="backupTitle">Copias de seguridad</h2><p class="muted" id="backupDescription">Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.</p><div class="toolbar"><button id="exportBackupBtn" onclick="exportData()">Exportar copia</button><label class="btn" id="importBackupLabel" style="display:inline-block;vertical-align:middle;margin:0;cursor:pointer">Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div>
  </div>
 </section>
 </main><footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
@@ -1986,12 +2021,55 @@ let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequeste
 let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[];
 const $=id=>document.getElementById(id);
 let matchdayInstallPrompt=null;
+
+const MATCHDAY_PREFS_KEY='matchday-preferences-v1';
+const MATCHDAY_TEXTS={
+ es:{home:'⌂ Inicio',agenda:'▦ Agenda',explore:'⌖ Explorar',collection:'▧ Colección',settings:'Herramientas',settingsIntro:'Personaliza el aspecto, el idioma y el comportamiento de MATCHDAY.',appearance:'Aspecto de MATCHDAY',appearanceDesc:'Elige cómo quieres ver la aplicación. El cambio se guarda en este dispositivo.',visualStyle:'Estilo visual',dark:'Oscuro clásico',matte:'Oscuro mate',light:'Claro',pitch:'Verde estadio',interfaceSize:'Tamaño de la interfaz',comfortable:'Cómodo',compact:'Compacto',reduceMotion:'Reducir animaciones y movimientos',language:'Idioma de la interfaz',languageDesc:'Cambia el idioma de la navegación y de las herramientas. Los nombres y recuerdos que hayas escrito se mantienen tal como los guardaste.',languageStatus:'Puedes cambiarlo cuando quieras.',install:'Instalar MATCHDAY',installDesc:'Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación.',installButton:'Instalar aplicación',backup:'Copias de seguridad',backupDesc:'Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.',export:'Exportar copia',import:'Importar copia'},
+ en:{home:'⌂ Home',agenda:'▦ Schedule',explore:'⌖ Explore',collection:'▧ Collection',settings:'Tools',settingsIntro:'Personalize the appearance, language and behaviour of MATCHDAY.',appearance:'MATCHDAY appearance',appearanceDesc:'Choose how the app looks. This setting is saved on this device.',visualStyle:'Visual style',dark:'Classic dark',matte:'Matte dark',light:'Light',pitch:'Stadium green',interfaceSize:'Interface size',comfortable:'Comfortable',compact:'Compact',reduceMotion:'Reduce animations and motion',language:'Interface language',languageDesc:'Changes the navigation and tools language. Names and memories you have entered stay as saved.',languageStatus:'You can change this at any time.',install:'Install MATCHDAY',installDesc:'Add MATCHDAY to your home screen and use it like an app.',installButton:'Install app',backup:'Backups',backupDesc:'Save a copy of your data or restore an earlier backup on this device.',export:'Export backup',import:'Import backup'}
+};
+function readMatchdayPreferences(){try{return JSON.parse(localStorage.getItem(MATCHDAY_PREFS_KEY)||'{}')}catch(e){return {}}}
+function applyMatchdayPreferences(){
+ const p=readMatchdayPreferences(),theme=['dark','matte','light','pitch'].includes(p.theme)?p.theme:'matte',density=p.density==='compact'?'compact':'comfortable',lang=p.language==='en'?'en':'es';
+ document.documentElement.dataset.theme=theme==='dark'?'dark':theme;
+ document.documentElement.dataset.density=density;
+ document.documentElement.dataset.reducedMotion=p.reducedMotion?'true':'false';
+ document.documentElement.lang=lang;
+ const t=MATCHDAY_TEXTS[lang],nav=document.querySelectorAll('#nav button');
+ ['home','agenda','explore','collection'].forEach((key,i)=>{if(nav[i])nav[i].textContent=t[key]});
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ put('installTitle',t.install);put('installDescription',t.installDesc);put('backupTitle',t.backup);put('backupDescription',t.backupDesc);put('exportBackupBtn',t.export);
+ const importLabel=$('importBackupLabel');if(importLabel&&importLabel.firstChild)importLabel.firstChild.textContent=t.import;
+ put('languageStatus',t.languageStatus);
+ const pageTitle=$('more')?.querySelector('.page-heading h1');if(pageTitle)pageTitle.textContent=t.settings;
+ const pageIntro=$('more')?.querySelector('.page-heading p');if(pageIntro)pageIntro.textContent=t.settingsIntro;
+ const labels=$('more')?.querySelectorAll('.settings-card');if(labels&&labels.length===2){
+  labels[0].querySelector('.eyebrow').textContent=lang==='en'?'PERSONALIZATION':'PERSONALIZACIÓN';
+  labels[0].querySelector('h2').textContent=t.appearance;labels[0].querySelector('p').textContent=t.appearanceDesc;
+  labels[0].querySelector('label[for="matchdayTheme"]').textContent=t.visualStyle;
+  labels[0].querySelector('label[for="matchdayDensity"]').textContent=t.interfaceSize;
+  labels[0].querySelector('.settings-toggle').lastChild.textContent=' '+t.reduceMotion;
+  labels[1].querySelector('.eyebrow').textContent=lang==='en'?'LANGUAGE':'IDIOMA';
+  labels[1].querySelector('h2').textContent=t.language;labels[1].querySelector('p').textContent=t.languageDesc;
+ }
+ const theme=$('matchdayTheme'),size=$('matchdayDensity'),motion=$('matchdayMotion'),language=$('matchdayLanguage');
+ if(theme)theme.value=theme==='dark'&&p.theme==null?'matte':(p.theme||'matte');
+ if(size)size.value=density;if(motion)motion.checked=!!p.reducedMotion;if(language)language.value=lang;
+ if(theme){const opts=theme.options;[t.dark,t.matte,t.light,t.pitch].forEach((v,i)=>opts[i].textContent=v)}
+ if(size){size.options[0].textContent=t.comfortable;size.options[1].textContent=t.compact}
+ const installBtn=$('installAppBtn');if(installBtn&&!matchdayIsInstalled())installBtn.textContent=t.installButton;
+}
+function updateMatchdayPreference(key,value){
+ const p=readMatchdayPreferences();p[key]=value;
+ try{localStorage.setItem(MATCHDAY_PREFS_KEY,JSON.stringify(p))}catch(e){}
+ applyMatchdayPreferences();
+}
+
 function matchdayIsInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 function refreshInstallUI(){const btn=$('installAppBtn'),status=$('installAppStatus');if(!btn||!status)return;if(matchdayIsInstalled()){btn.disabled=true;btn.textContent='MATCHDAY ya está instalada';status.textContent='Puedes abrir MATCHDAY desde el icono de tu pantalla de inicio.';return;}btn.disabled=false;btn.textContent=matchdayInstallPrompt?'↓ Instalar aplicación':'Cómo instalar MATCHDAY';status.textContent=matchdayInstallPrompt?'Pulsa el botón para instalar la aplicación.':'Pulsa «Cómo instalar MATCHDAY» para ver los pasos en tu navegador.'}
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();matchdayInstallPrompt=event;refreshInstallUI()});
 window.addEventListener('appinstalled',()=>{matchdayInstallPrompt=null;refreshInstallUI()});
 async function installMatchdayApp(){if(matchdayIsInstalled()){refreshInstallUI();return;}if(!matchdayInstallPrompt){alert('Para instalar MATCHDAY en este móvil:\n\n1. Abre el menú ⋮ de Chrome.\n2. Pulsa «Instalar aplicación» o «Añadir a pantalla de inicio».\n3. Confirma la instalación.\n\nChrome no permite que una página abra ese aviso automáticamente cuando no ofrece la instalación directa.');return;}const promptEvent=matchdayInstallPrompt;matchdayInstallPrompt=null;await promptEvent.prompt();const choice=await promptEvent.userChoice;const status=$('installAppStatus');if(status)status.textContent=choice&&choice.outcome==='accepted'?'Instalación aceptada. MATCHDAY aparecerá entre tus aplicaciones.':'Puedes instalar MATCHDAY más tarde desde este mismo apartado.';refreshInstallUI()}
-window.addEventListener('load',refreshInstallUI);
+window.addEventListener('load',()=>{refreshInstallUI();applyMatchdayPreferences();});
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)data=JSON.parse(raw);else{for(const k of ['matchday_collection_v7','matchday_collection_v6','matchday_collection_v5','matchday_collection_v4','matchday_collection_v3']){const old=localStorage.getItem(k);if(old){let x=JSON.parse(old);data.matches=Array.isArray(x)?x:(x.matches||x.partidos||[]);break}}}}catch(e){data={matches:[],plans:[]}}if(!Array.isArray(data.matches))data.matches=[];if(!Array.isArray(data.plans))data.plans=[]}
 let matchReminderTimer=null;
 function refreshPlanNotificationUI(){
@@ -2193,7 +2271,7 @@ supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(sessionData.session?.user)activateSession(sessionData.session.user);
  else showAuth();
 });
-function renderPage(name){if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(name){if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
