@@ -4480,24 +4480,36 @@ function renderMonthCalendar(){
 }
 const planCrestHydrationAttempted=new Set();
 function splitPlannedTeams(value){
- const parts=String(value||'').split(/\s+(?:vs?\.?|versus|contra)\s+/i).map(x=>x.trim()).filter(Boolean);
+ const parts=String(value||'').trim().split(/\\s+(?:vs?\\.?|versus|contra|v)\\s+|\\s+[-–—]\\s+|\\s+@\\s+/i).map(x=>x.trim()).filter(Boolean);
  return parts.length===2?parts:['',''];
+}
+function findSavedTeamCrest(teamName){
+ const target=normalizeTeamSearchText(teamName);
+ if(!target)return '';
+ for(const m of (data.matches||[])){
+  if(normalizeTeamSearchText(m.homeTeam)===target&&m.homeCrest)return m.homeCrest;
+  if(normalizeTeamSearchText(m.awayTeam)===target&&m.awayCrest)return m.awayCrest;
+ }
+ return '';
 }
 async function hydratePlannedMatchCrests(){
  const targets=(data.plans||[]).filter(p=>p&&p.date&&(!p.calendarHomeCrest||!p.calendarAwayCrest)&&!planCrestHydrationAttempted.has(String(p.id)));
- targets.forEach(p=>planCrestHydrationAttempted.add(String(p.id)));
  let changed=false;
  for(const p of targets){
   const [home,away]=splitPlannedTeams(p.teams);
   if(!home||!away)continue;
-  p.calendarHomeTeam=home;p.calendarAwayTeam=away;
-  const [homeCrest,awayCrest]=await Promise.all([
-   p.calendarHomeCrest?Promise.resolve(p.calendarHomeCrest):lookupHistoryTeamCrest(home,'',''),
-   p.calendarAwayCrest?Promise.resolve(p.calendarAwayCrest):lookupHistoryTeamCrest(away,'','')
+  if(p.calendarHomeTeam!==home||p.calendarAwayTeam!==away){p.calendarHomeTeam=home;p.calendarAwayTeam=away;changed=true;}
+  let homeCrest=p.calendarHomeCrest||findSavedTeamCrest(home);
+  let awayCrest=p.calendarAwayCrest||findSavedTeamCrest(away);
+  const results=await Promise.all([
+   homeCrest?Promise.resolve(homeCrest):lookupHistoryTeamCrest(home,'',''),
+   awayCrest?Promise.resolve(awayCrest):lookupHistoryTeamCrest(away,'','')
   ]);
-  if(homeCrest){p.calendarHomeCrest=homeCrest;changed=true;}
-  if(awayCrest){p.calendarAwayCrest=awayCrest;changed=true;}
-  if(home||away)changed=true;
+  homeCrest=homeCrest||results[0]||'';
+  awayCrest=awayCrest||results[1]||'';
+  if(homeCrest&&p.calendarHomeCrest!==homeCrest){p.calendarHomeCrest=homeCrest;changed=true;}
+  if(awayCrest&&p.calendarAwayCrest!==awayCrest){p.calendarAwayCrest=awayCrest;changed=true;}
+  if(homeCrest&&awayCrest)planCrestHydrationAttempted.add(String(p.id));
  }
  if(changed){save();renderMonthCalendar();}
 }
