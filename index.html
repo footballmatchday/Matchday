@@ -3560,7 +3560,7 @@ function showPage(name){if(!document.getElementById(name))return;const current=d
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
- const menuPages=['home','calendar','explore','collection'];
+ const menuPages=['home','calendar','collection','explore'];
  const area=document;
  if(!area)return;
  let gesture=null;
