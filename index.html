@@ -3419,9 +3419,20 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  <div class="more-grid">
   <div class="card"><div class="explore-feature-icon">↓</div><h2 id="installTitle">Instalar MATCHDAY</h2><p class="muted" id="installDescription">Añade MATCHDAY a la pantalla de inicio para abrirlo como una aplicación.</p><button id="installAppBtn" onclick="installMatchdayApp()">Instalar aplicación</button><p id="installAppStatus" class="muted" style="font-size:12px;margin:10px 0 0" role="status">Si tu navegador permite instalarla, aquí aparecerá la opción directa.</p></div>
   <div class="card"><div class="explore-feature-icon">↗</div><h2 id="backupTitle">Copias de seguridad</h2><p class="muted" id="backupDescription">Guarda una copia de tus datos o restaura una copia anterior en este dispositivo.</p><div class="toolbar backup-actions"><button id="exportBackupBtn" onclick="exportData()">Exportar copia</button><label class="btn backup-import-btn" id="importBackupLabel" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0;cursor:pointer">Importar copia<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div></div>
+  <div class="card"><div class="explore-feature-icon">⚠</div><h2>Eliminar mi cuenta</h2><p class="muted">Solicita la eliminación permanente de tu cuenta MATCHDAY, tus partidos, planes y archivos sincronizados. Antes puedes exportar una copia de seguridad.</p><button type="button" class="secondary" onclick="openDeleteAccountModal()">Solicitar eliminación</button><p class="settings-hint">Esta acción es irreversible. Las copias JSON descargadas y los datos guardados fuera de MATCHDAY no se eliminan.</p></div>
 </div>
 </section>
-</main><footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
+</main>
+<div class="modal" id="deleteAccountModal"><div class="modalbox"><div class="modalhead"><h2>Eliminar cuenta MATCHDAY</h2><button class="close" type="button" onclick="closeModal('deleteAccountModal')">×</button></div>
+<p>Se eliminarán tu cuenta, tus partidos, tus planes y los archivos privados sincronizados. Esta acción no se puede deshacer.</p>
+<p class="muted">Las copias de seguridad JSON que hayas descargado seguirán en el dispositivo o lugar donde las guardaste. Exporta tus datos antes si quieres conservarlos.</p>
+<form id="deleteAccountForm">
+<label for="deleteAccountPassword">Confirma tu contraseña actual</label><input id="deleteAccountPassword" type="password" autocomplete="current-password" required>
+<label for="deleteAccountPhrase">Escribe ELIMINAR para confirmar</label><input id="deleteAccountPhrase" type="text" autocomplete="off" required>
+<div class="toolbar"><button type="submit" id="deleteAccountSubmit" style="background:#b42318">Eliminar definitivamente</button><button type="button" class="secondary" onclick="closeModal('deleteAccountModal')">Cancelar</button></div>
+<div id="deleteAccountStatus" class="meta" role="status"></div>
+</form></div></div>
+<footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
 <div class="modal" id="matchModal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Añadir partido</h2><button class="close" onclick="closeModal('matchModal')">×</button></div>
 <div class="match-search-panel">
  <div class="eyebrow">PARTIDOS INTELIGENTES · BÚSQUEDA MUNDIAL</div>
@@ -3460,7 +3471,7 @@ const LEGACY_KEY='matchday_collection_v8';
 const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null;
+let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null,accountDeletionInProgress=false;
 let localCacheAvailable=true;
 let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[], premiumMap=null, premiumMapMarkers=[];
 const $=id=>document.getElementById(id);
@@ -3748,6 +3759,47 @@ async function logout(){
  try{await supabaseClient.auth.signOut();}catch(e){console.error(e);}
  data={matches:[],plans:[],favoriteTeam:''};showAuth('Has cerrado sesión.');
 }
+function openDeleteAccountModal(){
+ if(!currentUser){alert('Inicia sesión para gestionar tu cuenta.');return;}
+ $('deleteAccountPassword').value='';$('deleteAccountPhrase').value='';$('deleteAccountStatus').textContent='';
+ $('deleteAccountSubmit').disabled=false;$('deleteAccountSubmit').textContent='Eliminar definitivamente';
+ openRouteModal('deleteAccountModal');
+}
+$('deleteAccountForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!currentUser){$('deleteAccountStatus').textContent='No hay una sesión activa.';return;}
+ const password=$('deleteAccountPassword').value;
+ const phrase=$('deleteAccountPhrase').value.trim();
+ if(phrase!=='ELIMINAR'){$('deleteAccountStatus').textContent='Escribe exactamente ELIMINAR para confirmar.';return;}
+ if(!password){$('deleteAccountStatus').textContent='Introduce tu contraseña actual.';return;}
+ accountDeletionInProgress=true;
+ const button=$('deleteAccountSubmit');button.disabled=true;button.textContent='Verificando cuenta…';
+ $('deleteAccountStatus').textContent='Confirmando tu identidad y preparando el borrado seguro…';
+ try{
+  const email=currentUser.email;
+  const {error:reauthError}=await supabaseClient.auth.signInWithPassword({email,password});
+  $('deleteAccountPassword').value='';
+  if(reauthError)throw new Error('No se pudo verificar la contraseña. Comprueba los datos e inténtalo de nuevo.');
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError||!sessionData.session)throw new Error('No se pudo verificar la sesión. Vuelve a iniciar sesión.');
+  button.textContent='Eliminando archivos y cuenta…';
+  const {data:result,error}=await supabaseClient.functions.invoke('delete-account',{body:{confirmation:'ELIMINAR'}});
+  if(error)throw error;
+  if(!result?.success)throw new Error(result?.error||'No se pudo completar la eliminación.');
+  clearTimeout(syncTimer);
+  try{localStorage.removeItem(KEY);}catch(storageError){console.warn('No se pudo limpiar la copia local de esta cuenta:',storageError);}
+  data={matches:[],plans:[],favoriteTeam:''};
+  try{await supabaseClient.auth.signOut();}catch(signOutError){console.warn('La cuenta ya se ha eliminado; no se pudo cerrar la sesión local:',signOutError);}
+  accountDeletionInProgress=false;
+  closeModal('deleteAccountModal');showAuth('Tu cuenta MATCHDAY y los datos sincronizados se han eliminado. Las copias exportadas fuera de la aplicación permanecen donde las guardaste.');
+ }catch(error){
+  accountDeletionInProgress=false;
+  console.error('Error al eliminar cuenta MATCHDAY:',error);
+  $('deleteAccountStatus').textContent=error.message||'No se pudo completar la solicitud. No cierres la página y vuelve a intentarlo.';
+  button.disabled=false;button.textContent='Eliminar definitivamente';
+ }
+});
+
 $('authForm').addEventListener('submit',async e=>{
  e.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value;
  setAuthMessage('Entrando…');
@@ -3768,7 +3820,7 @@ $('resetBtn').addEventListener('click',async()=>{
  setAuthMessage(error?'No se pudo enviar el correo: '+error.message:'Si el correo está registrado, recibirás un enlace para restablecer la contraseña.');
 });
 supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(session?.user){setTimeout(()=>activateSession(session.user),0);}
+ if(session?.user){if(!accountDeletionInProgress)setTimeout(()=>activateSession(session.user),0);}
  else if(event==='SIGNED_OUT'){data={matches:[],plans:[],favoriteTeam:''};showAuth('Has cerrado sesión.');}
 });
 window.addEventListener('online',()=>{if(currentUser&&!cloudReady)activateSession(currentUser);else if(currentUser&&cloudReady)scheduleCloudSync();});
