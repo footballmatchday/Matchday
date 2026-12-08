@@ -491,10 +491,16 @@ async function activateSession(user){
  // Si aún queda una copia antigua en la clave compartida, ofrecerla sin borrarla.
  if(!hasLocal){
   try{
-   const legacyRaw=localStorage.getItem(LEGACY_KEY);
+   let legacyRaw=localStorage.getItem(LEGACY_KEY);
+   if(!legacyRaw){
+    for(const oldKey of ['matchday_collection_v7','matchday_collection_v6','matchday_collection_v5','matchday_collection_v4','matchday_collection_v3']){
+     legacyRaw=localStorage.getItem(oldKey);if(legacyRaw)break;
+    }
+   }
    if(legacyRaw){
     const legacy=JSON.parse(legacyRaw);
-    const legacyData={matches:Array.isArray(legacy.matches)?legacy.matches:[],plans:Array.isArray(legacy.plans)?legacy.plans:[]};
+    const legacyMatches=Array.isArray(legacy)?legacy:(Array.isArray(legacy.matches)?legacy.matches:(Array.isArray(legacy.partidos)?legacy.partidos:[]));
+    const legacyData={matches:legacyMatches,plans:Array.isArray(legacy.plans)?legacy.plans:[]};
     if(legacyData.matches.length||legacyData.plans.length){
      const doImport=confirm('Hemos encontrado datos guardados anteriormente en este móvil. ¿Quieres recuperarlos en esta cuenta? La copia original no se borrará.');
      if(doImport){data=legacyData;hasLocal=true;}
@@ -710,7 +716,7 @@ async function searchTeamHistory(){
   // La API v2 requiere una clave Premium; la búsqueda gratuita debe usar v1.
   let teams=[];
   const variants=[query];
-  const clean=query.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+  const clean=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   if(clean.toLowerCase().includes('gimnast')||clean.toLowerCase().includes('torrelavega')){
    variants.push('Gimnástica de Torrelavega','Gimnastica de Torrelavega','Real Sociedad Gimnastica de Torrelavega');
   }
