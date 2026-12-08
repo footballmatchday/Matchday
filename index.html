@@ -2769,6 +2769,34 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  .calendar-circle-teams{font-size:8px}
 }
 </style>
+<style>
+/* FIX CALENDARIO MÓVIL: restaurar la cuadrícula de siete columnas.
+   #calendarMonthGrid estaba forzado a flex-col y convertía cada fecha en un círculo gigante. */
+#calendarMonthGrid{
+ display:grid!important;flex-direction:initial!important;
+ grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ grid-auto-rows:auto!important;align-content:start!important;align-items:stretch!important;
+ gap:clamp(4px,1vw,8px)!important;width:100%!important;min-width:0!important;
+}
+#calendarMonthGrid .calendar-day{
+ width:100%!important;min-width:0!important;min-height:0!important;
+ aspect-ratio:1/1!important;box-sizing:border-box!important;
+}
+@media(max-width:700px){
+ .calendar-month-view{overflow-x:hidden!important;overflow-y:visible!important}
+ .calendar-weekdays,#calendarMonthGrid{min-width:0!important;width:100%!important}
+ .calendar-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}
+ .calendar-weekdays span{min-width:0!important;text-align:center!important;font-size:clamp(8px,2.1vw,10px)!important;letter-spacing:0!important;padding:6px 0!important}
+ #calendarMonthGrid{gap:5px!important}
+ #calendarMonthGrid .calendar-day{padding:5px 2px!important;gap:2px!important;border-radius:50%!important}
+ #calendarMonthGrid .calendar-day-number{width:clamp(18px,5vw,23px)!important;height:clamp(18px,5vw,23px)!important;font-size:clamp(9px,2.7vw,12px)!important}
+ #calendarMonthGrid .calendar-circle-crests img,#calendarMonthGrid .calendar-circle-fallback{width:clamp(13px,4vw,19px)!important;height:clamp(13px,4vw,19px)!important}
+ #calendarMonthGrid .calendar-circle-teams{font-size:clamp(7px,2.1vw,9px)!important;line-height:1.05!important}
+ #calendarMonthGrid .calendar-circle-event{gap:2px!important}
+ #calendarMonthGrid .calendar-circle-plan{font-size:clamp(7px,1.9vw,9px)!important}
+ #calendarMonthGrid .calendar-circle-more{min-width:16px;height:14px;font-size:8px}
+}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
