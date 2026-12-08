@@ -416,7 +416,7 @@ const LEGACY_KEY='matchday_collection_v8';
 const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,activatingUserId=null;
+let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null;
 let data={matches:[],plans:[],favoriteTeam:''}, map=null, markers=[], passportMap=null, passportMarkers=[];
 const $=id=>document.getElementById(id);
 let matchdayInstallPrompt=null;
@@ -437,22 +437,35 @@ function scheduleCloudSync(){
  clearTimeout(syncTimer);
  syncTimer=setTimeout(()=>syncCloud().catch(e=>{console.error(e);setAuthMessage('No se pudo sincronizar. Tus cambios siguen guardados en este móvil; comprueba tu conexión.');}),900);
 }
-async function saveTable(table,payload){
- const {data:rows,error}=await supabaseClient.from(table).select('id').eq('user_id',currentUser.id).limit(1);
+async function saveTable(table,payload,userId){
+ const {data:rows,error}=await supabaseClient.from(table).select('id').eq('user_id',userId).limit(1);
  if(error)throw error;
  if(rows&&rows.length){
-  const {error:updateError}=await supabaseClient.from(table).update({data:payload}).eq('id',rows[0].id).eq('user_id',currentUser.id);
+  const {error:updateError}=await supabaseClient.from(table).update({data:payload}).eq('id',rows[0].id).eq('user_id',userId);
   if(updateError)throw updateError;
  }else{
-  const {error:insertError}=await supabaseClient.from(table).insert({user_id:currentUser.id,data:payload});
+  const {error:insertError}=await supabaseClient.from(table).insert({user_id:userId,data:payload});
   if(insertError)throw insertError;
  }
 }
 async function syncCloud(){
- if(!currentUser||!cloudReady||syncBusy)return;
+ if(!currentUser||!cloudReady)return;
+ if(syncBusy){syncRequested=true;return;}
  syncBusy=true;
- try{await Promise.all([saveTable('matches',data.matches),saveTable('plans',data.plans)]);setAuthMessage('Sincronizado en tu cuenta.');}
- finally{syncBusy=false;}
+ try{
+  do{
+   syncRequested=false;
+   const userId=currentUser.id;
+   const matches=JSON.parse(JSON.stringify(data.matches||[]));
+   const plans=JSON.parse(JSON.stringify(data.plans||[]));
+   await Promise.all([saveTable('matches',matches,userId),saveTable('plans',plans,userId)]);
+   if(currentUser?.id!==userId)break;
+  }while(syncRequested);
+  if(currentUser&&cloudReady)setAuthMessage('Sincronizado en tu cuenta.');
+ }finally{
+  syncBusy=false;
+  if(syncRequested&&currentUser&&cloudReady){syncRequested=false;scheduleCloudSync();}
+ }
 }
 function setAuthMessage(message){const el=$('authMsg');if(el)el.textContent=message;}
 function showAuth(message=''){
@@ -472,7 +485,7 @@ async function activateSession(user){
   if(cached){
    const parsed=JSON.parse(cached);
    data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[],favoriteTeam:Object.prototype.hasOwnProperty.call(parsed,'favoriteTeam')?String(parsed.favoriteTeam||''):String(user.user_metadata?.favorite_team||'')};
-   hasLocal=data.matches.length>0||data.plans.length>0;
+   hasLocal=true;
   }else data={matches:[],plans:[],favoriteTeam:String(user.user_metadata?.favorite_team||'')};
  }catch(e){console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
  // Si aún queda una copia antigua en la clave compartida, ofrecerla sin borrarla.
@@ -551,6 +564,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
  if(session?.user){setTimeout(()=>activateSession(session.user),0);}
  else if(event==='SIGNED_OUT'){data={matches:[],plans:[],favoriteTeam:''};showAuth('Has cerrado sesión.');}
 });
+window.addEventListener('online',()=>{if(currentUser&&!cloudReady)activateSession(currentUser);else if(currentUser&&cloudReady)scheduleCloudSync();});
 supabaseClient.auth.getSession().then(({data:sessionData,error})=>{
  if(error){showAuth('No se pudo comprobar la sesión. Inténtalo de nuevo.');return;}
  if(sessionData.session?.user)activateSession(sessionData.session.user);
