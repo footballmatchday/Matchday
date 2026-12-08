@@ -481,12 +481,11 @@ footer{color:#71839a;letter-spacing:.08em}
 </style>
 
 <style id="matchday-premium-section-experiences">
-.section-experience{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:132px;margin:0 0 22px;padding:22px 26px;overflow:hidden;border:1px solid #6f5939;border-radius:20px;background:linear-gradient(112deg,#17283b 0%,#111d2b 62%,#242017 100%);box-shadow:0 16px 38px #0003}
+.section-experience{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:132px;margin:0 0 22px;padding:27px 26px 20px;overflow:hidden;border:1px solid #6f5939;border-radius:20px;background:linear-gradient(112deg,#17283b 0%,#111d2b 62%,#242017 100%);box-shadow:0 16px 38px #0003}
 .section-experience:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 86% 45%,#d9ad6126,transparent 37%);pointer-events:none}
 .section-experience:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d8b36c20;border-radius:50%;right:35px;top:-30px;box-shadow:0 0 0 22px #d8b36c08,0 0 0 48px #d8b36c06}
 .section-experience>div{position:relative;z-index:1;max-width:660px}
-.experience-index{position:absolute;left:26px;top:15px;color:#c5a36d;font-size:8px;font-weight:900;letter-spacing:.18em}
-.section-experience>div{padding-top:13px}
+.experience-index{position:absolute;left:26px;top:13px;color:#c5a36d;font-size:8px;font-weight:900;letter-spacing:.18em}
 .section-experience b{display:block;color:#f2f4f7;font-size:clamp(20px,3vw,27px);letter-spacing:-.04em}
 .section-experience p{margin:7px 0 0;color:#a6b4c5;font-size:12px;line-height:1.65;max-width:580px}
 .experience-mark{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 78px;width:78px;height:78px;border:1px solid #d9b36b55;border-radius:50%;color:#e8bd70;font-size:24px;font-weight:800;letter-spacing:-.06em;background:#d9b36b0b;box-shadow:0 0 35px #d9b36b12}
@@ -496,30 +495,14 @@ footer{color:#71839a;letter-spacing:.08em}
 .passport-experience{background:linear-gradient(110deg,#1c2940,#111d2b 60%,#292116)}
 .collection-experience{background:linear-gradient(110deg,#2b2638,#111d2b 60%,#292116)}
 #matchList{display:grid;gap:12px}
-#teamRanking{padding-top:6px}
 #stadiumList{display:grid;gap:10px}
-#passportDestinations{align-items:stretch}
 #photoGallery{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:start}
-#memoryGallery{display:grid;gap:12px}
 #favoriteTeamProfile{position:relative;overflow:hidden;background:radial-gradient(ellipse at 90% 15%,#d9ad6120,transparent 36%),linear-gradient(140deg,#172a3e,#101a28);border-color:#705b3d}
-#favoriteTeamMetrics{margin:14px 0 22px}
-#favoriteTeam> .card{border-radius:18px;border-color:#30445a}
-#stadiums .stadium-layout{align-items:start}
-#stadiums .stadium-panel{min-width:0}
 #passport .destination-card{transition:transform .2s ease,border-color .2s ease}
 #passport .destination-card:hover{transform:translateY(-3px);border-color:#9c7943}
 #collection .memory-photo-card{background:#111e2c;border:1px solid #34465b}
 #collection .memory-photo-card img{aspect-ratio:4/3;object-fit:cover}
-@media(max-width:680px){
- .section-experience{min-height:118px;padding:27px 17px 17px;gap:10px;border-radius:16px;margin-bottom:17px}
- .experience-index{left:17px;top:12px;font-size:7px}
- .section-experience>div{padding-top:12px}
- .section-experience b{font-size:19px;max-width:260px}
- .section-experience p{font-size:10px;max-width:265px}
- .experience-mark{flex-basis:52px;width:52px;height:52px;font-size:18px}
- .section-experience:after{right:-55px;top:-35px}
- #photoGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-}
+@media(max-width:680px){.section-experience{min-height:118px;padding:27px 17px 17px;gap:10px;border-radius:16px;margin-bottom:17px}.experience-index{left:17px;top:12px;font-size:7px}.section-experience b{font-size:19px;max-width:260px}.section-experience p{font-size:10px;max-width:265px}.experience-mark{flex-basis:52px;width:52px;height:52px;font-size:18px}.section-experience:after{right:-55px;top:-35px}#photoGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
 </style>
 </head>
 <body>
@@ -571,9 +554,9 @@ footer{color:#71839a;letter-spacing:.08em}
  </div>
 </section>
 <section class="page" id="matches">
- <div class="page-heading"><div><div class="eyebrow">TU HISTORIAL EN DIRECTO</div><h1>Mis partidos</h1><p class="muted">Cada encuentro, resultado y recuerdo en orden. Busca y filtra tu historial sin perder de vista tus cifras.</p></div><div class="actions"><button onclick="openMatch()">＋ Añadir partido</button></div>
- <div class="section-experience match-experience"><span class="experience-index">01 / MATCH ARCHIVE</span><div><b>Tu grada, tu historia.</b><p>Cada jornada queda guardada. Encuentra partidos, revive resultados y vuelve a cada recuerdo.</p></div><span class="experience-mark">90’</span></div></div>
+ <div class="page-heading"><div><div class="eyebrow">TU HISTORIAL EN DIRECTO</div><h1>Mis partidos</h1><p class="muted">Cada encuentro, resultado y recuerdo en orden. Busca y filtra tu historial sin perder de vista tus cifras.</p></div><div class="actions"><button onclick="openMatch()">＋ Añadir partido</button></div></div>
  
+ <div class="section-experience match-experience"><span class="experience-index">01 / MATCH ARCHIVE</span><div><b>Tu grada, tu historia.</b><p>Cada jornada queda guardada. Encuentra partidos, revive resultados y vuelve a cada recuerdo.</p></div><span class="experience-mark">90’</span></div>
  <div id="matchOverview" class="stat-strip"></div>
  <div class="match-tools"><div class="toolbar"><input id="matchSearch" placeholder="Buscar equipo, estadio o ciudad…" oninput="renderMatches()"><select id="seasonFilter" onchange="renderMatches()"><option value="">Todas las temporadas</option></select><select id="resultFilter" onchange="renderMatches()"><option value="">Todos los resultados</option><option value="win">Victoria local</option><option value="draw">Empate</option><option value="loss">Derrota local</option><option value="fav">Favoritos</option></select></div><div id="matchSummary" class="section-note" style="margin-top:10px"></div></div>
  <div class="matches-layout"><div class="matches-main"><div id="matchList"></div></div><aside class="matches-aside"><div class="card"><div class="eyebrow">TUS RIVALES FRECUENTES</div><h2 style="margin-top:7px">Equipos que más has visto</h2><div id="teamRanking" class="ranking-list"></div></div></aside></div>
@@ -586,13 +569,13 @@ footer{color:#71839a;letter-spacing:.08em}
 </section>
 <section class="page" id="stadiums">
  <div class="page-heading"><div><div class="eyebrow">TU MAPA DE CAMPOS</div><h1>Estadios</h1><p class="muted">Los lugares donde has vivido el fútbol. Abre cada ficha para consultar tus partidos, valoraciones y recuerdos de ese campo.</p></div><button onclick="showPage('matches')">＋ Registrar estadio</button></div>
+ <div class="section-experience stadium-experience"><span class="experience-index">03 / GROUNDHOPPER MAP</span><div><b>El fútbol también se recorre.</b><p>Un mapa de los campos que has visitado y de las historias que ocurrieron en ellos.</p></div><span class="experience-mark">⌖</span></div>
  <div id="stadiumMetrics" class="stat-strip"></div>
- <div class="stadium-layout"><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mapa de estadios</h2><span class="section-note">Los marcadores usan las coordenadas guardadas</span></div><div id="map"></div><div class="toolbar" style="margin-bottom:0"><button class="secondary" onclick="showPage('matches')">Añadir o editar coordenadas</button></div>
- <div class="section-experience stadium-experience"><span class="experience-index">03 / GROUNDHOPPER MAP</span><div><b>El fútbol también se recorre.</b><p>Un mapa de los campos que has visitado y de las historias que ocurrieron en ellos.</p></div><span class="experience-mark">⌖</span></div></div><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mis campos</h2><span id="stadiumCountLabel" class="section-note"></span></div><div id="stadiumList" class="stadium-list"></div></div></div>
+ <div class="stadium-layout"><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mapa de estadios</h2><span class="section-note">Los marcadores usan las coordenadas guardadas</span></div><div id="map"></div><div class="toolbar" style="margin-bottom:0"><button class="secondary" onclick="showPage('matches')">Añadir o editar coordenadas</button></div></div><div class="stadium-panel"><div class="section-head" style="margin-top:0"><h2>Mis campos</h2><span id="stadiumCountLabel" class="section-note"></span></div><div id="stadiumList" class="stadium-list"></div></div></div>
 </section>
 <section class="page" id="passport">
- <div class="page-heading"><div><div class="eyebrow">KILÓMETROS DE FÚTBOL</div><h1>Pasaporte futbolero</h1><p class="muted passport-intro">Un registro de tus desplazamientos: ciudades, países y destinos que has conocido siguiendo al fútbol.</p></div>
- <div class="section-experience passport-experience"><span class="experience-index">04 / FOOTBALL JOURNEYS</span><div><b>Tu pasión no tiene fronteras.</b><p>Ciudades, países y kilómetros que forman tu propio recorrido futbolero.</p></div><span class="experience-mark">↗</span></div></div>
+ <div class="page-heading"><div><div class="eyebrow">KILÓMETROS DE FÚTBOL</div><h1>Pasaporte futbolero</h1><p class="muted passport-intro">Un registro de tus desplazamientos: ciudades, países y destinos que has conocido siguiendo al fútbol.</p></div></div>
+ <div class="section-experience passport-experience"><span class="experience-index">04 / FOOTBALL JOURNEYS</span><div><b>Tu pasión no tiene fronteras.</b><p>Ciudades, países y kilómetros que forman tu propio recorrido futbolero.</p></div><span class="experience-mark">↗</span></div>
  <div id="passportMetrics" class="stat-strip"></div>
  <div class="section-head"><h2>Mis destinos</h2><span class="section-note">Agrupados por ciudad y país</span></div><div id="passportDestinations" class="destination-grid"></div>
  <div class="section-head"><h2>Mi ruta futbolera</h2><span class="section-note">Cronología de tus viajes</span></div><div id="passportTimeline" class="passport-timeline"></div>
@@ -604,16 +587,16 @@ footer{color:#71839a;letter-spacing:.08em}
  <div class="plan-columns"><section class="plan-group"><h2>🗓️ Próximos planes</h2><div class="section-note">Partidos con fecha de hoy o futura, y planes por confirmar.</div><div id="upcomingPlanList"></div></section><section class="plan-group"><h2>✓ Ya pasaron</h2><div class="section-note">Tus planes anteriores siguen guardados aquí.</div><div id="pastPlanList"></div></section></div>
 </section>
 <section class="page" id="collection">
- <div class="page-heading"><div><div class="eyebrow">TU ARCHIVO PERSONAL</div><h1>Mi colección</h1><p class="muted">Fotos, entradas y pequeñas historias que hacen especiales tus días de fútbol. Aquí guardas recuerdos, no repites el historial de partidos.</p></div>
- <div class="section-experience collection-experience"><span class="experience-index">05 / MEMORY VAULT</span><div><b>Momentos que merecen quedarse.</b><p>Tu archivo personal de fotografías, entradas, notas y recuerdos.</p></div><span class="experience-mark">▧</span></div></div>
+ <div class="page-heading"><div><div class="eyebrow">TU ARCHIVO PERSONAL</div><h1>Mi colección</h1><p class="muted">Fotos, entradas y pequeñas historias que hacen especiales tus días de fútbol. Aquí guardas recuerdos, no repites el historial de partidos.</p></div></div>
+ <div class="section-experience collection-experience"><span class="experience-index">05 / MEMORY VAULT</span><div><b>Momentos que merecen quedarse.</b><p>Tu archivo personal de fotografías, entradas, notas y recuerdos.</p></div><span class="experience-mark">▧</span></div>
  <div id="memoryMetrics" class="memory-stats"></div>
  <div class="section-head"><h2>Galería de fotos</h2><span class="section-note">Tus imágenes guardadas en los partidos</span></div><div id="photoGallery" class="memory-photo-grid"></div>
  <div class="section-head"><h2>Notas y recuerdos</h2><span class="section-note">Entradas, compañía y comentarios</span></div><div id="memoryGallery" class="memory-list"></div>
  <div class="section-head"><h2>Logros</h2><span class="section-note">Se desbloquean con tus experiencias</span></div><div class="card"><div id="achievements"></div></div>
 </section>
 <section class="page" id="favoriteTeam">
- <div class="page-heading"><div><div class="eyebrow">TU PASIÓN, TU ESCUDO</div><h1>Mi equipo</h1><p class="muted">Un perfil dedicado a tu club favorito, separado del ranking de equipos que más has visto.</p></div>
- <div class="section-experience team-experience"><span class="experience-index">02 / CLUB IDENTITY</span><div><b>Un escudo. Mil emociones.</b><p>Tu club en el centro: sus partidos y todo lo que has vivido siguiéndolo.</p></div><span class="experience-mark">✦</span></div></div>
+ <div class="page-heading"><div><div class="eyebrow">TU PASIÓN, TU ESCUDO</div><h1>Mi equipo</h1><p class="muted">Un perfil dedicado a tu club favorito, separado del ranking de equipos que más has visto.</p></div></div>
+ <div class="section-experience team-experience"><span class="experience-index">02 / CLUB IDENTITY</span><div><b>Un escudo. Mil emociones.</b><p>Tu club en el centro: sus partidos y todo lo que has vivido siguiéndolo.</p></div><span class="experience-mark">✦</span></div>
  <div id="favoriteTeamProfile" class="team-profile"><div id="favoriteTeamPreview" class="team-identity"></div><div class="section-note">Tu club elegido</div></div>
  <div id="favoriteTeamMetrics" class="team-stats"></div>
  <div class="card" style="max-width:760px"><div class="section-head" style="margin-top:0"><h2>Tu equipo favorito</h2><span class="section-note">Puedes cambiarlo cuando quieras</span></div><div class="eyebrow">ENCUENTRA TU CLUB</div><label for="favoriteTeamSearch">Buscar equipo por nombre</label><div class="toolbar"><input id="favoriteTeamSearch" type="search" maxlength="90" placeholder="Ej. Barcelona, Gimnástica, Arsenal"><button id="favoriteTeamSearchBtn" type="button" onclick="searchFavoriteTeams()">Buscar</button></div><div id="favoriteTeamSearchStatus" class="meta" role="status">Busca tu equipo y selecciónalo en los resultados.</div><div id="favoriteTeamSearchResults"></div><div class="section-head"><h2>O introducirlo manualmente</h2><span class="section-note">Si no aparece en la búsqueda</span></div><label for="favoriteTeamInput">Nombre del equipo</label><input id="favoriteTeamInput" maxlength="80" placeholder="Ej. FC Barcelona"><label for="favoriteTeamCategoryInput">Categoría o competición (opcional)</label><input id="favoriteTeamCategoryInput" maxlength="80" placeholder="Ej. Primera Federación · Grupo 1"><div class="toolbar"><button onclick="saveFavoriteTeam()">Guardar mi equipo</button><button class="secondary" onclick="clearFavoriteTeam()">Quitar equipo</button></div><div class="muted" style="font-size:12px">Al elegir un resultado se guardarán también su escudo y la competición encontrada. Si ya tienes un escudo guardado en alguno de tus partidos, MATCHDAY también podrá aprovecharlo.</div><div id="favoriteTeamSuggestions" style="margin-top:18px"></div></div>
