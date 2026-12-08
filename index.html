@@ -1191,77 +1191,6 @@ html[data-theme] .calendar-selected-day{color:var(--read-ink,var(--text))!import
 @media(max-width:600px){#matchList .match-card-v2{min-height:245px}}
 
 
-/* Calendario de círculos: cada partido queda dentro del círculo de su fecha */
-.calendar-weekdays,.calendar-month-grid{
- display:grid;
- grid-template-columns:repeat(7,minmax(0,1fr));
- gap:clamp(5px,1vw,12px);
- min-width:0;
-}
-.calendar-weekdays{margin:0 0 10px}
-.calendar-weekdays span{text-align:center;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.7px}
-.calendar-month-grid{align-items:center}
-.calendar-day{
- appearance:none;
- position:relative;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:flex-start;
- gap:5px;
- width:100%;
- aspect-ratio:1/1;
- min-width:0;
- min-height:0;
- padding:clamp(7px,1vw,12px) 5px 8px;
- border:1px solid var(--line);
- border-radius:50%;
- background:var(--bg);
- color:var(--text);
- text-align:center;
- overflow:hidden;
- cursor:pointer;
- transition:border-color .15s,background .15s,transform .15s;
-}
-.calendar-day:hover{border-color:var(--accent);transform:translateY(-2px)}
-.calendar-day.is-today{border:2px solid var(--accent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
-.calendar-day.is-selected{background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:2px solid var(--accent)}
-.calendar-day-empty{visibility:hidden;pointer-events:none}
-.calendar-day-number{
- display:flex;align-items:center;justify-content:center;flex:0 0 auto;
- width:27px;height:27px;border-radius:50%;
- font-size:14px;font-weight:950;line-height:1;
-}
-.calendar-day.is-today .calendar-day-number{background:var(--accent);color:#142018}
-.calendar-circle-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0}
-.calendar-circle-event{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;line-height:1.1}
-.calendar-circle-crests{display:flex;align-items:center;justify-content:center;gap:5px}
-.calendar-circle-crests img,.calendar-circle-fallback{width:22px;height:22px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;flex:none}
-.calendar-circle-fallback{display:grid;place-items:center;background:var(--panel2);font-size:12px}
-.calendar-circle-teams{display:block;width:90%;max-width:100%;font-size:10px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
-.calendar-circle-event.planned .calendar-circle-plan{font-size:9px;font-weight:950;letter-spacing:.6px;color:var(--accent)}
-.calendar-circle-more{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:16px;padding:0 5px;border-radius:20px;background:var(--panel2);color:var(--muted);font-size:9px;font-weight:900}
-.calendar-day.has-events{background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 90%,var(--accent)),var(--bg))}
-.calendar-day.has-events.is-selected{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
-.calendar-selected-day{margin-top:18px}
-@media(max-width:700px){
- .calendar-month-view{overflow:hidden}
- .calendar-weekdays,.calendar-month-grid{min-width:700px}
- .calendar-weekdays{gap:7px}
- .calendar-weekdays span{font-size:10px}
- .calendar-month-grid{gap:7px}
- .calendar-day{padding:7px 4px;gap:3px}
- .calendar-day-number{width:23px;height:23px;font-size:12px}
- .calendar-circle-crests img,.calendar-circle-fallback{width:19px;height:19px}
- .calendar-circle-teams{font-size:9px}
-}
-@media(max-width:390px){
- .calendar-weekdays,.calendar-month-grid{min-width:665px}
- .calendar-day{padding:6px 3px}
- .calendar-circle-crests img,.calendar-circle-fallback{width:17px;height:17px}
- .calendar-circle-teams{font-size:8px}
-}
-
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -2769,6 +2698,76 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  #calendarMonthGrid .agenda-card-match b{font-size:11px!important}
 }
 
+/* Calendario de círculos: cada partido queda dentro del círculo de su fecha */
+.calendar-weekdays,.calendar-month-grid{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:clamp(5px,1vw,12px);
+ min-width:0;
+}
+.calendar-weekdays{margin:0 0 10px}
+.calendar-weekdays span{text-align:center;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.7px}
+.calendar-month-grid{align-items:center}
+.calendar-day{
+ appearance:none;
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ gap:5px;
+ width:100%;
+ aspect-ratio:1/1;
+ min-width:0;
+ min-height:0;
+ padding:clamp(7px,1vw,12px) 5px 8px;
+ border:1px solid var(--line);
+ border-radius:50%;
+ background:var(--bg);
+ color:var(--text);
+ text-align:center;
+ overflow:hidden;
+ cursor:pointer;
+ transition:border-color .15s,background .15s,transform .15s;
+}
+.calendar-day:hover{border-color:var(--accent);transform:translateY(-2px)}
+.calendar-day.is-today{border:2px solid var(--accent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+.calendar-day.is-selected{background:color-mix(in srgb,var(--accent) 12%,var(--bg));border:2px solid var(--accent)}
+.calendar-day-empty{visibility:hidden;pointer-events:none}
+.calendar-day-number{
+ display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:27px;height:27px;border-radius:50%;
+ font-size:14px;font-weight:950;line-height:1;
+}
+.calendar-day.is-today .calendar-day-number{background:var(--accent);color:#142018}
+.calendar-circle-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0}
+.calendar-circle-event{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;line-height:1.1}
+.calendar-circle-crests{display:flex;align-items:center;justify-content:center;gap:5px}
+.calendar-circle-crests img,.calendar-circle-fallback{width:22px;height:22px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;flex:none}
+.calendar-circle-fallback{display:grid;place-items:center;background:var(--panel2);font-size:12px}
+.calendar-circle-teams{display:block;width:90%;max-width:100%;font-size:10px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.calendar-circle-event.planned .calendar-circle-plan{font-size:9px;font-weight:950;letter-spacing:.6px;color:var(--accent)}
+.calendar-circle-more{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:16px;padding:0 5px;border-radius:20px;background:var(--panel2);color:var(--muted);font-size:9px;font-weight:900}
+.calendar-day.has-events{background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 90%,var(--accent)),var(--bg))}
+.calendar-day.has-events.is-selected{background:color-mix(in srgb,var(--accent) 16%,var(--bg))}
+.calendar-selected-day{margin-top:18px}
+@media(max-width:700px){
+ .calendar-month-view{overflow-x:auto;overflow-y:hidden}
+ .calendar-weekdays,.calendar-month-grid{min-width:700px}
+ .calendar-weekdays{gap:7px}
+ .calendar-weekdays span{font-size:10px}
+ .calendar-month-grid{gap:7px}
+ .calendar-day{padding:7px 4px;gap:3px}
+ .calendar-day-number{width:23px;height:23px;font-size:12px}
+ .calendar-circle-crests img,.calendar-circle-fallback{width:19px;height:19px}
+ .calendar-circle-teams{font-size:9px}
+}
+@media(max-width:390px){
+ .calendar-weekdays,.calendar-month-grid{min-width:665px}
+ .calendar-day{padding:6px 3px}
+ .calendar-circle-crests img,.calendar-circle-fallback{width:17px;height:17px}
+ .calendar-circle-teams{font-size:8px}
+}
 </style>
 </head>
 <body>
