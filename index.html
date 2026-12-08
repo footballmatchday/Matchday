@@ -846,6 +846,27 @@ function renderHistoryEvents(){
   return '<article class="team-history-match"><div class="history-meta">'+esc(e.dateEvent||'Fecha no disponible')+(details?' · '+details:'')+'</div><div class="history-score"><span>'+esc(e.strHomeTeam)+'</span><strong>'+esc(e.intHomeScore)+' – '+esc(e.intAwayScore)+'</strong><span>'+esc(e.strAwayTeam)+'</span></div><div class="history-meta">'+esc(e.strLeague||'Competición no indicada')+' · Fuente: TheSportsDB</div><div class="actions"><button type="button" onclick="addHistoryMatch('+index+')">＋ Añadir a mi colección</button></div></article>';
  }).join('');
 }
+async function lookupWikidataCrest(teamName){
+ const terms=teamSearchTerms(teamName);
+ for(const term of terms){
+  try{
+   const search=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(term+' football club')+'&language=en&uselang=en&format=json&origin=*');
+   const candidates=(search.search||[]).slice(0,8).sort((a,b)=>{
+    const score=x=>/football club|association football|soccer club|football team/i.test(x.description||'')?2:/club/i.test(x.description||'')?1:0;
+    return score(b)-score(a);
+   });
+   for(const candidate of candidates){
+    const entity=await fetchSportsJson('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=claims&format=json&origin=*');
+    const claims=entity.entities?.[candidate.id]?.claims||{};
+    const file=claims.P154?.[0]?.mainsnak?.datavalue?.value||'';
+    if(file&&/\.(svg|png|jpe?g|webp)$/i.test(file)){
+     return {name:candidate.label||teamName,badge:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file)+'?width=256'};
+    }
+   }
+  }catch(error){}
+ }
+ return null;
+}
 async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
  if(providedBadge)return String(providedBadge);
  if(teamId){
@@ -864,7 +885,8 @@ async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
    if(match?.badge)return match.badge;
   }catch(error){}
  }
- return '';
+ const wikidata=await lookupWikidataCrest(teamName);
+ return wikidata?.badge||'';
 }
 async function addHistoryMatch(index){
  const e=teamHistoryEvents[index];if(!e)return;
@@ -947,8 +969,16 @@ async function searchMatchTeam(side){
  try{
   const payload=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(query));
   if(token!==matchTeamSearchTokens[side])return;
-  const teams=apiRows(payload,['teams','team']).map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
-  if(!teams.length){host.innerHTML='<div class="meta" style="padding:10px">No se encontró el escudo. Puedes escribir el equipo y añadirlo manualmente.</div>';return;}
+  let teams=apiRows(payload,['teams','team']).map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
+  if(!teams.some(t=>t.badge)){
+   const fallback=await lookupWikidataCrest(query);
+   if(token!==matchTeamSearchTokens[side])return;
+   if(fallback?.badge){
+    if(teams.length)teams[0]={...teams[0],badge:fallback.badge};
+    else teams=[{id:'wikidata',name:fallback.name||query,badge:fallback.badge,country:'Wikimedia Commons',league:'Escudo de Wikidata'}];
+   }
+  }
+  if(!teams.length){host.innerHTML='<div class="meta" style="padding:10px">No se encontró un escudo en las fuentes disponibles. Puedes guardar el partido igualmente.</div>';return;}
   host.innerHTML=teams.slice(0,7).map((t,i)=>'<button type="button" class="team-pick-option" onclick="selectMatchTeam(\''+side+'\','+i+')" data-team-index="'+i+'">'+(t.badge?'<img src="'+esc(t.badge)+'" alt="">':'<span class="initial">⚽</span>')+'<span><b>'+esc(t.name)+'</b><small>'+esc([t.country,t.league].filter(Boolean).join(' · '))+'</small></span></button>').join('');
   window.matchTeamOptions=window.matchTeamOptions||{};window.matchTeamOptions[side]=teams.slice(0,7);
  }catch(error){if(token===matchTeamSearchTokens[side])host.innerHTML='<div class="meta" style="padding:10px">No se pudo buscar ahora. Puedes continuar escribiendo el equipo.</div>';}
@@ -962,7 +992,7 @@ function selectMatchTeam(side,index){
  preview.innerHTML=team.badge?'<img src="'+esc(team.badge)+'" alt="Escudo"><span>Escudo añadido automáticamente</span>':'<span>Equipo seleccionado; no hay escudo disponible en la fuente</span>';
 }
 async function fileData(f){if(!f)return null;return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)})}
-$('matchForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value;let old=data.matches.find(x=>String(x.id)===String(id))||{};let m={...old,id:id||Date.now(),homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:$('date').value,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:await fileData($('homeCrest').files[0])||$('homeCrestUrl').value||old.homeCrest||'',awayCrest:await fileData($('awayCrest').files[0])||$('awayCrestUrl').value||old.awayCrest||'',photo:await fileData($('photo').files[0])||old.photo||''};if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);try{save();closeModal('matchModal')}catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}};
+$('matchForm').onsubmit=async e=>{e.preventDefault();const id=$('editId').value;let old=data.matches.find(x=>String(x.id)===String(id))||{};let m={...old,id:id||Date.now(),homeTeam:$('homeTeam').value.trim(),awayTeam:$('awayTeam').value.trim(),homeGoals:$('homeGoals').value,awayGoals:$('awayGoals').value,date:$('date').value,competition:$('competition').value,stadium:$('stadium').value,city:$('city').value,country:$('country').value.trim(),lat:$('lat').value,lng:$('lng').value,memory:$('memory').value,rating:$('rating').value,ticketPrice:$('ticketPrice').value,company:$('company').value,favorite:$('favorite').value==='true',externalId:$('externalEventId').value||old.externalId||'',externalSource:$('externalEventId').value?'TheSportsDB':(old.externalSource||''),homeCrest:await fileData($('homeCrest').files[0])||$('homeCrestUrl').value||old.homeCrest||await lookupHistoryTeamCrest($('homeTeam').value.trim(),'',''),awayCrest:await fileData($('awayCrest').files[0])||$('awayCrestUrl').value||old.awayCrest||await lookupHistoryTeamCrest($('awayTeam').value.trim(),'',''),photo:await fileData($('photo').files[0])||old.photo||''};if(m.lat!==''&&(+m.lat < -90||+m.lat > 90)){alert('La latitud debe estar entre -90 y 90.');return;}if(m.lng!==''&&(+m.lng < -180||+m.lng > 180)){alert('La longitud debe estar entre -180 y 180.');return;}if(id)data.matches=data.matches.map(x=>String(x.id)===String(id)?m:x);else data.matches.push(m);try{save();closeModal('matchModal')}catch(err){alert('No se pudo guardar. Puede que la foto sea demasiado grande. Prueba con una imagen más pequeña.')}};
 function crest(src,name){return src?'<img class="crest" src="'+esc(src)+'" alt="Escudo de '+esc(name||'equipo')+'">':'<div class="initial">'+esc((name||'?').slice(0,2).toUpperCase())+'</div>';}
 function matchHTML(m){
  const id=esc(m.id),score=(m.homeGoals!==''&&m.awayGoals!=='')?esc(m.homeGoals)+' - '+esc(m.awayGoals):'vs';
