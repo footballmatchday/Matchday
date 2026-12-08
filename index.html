@@ -984,36 +984,51 @@ async function selectHistoryTeam(index){
  selectedHistoryTeam=normalizeTeam(raw);
  renderTeamHistorySources();
  $('teamHistorySelected').hidden=false;$('teamHistoryTitle').textContent=selectedHistoryTeam.name+' · últimos encuentros';
- $('teamHistoryResults').innerHTML='<div class="empty">Cargando resultados…</div>';
+ $('teamHistoryResults').innerHTML='<div class="empty">Cargando el historial completo…</div>';
+ $('teamHistoryStatus').textContent='Consultando varias temporadas para ampliar los resultados…';
  try{
-  let events=[];
-  if(selectedHistoryTeam.id){
-   try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v2/json/schedule/previous/team/'+encodeURIComponent(selectedHistoryTeam.id));events.push(...apiRows(p,['events','schedule','results','event']));}catch(e){}
-   try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id='+encodeURIComponent(selectedHistoryTeam.id));events.push(...apiRows(p,['results','events','event']));}catch(e){}
-   if(!events.length){
-    const now=new Date(),seasonStart=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
-    const seasons=[seasonStart+'-'+(seasonStart+1),(seasonStart-1)+'-'+seasonStart];
-    const seasonResults=await Promise.allSettled(seasons.map(season=>fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id='+encodeURIComponent(selectedHistoryTeam.id)+'&s='+encodeURIComponent(season))));
-    for(const result of seasonResults)if(result.status==='fulfilled')events.push(...apiRows(result.value,['events','results','event']));
+  const teamId=selectedHistoryTeam.id;
+  const requests=[];
+  if(teamId){
+   requests.push(fetchSportsJson('https://www.thesportsdb.com/api/v2/json/schedule/previous/team/'+encodeURIComponent(teamId)));
+   requests.push(fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id='+encodeURIComponent(teamId)));
+   // No limitar el historial a los pocos partidos que devuelve eventslast:
+   // añadir siempre las temporadas actual y anterior, aunque ya haya resultados.
+   const now=new Date(),seasonStart=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
+   const seasons=[seasonStart+'-'+(seasonStart+1),(seasonStart-1)+'-'+seasonStart];
+   for(const season of seasons){
+    requests.push(fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id='+encodeURIComponent(teamId)+'&s='+encodeURIComponent(season)));
    }
+  }
+  const responses=await Promise.allSettled(requests);
+  let events=[];
+  for(let i=0;i<responses.length;i++){
+   const result=responses[i];if(result.status!=='fulfilled')continue;
+   const keys=i===1?['results','events','event']:['events','schedule','results','event'];
+   events.push(...apiRows(result.value,keys));
   }
   const normalizeClubName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim().replace(/[^a-z0-9]+/g,' ');
   const teamKey=normalizeClubName(selectedHistoryTeam.name);
-  const selectedId=String(selectedHistoryTeam.id||'');
+  const selectedId=String(teamId||'');
   const normalizedEvents=events.map(normalizeHistoryEvent);
   const byId=selectedId?normalizedEvents.filter(e=>e.idHomeTeam===selectedId||e.idAwayTeam===selectedId):[];
   const byName=normalizedEvents.filter(e=>{
    const names=[e.strHomeTeam,e.strAwayTeam].map(normalizeClubName).filter(Boolean);
    return names.some(n=>n===teamKey||(n.length>=4&&teamKey.length>=4&&(n.includes(teamKey)||teamKey.includes(n))));
   });
-  const relevant=byId.length?byId:byName;
+  // Unir coincidencias por identificador y por nombre: una fuente puede omitir los IDs.
+  const relevant=[...byId,...byName];
   const seenEvents=new Set();
   teamHistoryEvents=relevant.filter(e=>isCompletedHistoryEvent(e)).filter(e=>{
    const key=String(e.idEvent||'')||[e.dateEvent,e.strHomeTeam,e.strAwayTeam].join('|');
    if(seenEvents.has(key))return false;seenEvents.add(key);return true;
   }).sort((a,b)=>(b.dateEvent||'').localeCompare(a.dateEvent||''));
   renderHistoryEvents();
- }catch(error){$('teamHistoryResults').innerHTML='<div class="empty">No se han podido cargar los encuentros. Inténtalo de nuevo más tarde.</div>';}
+  $('teamHistoryStatus').textContent=teamHistoryEvents.length?('Historial cargado: '+teamHistoryEvents.length+' partidos encontrados.'):'No hay resultados adicionales disponibles para este equipo en las fuentes gratuitas.';
+ }catch(error){
+  $('teamHistoryResults').innerHTML='<div class="empty">No se han podido cargar los encuentros. Inténtalo de nuevo más tarde.</div>';
+  $('teamHistoryStatus').textContent='No se pudo completar la consulta del historial.';
+ }
 }
 function renderHistoryEvents(){
  const host=$('teamHistoryResults');if(!host)return;
