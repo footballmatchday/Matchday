@@ -42,6 +42,55 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 body:not(.authenticated) header,body:not(.authenticated) nav,body:not(.authenticated) main,body:not(.authenticated) footer{display:none!important}
 body.authenticated .auth-gate{display:none}
 
+
+/* MATCHDAY — renovación visual global */
+:root{--bg:#070d18;--panel:#101b2c;--panel2:#17263a;--line:#263a53;--txt:#f4f7fc;--muted:#9aabc0;--green:#42e3a2;--blue:#69adff;--red:#ff7180;--gold:#e9bd69;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% -12%,rgba(44,104,142,.22),transparent 38%),radial-gradient(ellipse at 100% 30%,rgba(26,104,78,.10),transparent 34%),var(--bg);letter-spacing:.01em}
+header{background:rgba(7,13,24,.88);border-bottom:1px solid rgba(112,145,180,.18);box-shadow:0 10px 34px rgba(0,0,0,.18)}
+.brand{font-size:23px;letter-spacing:1.8px}.brand span{color:var(--green);text-shadow:0 0 22px rgba(66,227,162,.24)}.sub{letter-spacing:2.2px;font-size:10px}
+button,.btn{border-radius:13px;padding:12px 16px;font-weight:800;box-shadow:0 5px 16px rgba(0,0,0,.14);transition:transform .18s ease,filter .18s ease,background .18s ease,border-color .18s ease}
+button:hover,.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active,.btn:active{transform:translateY(0) scale(.98)}
+button.secondary{background:linear-gradient(145deg,#1a2a40,#142238);border:1px solid #314761;color:#eaf1fa;box-shadow:none}button.danger{background:#482631;color:#ffe1e5}
+nav{gap:9px;padding-top:13px;padding-bottom:13px;border-bottom:1px solid rgba(112,145,180,.18)}
+nav button{border-radius:12px;padding:10px 15px;font-weight:750;transition:background .18s ease,color .18s ease,border-color .18s ease}
+nav button.active{background:linear-gradient(135deg,rgba(66,227,162,.17),rgba(66,227,162,.07));color:var(--green);border-color:rgba(66,227,162,.32);box-shadow:inset 0 0 0 1px rgba(66,227,162,.04)}
+main{padding-top:28px}.page.active{animation:matchday-enter .28s ease both}
+@keyframes matchday-enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+h1{letter-spacing:-.045em;font-weight:900}h2{letter-spacing:-.025em;font-weight:850}.eyebrow{letter-spacing:2.3px;color:var(--green)}
+.card,.home-feature,.stadium,.achievement{background:linear-gradient(145deg,rgba(19,32,51,.98),rgba(12,23,39,.98));border:1px solid rgba(105,139,174,.22);border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.13)}
+.card{padding:19px}
+.home-hero{border:1px solid rgba(83,161,173,.34);border-radius:26px;background:radial-gradient(circle at 88% 18%,rgba(42,160,119,.30),transparent 32%),radial-gradient(circle at 4% 100%,rgba(53,105,159,.22),transparent 38%),linear-gradient(125deg,#142b43,#0b1728 72%);box-shadow:0 22px 55px rgba(0,0,0,.27)}
+.home-hero h1{letter-spacing:-.055em}
+.home-metric{border-radius:19px;background:linear-gradient(150deg,#17263b,#0d192a);border-color:rgba(105,139,174,.23);box-shadow:0 10px 26px rgba(0,0,0,.16)}
+.home-metric strong{color:#f5f8ff}.home-feature{padding:20px}.home-feature h2{line-height:1.25}
+.more-grid button{min-height:94px;border-radius:17px;padding:19px;background:linear-gradient(145deg,#1a2b41,#111f32);border-color:rgba(105,139,174,.24)}
+input,select,textarea{background:#0a1423;border:1px solid #2b405b;border-radius:13px;padding:12px 13px;transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(66,227,162,.72);box-shadow:0 0 0 3px rgba(66,227,162,.10)}
+label{font-weight:700;letter-spacing:.015em}
+.match{background:linear-gradient(145deg,#14243a,#0c1829);border:1px solid rgba(105,139,174,.23);border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(0,0,0,.12);transition:border-color .18s ease,transform .18s ease}
+.match:hover{border-color:rgba(66,227,162,.34);transform:translateY(-1px)}
+.crest,.initial{box-shadow:0 3px 12px rgba(0,0,0,.2)}.initial{background:linear-gradient(145deg,#29435e,#1a2c43);border:1px solid #3a5571}.score{color:#fff;font-variant-numeric:tabular-nums}
+.stadium{padding:16px}#map,#passportMap{border:1px solid rgba(105,139,174,.28);border-radius:19px;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.empty{background:rgba(15,27,44,.58);border:1px dashed #3a526e;border-radius:17px;line-height:1.6}
+.badge{background:rgba(66,227,162,.13);color:var(--green);border:1px solid rgba(66,227,162,.2);padding:6px 10px}
+.modal{backdrop-filter:blur(8px);background:rgba(1,6,13,.78)}
+.modalbox{background:linear-gradient(145deg,#142238,#0b1626);border:1px solid rgba(112,145,180,.28);border-radius:23px;box-shadow:0 26px 90px rgba(0,0,0,.52);padding:21px}
+.close{box-shadow:none}.photo{border:1px solid rgba(112,145,180,.24);border-radius:14px}.achievement{padding:14px}
+.auth-gate{background:radial-gradient(ellipse at 50% 0%,rgba(39,112,112,.25),transparent 42%),radial-gradient(ellipse at 0% 100%,rgba(45,83,133,.18),transparent 40%),var(--bg)}
+.auth-box{background:linear-gradient(145deg,rgba(19,33,53,.98),rgba(10,20,35,.98));border:1px solid rgba(112,145,180,.26);border-radius:25px;box-shadow:0 28px 90px rgba(0,0,0,.42);padding:28px}
+footer{letter-spacing:.06em;padding:28px 16px}
+@media(max-width:760px){
+ header{padding:11px 13px}header .brand{font-size:20px}header .sub{font-size:9px;letter-spacing:1.6px}
+ header>div:last-child{gap:6px!important}header>div:last-child button{padding:9px 10px;font-size:12px}
+ main{padding:20px 13px 110px}.home-hero{border-radius:22px;padding:24px 20px}.home-hero h1{font-size:clamp(29px,8vw,39px)}
+ .home-metric{border-radius:16px}.home-feature{border-radius:18px}
+ nav{background:rgba(7,13,24,.94);backdrop-filter:blur(20px);border-top:1px solid rgba(112,145,180,.24);box-shadow:0 -10px 30px rgba(0,0,0,.24);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+ nav button{border-radius:11px;font-size:11px;padding:10px 7px}.match{border-radius:16px;padding:12px 9px}
+ .card{padding:16px;border-radius:18px}.modal{padding:9px}.modalbox{border-radius:19px;padding:15px}.auth-box{padding:23px 19px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <section class="auth-gate" id="authGate">
