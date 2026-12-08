@@ -90,11 +90,11 @@ El usuario puede retirar el permiso desde los ajustes del navegador o del dispos
 
 **[PENDIENTE: definir plazos concretos o criterios de conservación para la cuenta, los registros, los archivos y las copias locales.]**
 
-**Situación técnica comprobada:** la aplicación no muestra actualmente una opción de autoservicio para eliminar la cuenta. Las tablas `matches` y `plans` tienen claves foráneas con borrado en cascada respecto a `auth.users`, pero los archivos de Storage requieren un borrado explícito a través de la API de Storage antes de eliminar al usuario de Auth. La documentación de Supabase advierte que no se puede eliminar una cuenta mientras siga siendo propietaria de objetos en Storage. La eliminación de objetos debe realizarse mediante Storage API, no borrando filas directamente por SQL.
+**Situación técnica comprobada el 9 de diciembre de 2026:** MATCHDAY ya incorpora en Herramientas una opción de autoservicio para solicitar la eliminación de la cuenta. La interfaz exige volver a introducir la contraseña de la cuenta y escribir `ELIMINAR`. La Edge Function `delete-account` está desplegada con verificación JWT activada y comprueba que la autenticación sea reciente. El servidor enumera y elimina mediante la API de Storage los archivos que están dentro de la carpeta UUID del usuario; solo después elimina el usuario de Supabase Auth. Las tablas `matches` y `plans` tienen claves foráneas con borrado en cascada respecto a `auth.users`.
 
-Las copias JSON exportadas por el usuario y los datos guardados únicamente en el almacenamiento local del dispositivo no se eliminan por borrar los datos de la cuenta en el servidor; el procedimiento y las instrucciones para esas copias deben explicarse claramente.
+La aplicación elimina también la copia local asociada a la cuenta activa después de recibir confirmación de éxito del servidor. Las copias JSON exportadas por el usuario y otros archivos guardados fuera de MATCHDAY no se eliminan; deben ser gestionados por la propia persona usuaria.
 
-Por tanto, **no se debe prometer todavía la eliminación completa de la cuenta desde la aplicación**. Antes de publicar hay que implementar y probar un proceso seguro de solicitud y eliminación que verifique la identidad, borre primero los archivos del usuario, elimine después la cuenta de Auth y explique qué copias locales/exportadas quedan bajo control de la persona usuaria.
+**[PENDIENTE: realizar una prueba integral con una cuenta de prueba desechable que contenga registros y archivos de ejemplo, verificar la eliminación en Auth, tablas, Storage y caché local, y documentar el resultado antes del lanzamiento público.]**
 
 ## 8. Derechos de las personas usuarias
 
@@ -129,7 +129,8 @@ La política podrá actualizarse para reflejar cambios en las funciones, proveed
 - [x] Confirmar región del proyecto Supabase: `eu-central-1` (Frankfurt, UE).
 - [x] Comprobar RLS de `matches` y `plans` y políticas del bucket privado `matchday-media` en producción.
 - [ ] Revisar DPA, subencargadas y transferencias internacionales de Supabase y de los proveedores externos.
-- [ ] Implementar y probar el borrado seguro de cuenta y archivos; actualmente no existe autoservicio de eliminación.
+- [x] Implementar el autoservicio de eliminación de cuenta y archivos con reautenticación y confirmación explícita.
+- [ ] Probar de extremo a extremo con una cuenta desechable y comprobar Auth, tablas, Storage y caché local.
 - [ ] Definir plazos de conservación y borrado de cuenta/datos/archivos y explicar las copias locales/exportadas.
 - [ ] Establecer un canal y procedimiento para solicitudes RGPD.
 - [ ] Confirmar si existen registros técnicos/logs de proveedores adicionales.
