@@ -34,6 +34,9 @@ jobs:
       - name: Añadir Android
         run: npx cap add android
 
+      - name: Generar icono y pantalla de bienvenida MATCHDAY
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#061326' --splashBackgroundColor '#061326'
+
       - name: Sincronizar Android
         run: npx cap sync android
 
