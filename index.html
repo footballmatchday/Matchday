@@ -482,10 +482,11 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
  const menuPages=['home','favoriteTeam','matches','more'];
- const area=document.querySelector('main');
+ const area=document;
  if(!area)return;
  let gesture=null;
- const blocked='input,textarea,select,button,a,[contenteditable="true"],.modal,.leaflet-container,.photo,[role="button"]';
+ // El gesto se puede iniciar en cualquier zona de la app excepto en la cabecera superior.
+ const blocked='header,.modal';
  const activePage=()=>document.querySelector('.page.active');
  const reset=()=>{
   const page=activePage();
@@ -515,7 +516,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
   if(!gesture||e.pointerId!==gesture.id)return;
   const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
   const speed=Math.abs(gesture.velocity);
-  const threshold=Math.max(54,area.clientWidth*.14);
+  const threshold=Math.max(54,document.documentElement.clientWidth*.14);
   const committed=Math.abs(dx)>=threshold||(Math.abs(dx)>28&&speed>.48);
   const horizontal=Math.abs(dx)>Math.abs(dy)*1.2;
   const current=document.querySelector('nav button.active')?.dataset.page||'home';
