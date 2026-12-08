@@ -3471,7 +3471,7 @@ const LEGACY_KEY='matchday_collection_v8';
 const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null;
+let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null,accountDeletionInProgress=false;
 let localCacheAvailable=true;
 let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[], premiumMap=null, premiumMapMarkers=[];
 const $=id=>document.getElementById(id);
@@ -3772,11 +3772,13 @@ $('deleteAccountForm').addEventListener('submit',async e=>{
  const phrase=$('deleteAccountPhrase').value.trim();
  if(phrase!=='ELIMINAR'){$('deleteAccountStatus').textContent='Escribe exactamente ELIMINAR para confirmar.';return;}
  if(!password){$('deleteAccountStatus').textContent='Introduce tu contraseña actual.';return;}
+ accountDeletionInProgress=true;
  const button=$('deleteAccountSubmit');button.disabled=true;button.textContent='Verificando cuenta…';
  $('deleteAccountStatus').textContent='Confirmando tu identidad y preparando el borrado seguro…';
  try{
   const email=currentUser.email;
   const {error:reauthError}=await supabaseClient.auth.signInWithPassword({email,password});
+  $('deleteAccountPassword').value='';
   if(reauthError)throw new Error('No se pudo verificar la contraseña. Comprueba los datos e inténtalo de nuevo.');
   const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
   if(sessionError||!sessionData.session)throw new Error('No se pudo verificar la sesión. Vuelve a iniciar sesión.');
@@ -3788,8 +3790,10 @@ $('deleteAccountForm').addEventListener('submit',async e=>{
   try{localStorage.removeItem(KEY);}catch(storageError){console.warn('No se pudo limpiar la copia local de esta cuenta:',storageError);}
   data={matches:[],plans:[],favoriteTeam:''};
   try{await supabaseClient.auth.signOut();}catch(signOutError){console.warn('La cuenta ya se ha eliminado; no se pudo cerrar la sesión local:',signOutError);}
+  accountDeletionInProgress=false;
   closeModal('deleteAccountModal');showAuth('Tu cuenta MATCHDAY y los datos sincronizados se han eliminado. Las copias exportadas fuera de la aplicación permanecen donde las guardaste.');
  }catch(error){
+  accountDeletionInProgress=false;
   console.error('Error al eliminar cuenta MATCHDAY:',error);
   $('deleteAccountStatus').textContent=error.message||'No se pudo completar la solicitud. No cierres la página y vuelve a intentarlo.';
   button.disabled=false;button.textContent='Eliminar definitivamente';
@@ -3816,7 +3820,7 @@ $('resetBtn').addEventListener('click',async()=>{
  setAuthMessage(error?'No se pudo enviar el correo: '+error.message:'Si el correo está registrado, recibirás un enlace para restablecer la contraseña.');
 });
 supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(session?.user){setTimeout(()=>activateSession(session.user),0);}
+ if(session?.user){if(!accountDeletionInProgress)setTimeout(()=>activateSession(session.user),0);}
  else if(event==='SIGNED_OUT'){data={matches:[],plans:[],favoriteTeam:''};showAuth('Has cerrado sesión.');}
 });
 window.addEventListener('online',()=>{if(currentUser&&!cloudReady)activateSession(currentUser);else if(currentUser&&cloudReady)scheduleCloudSync();});
