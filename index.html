@@ -348,7 +348,7 @@ footer{padding:25px 16px;color:#71869e;border-top:1px solid #203249;font-size:10
   <div class="eyebrow">HISTORIAL DEL EQUIPO</div><h2 id="teamHistoryTitle">Últimos encuentros</h2>
   <div id="teamHistoryResults" class="team-history-results"></div>
  </div>
- <div class="team-history-search" id="teamHistorySources"><div class="eyebrow">MÁS FUENTES PARA COMPROBAR</div><p class="muted">Si no aparecen suficientes resultados, busca también el equipo en otras bases de datos y en la federación. Estas búsquedas se abren en una pestaña aparte.</p><div id="teamHistorySourceLinks" class="toolbar"></div></div>
+ <div class="team-history-search" id="teamHistorySources"><div class="eyebrow">FUENTES COMPLEMENTARIAS</div><p class="muted">Puedes contrastar el historial en BeSoccer y FotMob, además de las bases de datos regionales. Se abren en otra pestaña: MATCHDAY no extrae automáticamente sus páginas.</p><div id="teamHistorySourceLinks" class="toolbar"></div><p class="meta">BeSoccer podrá conectarse automáticamente cuando exista acceso autorizado a su API. FotMob requiere permiso expreso para una integración automática.</p></div>
  <p class="match-search-note">Los resultados dependen de la cobertura de la base de datos. No todos los equipos regionales o partidos están publicados. MATCHDAY no inventa marcadores y solo añade partidos cuando tú lo eliges.</p>
 </section>
 <section class="page" id="more"><div class="eyebrow">TODO MATCHDAY, EN SU SITIO</div><h1>Más opciones</h1><p class="muted">Tus otras secciones están aquí para que la barra principal sea más sencilla.</p><div class="more-grid">
@@ -704,6 +704,8 @@ function renderTeamHistorySources(){
  if(!query){host.innerHTML='<span class="muted">Escribe un equipo para preparar las búsquedas complementarias.</span>';return;}
  const q='"'+query+'"';
  const sources=[
+  ['BeSoccer · resultados','site:es.besoccer.com '+q+' resultados'],
+  ['FotMob · resultados','site:fotmob.com '+q+' matches'],
   ['WanaFutbol · regional y base','site:wanafutbol.com/equipo '+q],
   ['Futbuteo · fútbol territorial','site:futbuteo.com '+q],
   ['Federación Cántabra · oficial','site:rfcf.es '+q+' resultados partidos'],
