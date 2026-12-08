@@ -4480,7 +4480,7 @@ function renderMonthCalendar(){
 }
 const planCrestHydrationAttempted=new Set();
 function splitPlannedTeams(value){
- const parts=String(value||'').trim().split(/\\s+(?:vs?\\.?|versus|contra|v)\\s+|\\s+[-–—]\\s+|\\s+@\\s+/i).map(x=>x.trim()).filter(Boolean);
+ const parts=String(value||'').trim().split(/\s+(?:vs?\.?|versus|contra|v)\s+|\s+[-–—]\s+|\s+@\s+/i).map(x=>x.trim()).filter(Boolean);
  return parts.length===2?parts:['',''];
 }
 function findSavedTeamCrest(teamName){
