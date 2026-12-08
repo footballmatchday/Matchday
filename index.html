@@ -361,6 +361,124 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
  #nav button.active{background:linear-gradient(135deg,#4a3b25,#2a241b)!important}
 }
 </style>
+
+<style id="matchday-premium-interior">
+/* MATCHDAY — rediseño interior, manteniendo los contenedores funcionales */
+:root{--md-bg:#080f19;--md-panel:#111d2b;--md-panel-2:#152337;--md-line:#26384d;--md-gold:#e8bd70;--md-muted:#8fa0b5;--md-text:#edf2f8}
+body{background:radial-gradient(ellipse at 50% -18%,#20334a 0,transparent 42%),var(--md-bg);color:var(--md-text)}
+main{width:min(1180px,calc(100% - 34px));margin:0 auto 56px}
+.page{padding-top:26px}
+.page-heading{align-items:flex-end;gap:22px;margin-bottom:24px;padding-bottom:19px;border-bottom:1px solid #29394c}
+.page-heading .eyebrow,.dashboard-topline,.dashboard-section-note{letter-spacing:.14em}
+.page-heading h1{font-size:clamp(29px,5vw,43px);letter-spacing:-.045em;line-height:1.04;margin:7px 0}
+.page-heading p{max-width:660px;line-height:1.65}
+h2{letter-spacing:-.025em}
+.card,.stadium-panel,.plan-group,.match-tools,.destination-card,.memory-note,.memory-photo-card,.stat-tile,.home-metric,.team-profile{background:linear-gradient(145deg,#142235,#0e1927);border:1px solid var(--md-line);box-shadow:0 12px 32px #0002}
+.card,.stadium-panel,.plan-group{border-radius:18px}
+.stat-strip,.home-metrics,.memory-stats,.team-stats{gap:12px}
+.stat-tile,.home-metric{border-radius:15px;padding:17px 18px;min-width:0}
+.stat-tile strong,.home-metric strong{font-size:clamp(25px,4vw,34px);letter-spacing:-.05em}
+.stat-tile span,.metric-label{font-size:10px;letter-spacing:.12em;font-weight:800;color:#9eafc2}
+.toolbar{gap:10px}
+input,select,textarea{border-radius:12px!important;background:#0a1421!important;border:1px solid #30435a!important;min-height:44px}
+button,.btn{border-radius:12px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+button:active,.btn:active{transform:translateY(1px)}
+button.secondary,.btn.secondary{background:#17263a!important;color:#dce6f1!important;border:1px solid #344960!important;box-shadow:none!important}
+button.secondary:hover,.btn.secondary:hover{border-color:#b28a4b!important;background:#202f43!important}
+#nav{background:#0d1826ed;border:1px solid #29394b;backdrop-filter:blur(18px);box-shadow:0 12px 35px #0005}
+#nav button{font-weight:750;letter-spacing:.01em}
+#nav button.active{border-radius:12px!important}
+.matches-layout{gap:18px}
+.matches-aside .card{position:sticky;top:18px}
+.match-tools{border-radius:16px;padding:15px}
+.match-open-details{border:1px solid #293d53!important;border-radius:16px!important;background:linear-gradient(145deg,#152438,#101b29)!important}
+.match-open-details:hover{transform:translateY(-2px)}
+.stadium-layout{gap:18px}
+#map{border-radius:14px;overflow:hidden}
+.destination-grid,.memory-photo-grid{gap:14px}
+.destination-card,.memory-photo-card,.memory-note{border-radius:16px;overflow:hidden}
+.memory-photo-card img{transition:transform .35s ease}
+.memory-photo-card:hover img{transform:scale(1.025)}
+.plan-columns{gap:16px}
+.plan-group{padding:18px}
+.more-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.more-grid>button{min-height:100px;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:18px 20px!important;background:linear-gradient(145deg,#17283c,#101b2a)!important;border:1px solid #2d435a!important;color:#edf2f8!important}
+.more-grid>button:hover{border-color:#ad864c!important;transform:translateY(-2px)}
+.more-grid .meta{font-weight:500;color:#9aabc0}
+.team-profile{border-radius:18px;padding:20px}
+footer{color:#71839a;letter-spacing:.08em}
+.dashboard-topline{display:flex;justify-content:space-between;align-items:center;margin:0 2px 13px;font-size:10px;font-weight:850;color:#9aabc0}
+.dashboard-topline i{color:var(--md-gold);font-style:normal}
+.dashboard-live{display:flex;align-items:center;gap:8px;color:#8296ab;font-size:9px}
+.dashboard-live span{width:7px;height:7px;border-radius:50%;background:#79c7a4;box-shadow:0 0 12px #79c7a477}
+.premium-dashboard-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);align-items:center;min-height:310px;padding:clamp(24px,4vw,44px);overflow:hidden;border:1px solid #80633b;border-radius:23px;background:radial-gradient(ellipse at 78% 48%,#77582c45,transparent 39%),linear-gradient(115deg,#182a3e,#101b2a 64%,#211d19);box-shadow:0 24px 60px #0004}
+.premium-dashboard-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#07111c22,transparent 70%);pointer-events:none}
+.dashboard-hero-copy{position:relative;z-index:2;max-width:650px}
+.dashboard-hero-copy h1{font-size:clamp(32px,5vw,55px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 14px}
+.dashboard-hero-copy h1 em{font-style:normal;color:#e8bd70}
+.dashboard-hero-copy>p{max-width:480px;line-height:1.7;font-size:14px}
+.dashboard-hero-art{position:relative;min-height:220px;display:grid;place-items:center;overflow:hidden}
+.dashboard-pitch{position:relative;width:min(245px,90%);height:190px;border:1px solid #d5ad6b99;border-radius:48%;transform:rotate(-18deg);background:linear-gradient(140deg,#172a3a99,#0a152399);box-shadow:0 0 55px #d6aa5b14,inset 0 0 30px #d6aa5b0d}
+.dashboard-pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #d5ad6b77}
+.pitch-circle{position:absolute;width:72px;height:72px;border:1px solid #d5ad6b88;border-radius:50%;left:calc(50% - 36px);top:calc(50% - 36px)}
+.pitch-half{position:absolute;left:-1px;top:28%;height:44%;width:18%;border:1px solid #d5ad6b66;border-left:0;border-radius:0 50% 50% 0}
+.dashboard-orbit{position:absolute;width:270px;height:270px;border:1px solid #d8b36c20;border-radius:50%}
+.orbit-two{width:340px;height:340px;border-style:dashed;border-color:#d8b36c16}
+.dashboard-star{position:absolute;right:13%;top:12%;color:#f3d795;font-size:26px;text-shadow:0 0 20px #e8bd70}
+.dashboard-art-caption{position:absolute;bottom:3px;right:2px;color:#e4c78e;font-size:9px;letter-spacing:.18em;font-weight:850}
+.dashboard-art-caption span{color:#8c9aad;padding:0 6px}
+.dashboard-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:29px 2px 13px}
+.dashboard-section-head h2{font-size:21px;margin:5px 0 0;letter-spacing:-.035em}
+.dashboard-section-head .eyebrow{font-size:9px}
+.dashboard-section-note{font-size:10px;color:#8193a8}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dashboard-metrics .home-metric{position:relative;overflow:hidden;padding:18px 20px}
+.dashboard-metrics .home-metric:after{content:"";position:absolute;width:80px;height:80px;border:1px solid #e8bd7020;border-radius:50%;right:-26px;bottom:-38px}
+.dashboard-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dashboard-feature{padding:19px 20px;min-height:168px}
+.dashboard-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dashboard-card-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#e8bd7015;color:#e8bd70}
+.dashboard-feature h2{font-size:19px;line-height:1.35}
+.dashboard-feature .home-detail{line-height:1.8;color:#9fb0c2;font-size:12px}
+.dashboard-feature .home-link{margin-top:12px}
+.text-action{background:transparent!important;color:#e8bd70!important;box-shadow:none!important;padding:5px 0!important;border:0!important}
+.text-action span{font-size:16px;margin-left:4px}
+.dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.dashboard-shortcut{display:flex;align-items:center;gap:11px;text-align:left;padding:14px 12px!important;background:linear-gradient(145deg,#15263a,#0f1b29)!important;color:#edf2f8!important;border:1px solid #2b4056!important;box-shadow:none!important;min-width:0}
+.dashboard-shortcut:hover{border-color:#a8844b!important;transform:translateY(-2px)}
+.shortcut-symbol{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#e8bd7018;color:#e8bd70;font-size:19px}
+.dashboard-shortcut>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.dashboard-shortcut b{font-size:12px}
+.dashboard-shortcut small{font-size:9px;color:#91a2b5;white-space:normal}
+.dashboard-shortcut i{font-style:normal;color:#c69d5c;margin-left:auto}
+@media(max-width:760px){
+ main{width:calc(100% - 24px);margin-bottom:35px}
+ .page{padding-top:18px}
+ .page-heading{align-items:flex-start;flex-direction:column}
+ .page-heading>.actions,.page-heading>button{width:100%}
+ .page-heading>.actions button,.page-heading>button{width:100%}
+ .premium-dashboard-hero{grid-template-columns:1fr;min-height:0;padding:24px 21px 14px;border-radius:19px}
+ .dashboard-hero-copy h1{font-size:clamp(31px,9vw,43px)}
+ .dashboard-hero-art{min-height:140px;margin-top:3px}
+ .dashboard-pitch{height:125px;width:190px}
+ .dashboard-orbit{width:200px;height:200px}
+ .orbit-two{width:250px;height:250px}
+ .dashboard-art-caption{right:4%;bottom:0}
+ .dashboard-metrics{gap:8px}
+ .dashboard-metrics .home-metric{padding:14px 12px}
+ .dashboard-metrics .home-metric strong{font-size:27px}
+ .dashboard-metrics .metric-label{font-size:8px;line-height:1.4}
+ .dashboard-feature-grid{grid-template-columns:1fr}
+ .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dashboard-shortcut{padding:12px 9px!important;gap:8px}
+ .dashboard-shortcut small{font-size:8px}
+ .dashboard-section-head{margin-top:23px}
+ .dashboard-section-note{display:none}
+ .matches-layout,.stadium-layout{grid-template-columns:1fr}
+ .matches-aside .card{position:static}
+}
+@media(max-width:390px){.dashboard-live{display:none}.dashboard-shortcut{gap:6px}.shortcut-symbol{width:31px;height:31px;flex-basis:31px}}
+</style>
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -385,23 +503,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 </nav>
 <main>
 <section class="page active" id="home">
-<div class="home-hero">
- <div class="eyebrow">TU HISTORIA · MATCHDAY</div>
- <h1>Tu fútbol. Tus recuerdos.</h1>
- <p class="muted">Todo lo que has vivido y lo que está por venir, en un solo vistazo.</p>
- <div class="home-hero-actions"><button onclick="openMatch()">＋ Registrar partido</button><button class="secondary" onclick="openPlan()">＋ Añadir próximo plan</button></div>
-</div>
-<div class="home-metrics" id="homeMetrics"></div>
-<div class="home-columns">
- <article class="card home-feature">
-  <div class="eyebrow">TU ÚLTIMA EXPERIENCIA</div>
-  <div id="homeLastMatch"></div>
- </article>
- <article class="card home-feature">
-  <div class="eyebrow">LO PRÓXIMO EN TU AGENDA</div>
-  <div id="homeNextPlan"></div>
- </article>
-</div>
+ <div class="dashboard-topline"><span class="dashboard-kicker">MATCHDAY <i>·</i> TU VIDA EN EL FÚTBOL</span><span class="dashboard-live"><span></span> TU ARCHIVO PERSONAL</span></div>
+ <div class="home-hero premium-dashboard-hero">
+  <div class="dashboard-hero-copy">
+   <div class="eyebrow">CADA PARTIDO CUENTA</div>
+   <h1>El fútbol que vives.<br><em>La historia que construyes.</em></h1>
+   <p class="muted">Tus noches de estadio, tus viajes y cada recuerdo, reunidos en un solo lugar.</p>
+   <div class="home-hero-actions"><button onclick="openMatch()">＋ Registrar experiencia</button><button class="secondary" onclick="openPlan()">＋ Planear próximo partido</button></div>
+  </div>
+  <div class="dashboard-hero-art" aria-hidden="true"><div class="dashboard-orbit orbit-one"></div><div class="dashboard-orbit orbit-two"></div><div class="dashboard-pitch"><span class="pitch-circle"></span><span class="pitch-half"></span></div><div class="dashboard-star">✦</div><div class="dashboard-art-caption">90’ <span>·</span> Y TODO LO QUE VIENE</div></div>
+ </div>
+ <div class="dashboard-section-head"><div><span class="eyebrow">TU TEMPORADA PERSONAL</span><h2>Tu historia, en cifras</h2></div><span class="dashboard-section-note">Se actualiza con tus partidos</span></div>
+ <div class="home-metrics dashboard-metrics" id="homeMetrics"></div>
+ <div class="dashboard-section-head dashboard-recent-head"><div><span class="eyebrow">SIGUE DONDE LO DEJASTE</span><h2>Tu fútbol reciente</h2></div><button class="text-action" onclick="showPage('matches')">Ver historial <span>↗</span></button></div>
+ <div class="home-columns dashboard-feature-grid">
+  <article class="card home-feature dashboard-feature"><div class="dashboard-card-top"><div class="eyebrow">ÚLTIMA EXPERIENCIA</div><span class="dashboard-card-icon">◉</span></div><div id="homeLastMatch"></div></article>
+  <article class="card home-feature dashboard-feature dashboard-next-feature"><div class="dashboard-card-top"><div class="eyebrow">PRÓXIMO CAPÍTULO</div><span class="dashboard-card-icon">↗</span></div><div id="homeNextPlan"></div></article>
+ </div>
+ <div class="dashboard-section-head"><div><span class="eyebrow">EXPLORA TU MATCHDAY</span><h2>Todo empieza aquí</h2></div></div>
+ <div class="dashboard-shortcuts">
+  <button class="dashboard-shortcut" onclick="showPage('favoriteTeam')"><span class="shortcut-symbol">♜</span><span><b>Mi equipo</b><small>Tu escudo y tu pasión</small></span><i>↗</i></button>
+  <button class="dashboard-shortcut" onclick="showPage('stadiums')"><span class="shortcut-symbol">⌖</span><span><b>Estadios</b><small>Los campos que has pisado</small></span><i>↗</i></button>
+  <button class="dashboard-shortcut" onclick="showPage('passport')"><span class="shortcut-symbol">◎</span><span><b>Pasaporte</b><small>Tu ruta futbolera</small></span><i>↗</i></button>
+  <button class="dashboard-shortcut" onclick="showPage('collection')"><span class="shortcut-symbol">▧</span><span><b>Colección</b><small>Fotos y recuerdos</small></span><i>↗</i></button>
+ </div>
 </section>
 <section class="page" id="matches">
  <div class="page-heading"><div><div class="eyebrow">TU HISTORIAL EN DIRECTO</div><h1>Mis partidos</h1><p class="muted">Cada encuentro, resultado y recuerdo en orden. Busca y filtra tu historial sin perder de vista tus cifras.</p></div><div class="actions"><button onclick="openMatch()">＋ Añadir partido</button></div></div>
