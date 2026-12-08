@@ -417,7 +417,7 @@ const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null;
-let data={matches:[],plans:[],favoriteTeam:''}, map=null, markers=[], passportMap=null, passportMarkers=[];
+let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[];
 const $=id=>document.getElementById(id);
 let matchdayInstallPrompt=null;
 function matchdayIsInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
@@ -461,7 +461,7 @@ async function syncCloud(){
    await Promise.all([saveTable('matches',matches,userId),saveTable('plans',plans,userId)]);
    if(currentUser?.id!==userId)break;
   }while(syncRequested);
-  if(currentUser&&cloudReady)setAuthMessage('Sincronizado en tu cuenta.');
+  if(currentUser&&cloudReady){data.deletedMatches=[];data.deletedPlans=[];try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){console.warn('No se pudieron limpiar las marcas de borrado locales',e);}setAuthMessage('Sincronizado en tu cuenta.');}
  }finally{
   syncBusy=false;
   if(syncRequested&&currentUser&&cloudReady){syncRequested=false;scheduleCloudSync();}
@@ -484,9 +484,9 @@ async function activateSession(user){
   const cached=localStorage.getItem(KEY);
   if(cached){
    const parsed=JSON.parse(cached);
-   data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[],favoriteTeam:Object.prototype.hasOwnProperty.call(parsed,'favoriteTeam')?String(parsed.favoriteTeam||''):String(user.user_metadata?.favorite_team||'')};
+   data={matches:Array.isArray(parsed.matches)?parsed.matches:[],plans:Array.isArray(parsed.plans)?parsed.plans:[],favoriteTeam:Object.prototype.hasOwnProperty.call(parsed,'favoriteTeam')?String(parsed.favoriteTeam||''):String(user.user_metadata?.favorite_team||''),deletedMatches:Array.isArray(parsed.deletedMatches)?parsed.deletedMatches.map(String):[],deletedPlans:Array.isArray(parsed.deletedPlans)?parsed.deletedPlans.map(String):[]};
    hasLocal=true;
-  }else data={matches:[],plans:[],favoriteTeam:String(user.user_metadata?.favorite_team||'')};
+  }else data={matches:[],plans:[],favoriteTeam:String(user.user_metadata?.favorite_team||''),deletedMatches:[],deletedPlans:[]};
  }catch(e){console.warn('No se pudo leer la copia local',e);data={matches:[],plans:[]};}
  // Si aún queda una copia antigua en la clave compartida, ofrecerla sin borrarla.
  if(!hasLocal){
@@ -500,7 +500,7 @@ async function activateSession(user){
    if(legacyRaw){
     const legacy=JSON.parse(legacyRaw);
     const legacyMatches=Array.isArray(legacy)?legacy:(Array.isArray(legacy.matches)?legacy.matches:(Array.isArray(legacy.partidos)?legacy.partidos:[]));
-    const legacyData={matches:legacyMatches,plans:Array.isArray(legacy.plans)?legacy.plans:[]};
+    const legacyData={matches:legacyMatches,plans:Array.isArray(legacy.plans)?legacy.plans:[],deletedMatches:[],deletedPlans:[]};
     if(legacyData.matches.length||legacyData.plans.length){
      const doImport=confirm('Hemos encontrado datos guardados anteriormente en este móvil. ¿Quieres recuperarlos en esta cuenta? La copia original no se borrará.');
      if(doImport){data=legacyData;hasLocal=true;}
@@ -520,17 +520,18 @@ async function activateSession(user){
   const cloudMatches=(m.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
   const cloudPlans=(p.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
   // Combinar por ID: se conservan registros locales que falten en la nube.
-  const mergeRecords=(cloudRows,localRows)=>{
-   const records=new Map();
-   cloudRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'cloud:'+JSON.stringify(item),item));
+  const mergeRecords=(cloudRows,localRows,deletedIds=[])=>{
+   const records=new Map(),deleted=new Set(deletedIds.map(String));
+   cloudRows.filter(item=>!item||item.id==null||!deleted.has(String(item.id))).forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'cloud:'+JSON.stringify(item),item));
    // En caso de conflicto, conservar la copia local que el usuario acaba de recuperar.
    localRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'local:'+JSON.stringify(item),item));
    return [...records.values()];
   };
   data={
-   matches:mergeRecords(cloudMatches,data.matches||[]),
-   plans:mergeRecords(cloudPlans,data.plans||[]),
-   favoriteTeam:String(data.favoriteTeam??user.user_metadata?.favorite_team??'')
+   matches:mergeRecords(cloudMatches,data.matches||[],data.deletedMatches||[]),
+   plans:mergeRecords(cloudPlans,data.plans||[],data.deletedPlans||[]),
+   favoriteTeam:String(data.favoriteTeam??user.user_metadata?.favorite_team??''),
+   deletedMatches:data.deletedMatches||[],deletedPlans:data.deletedPlans||[]
   };
   // Guardar primero en el móvil; después sincronizar la unión con la nube.
   localStorage.setItem(KEY,JSON.stringify(data));
@@ -779,8 +780,9 @@ async function selectHistoryTeam(index){
     try{const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/eventslast.php?id='+encodeURIComponent(selectedHistoryTeam.id));events=apiRows(p,['results','events','event']);}catch(e){}
    }
   }
-  const teamKey=selectedHistoryTeam.name.toLocaleLowerCase('es');
-  teamHistoryEvents=events.map(normalizeHistoryEvent).filter(e=>isCompletedHistoryEvent(e)&&[e.strHomeTeam,e.strAwayTeam].some(n=>n.toLocaleLowerCase('es')===teamKey||n.toLocaleLowerCase('es').includes(teamKey)||teamKey.includes(n.toLocaleLowerCase('es')))).sort((a,b)=>(b.dateEvent||'').localeCompare(a.dateEvent||''));
+  const normalizeClubName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim();
+  const teamKey=normalizeClubName(selectedHistoryTeam.name);
+  teamHistoryEvents=events.map(normalizeHistoryEvent).filter(e=>isCompletedHistoryEvent(e)&&[e.strHomeTeam,e.strAwayTeam].some(n=>normalizeClubName(n)===teamKey||normalizeClubName(n).includes(teamKey)||teamKey.includes(normalizeClubName(n)))).sort((a,b)=>(b.dateEvent||'').localeCompare(a.dateEvent||''));
   renderHistoryEvents();
  }catch(error){$('teamHistoryResults').innerHTML='<div class="empty">No se han podido cargar los encuentros. Inténtalo de nuevo más tarde.</div>';}
 }
@@ -868,7 +870,7 @@ function matchHTML(m){
  '<div class="actions"><button class="secondary" data-match-id="'+id+'" onclick="event.stopPropagation();openMatch(this.dataset.matchId)">Editar</button><button class="danger" data-match-id="'+id+'" onclick="event.stopPropagation();deleteMatch(this.dataset.matchId)">Eliminar</button></div></div></article>';
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function deleteMatch(id){if(confirm('¿Eliminar este partido?')){data.matches=data.matches.filter(x=>String(x.id)!==String(id));save()}}
+function deleteMatch(id){if(confirm('¿Eliminar este partido?')){data.deletedMatches=[...new Set([...(data.deletedMatches||[]).map(String),String(id)])];data.matches=data.matches.filter(x=>String(x.id)!==String(id));save()}}
 function renderMatches(){
  let q=($('matchSearch')?.value||'').toLowerCase(),season=$('seasonFilter')?.value||'',rf=$('resultFilter')?.value||'';
  let all=data.matches||[];
@@ -991,7 +993,7 @@ function renderPlans(){
  $('upcomingPlanList').innerHTML=upcoming.length?upcoming.map(card).join(''):'<div class="empty">No tienes próximos planes. Añade aquí el siguiente partido que quieres vivir.</div>';
  $('pastPlanList').innerHTML=past.length?past.map(card).join(''):'<div class="empty">Todavía no hay planes anteriores.</div>';
 }
-function removePlan(id){data.plans=data.plans.filter(p=>String(p.id)!==String(id));save()}
+function removePlan(id){if(!confirm('¿Eliminar este plan?'))return;data.deletedPlans=[...new Set([...(data.deletedPlans||[]).map(String),String(id)])];data.plans=data.plans.filter(p=>String(p.id)!==String(id));save()}
 function renderTeamRanking(){let teams={};data.matches.forEach(m=>{[m.homeTeam,m.awayTeam].forEach(t=>{const name=String(t||'').trim();if(name)teams[name]=(teams[name]||0)+1})});let top=Object.entries(teams).sort((a,b)=>b[1]-a[1]).slice(0,5);$('teamRanking').innerHTML=top.length?top.map((x,i)=>`<div class="stadium"><b>${i+1}. ${esc(x[0])}</b><span class="badge">${x[1]} partidos registrados</span></div>`).join(''):'<div class="empty">Cuando registres partidos, aparecerán aquí los equipos que más has visto.</div>'}
 function renderCollection(){
  const memories=(data.matches||[]).filter(m=>m.photo||m.memory||m.ticketPrice||m.company).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -1025,7 +1027,7 @@ async function saveFavoriteTeam(){const name=$('favoriteTeamInput').value.trim()
 async function clearFavoriteTeam(){data.favoriteTeam='';save();if(currentUser){const {error}=await supabaseClient.auth.updateUser({data:{favorite_team:''}});if(error)setAuthMessage('Se quitó en este móvil, pero no se pudo sincronizar en tu cuenta.');}renderFavoriteTeam();}
 function chooseFavoriteTeam(name){$('favoriteTeamInput').value=name;saveFavoriteTeam();}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='matchday-copia-seguridad.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.matches))throw Error();if(confirm('La importación sustituirá los datos actuales. ¿Continuar?')){data={matches:x.matches,plans:Array.isArray(x.plans)?x.plans:[],favoriteTeam:String(x.favoriteTeam||'')};save();alert('Copia restaurada correctamente.')}}catch(err){alert('El archivo no parece una copia de MATCHDAY válida.')}};r.readAsText(f);e.target.value=''}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.matches))throw Error();if(confirm('La importación sustituirá los datos actuales. ¿Continuar?')){data={matches:x.matches,plans:Array.isArray(x.plans)?x.plans:[],favoriteTeam:String(x.favoriteTeam||''),deletedMatches:[...(data.matches||[]).map(m=>String(m.id))],deletedPlans:[...(data.plans||[]).map(p=>String(p.id))]};save();alert('Copia restaurada correctamente.')}}catch(err){alert('El archivo no parece una copia de MATCHDAY válida.')}};r.readAsText(f);e.target.value=''}
 document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)closeModal(modal.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=[...document.querySelectorAll('.modal.open')].pop();if(modal)closeModal(modal.id)}});
 // Los datos se cargan después de validar la sesión y separar cada cuenta.
