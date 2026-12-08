@@ -3940,12 +3940,12 @@ async function lookupHistoryTeamCrest(teamName,teamId,providedBadge){
   }catch(error){}
  }
  const terms=teamSearchTerms(teamName);
+ const acceptedNames=new Set([teamName,...terms].map(normalizeTeamSearchText).filter(Boolean));
  for(const term of terms){
   try{
    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
    const teams=apiRows(p,['teams','team']).map(normalizeTeam).filter(t=>t.name&&t.badge);
-   const target=normalizeTeamSearchText(teamName);
-   const match=teams.find(t=>normalizeTeamSearchText(t.name)===target);
+   const match=teams.find(t=>acceptedNames.has(normalizeTeamSearchText(t.name)));
    if(match?.badge)return match.badge;
   }catch(error){}
  }
@@ -4550,7 +4550,9 @@ function resolvePlannedTeamCrest(teamName){
  if(!key)return Promise.resolve('');
  if(!plannedTeamCrestCache.has(key)){
   const saved=findSavedTeamCrest(teamName);
-  plannedTeamCrestCache.set(key,saved?Promise.resolve(saved):lookupHistoryTeamCrest(teamName,'','').catch(()=>'')); 
+  const lookup=saved?Promise.resolve(saved):lookupHistoryTeamCrest(teamName,'','').catch(()=> '');
+  plannedTeamCrestCache.set(key,lookup);
+  lookup.then(crest=>{if(!crest&&plannedTeamCrestCache.get(key)===lookup)plannedTeamCrestCache.delete(key);});
  }
  return plannedTeamCrestCache.get(key);
 }
