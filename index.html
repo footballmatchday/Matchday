@@ -715,37 +715,80 @@ function renderHistoryTeams(){
   return '<article class="team-history-team">'+(t.badge?'<img src="'+esc(t.badge)+'" alt="" loading="lazy">':'<div class="initial">⚽</div>')+'<div class="team-history-info"><b>'+esc(t.name||'Equipo sin nombre')+'</b><div class="meta">'+[t.country,t.league].filter(Boolean).map(esc).join(' · ')+'</div></div><button type="button" onclick="selectHistoryTeam('+index+')">Ver partidos</button></article>';
  }).join('');
 }
+function normalizeTeamSearchText(value){
+ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+}
+function teamSearchTerms(query){
+ const key=normalizeTeamSearchText(query);
+ const aliases={
+  'barcelona':['FC Barcelona','Futbol Club Barcelona','Barça','Barcelona FC'],
+  'barca':['FC Barcelona','Futbol Club Barcelona','Barcelona'],
+  'bayern':['Bayern Munich','FC Bayern München','Bayern Munchen'],
+  'real madrid':['Real Madrid CF','Real Madrid'],
+  'madrid':['Real Madrid','Atletico Madrid','Atlético de Madrid'],
+  'atleti':['Atletico Madrid','Atletico de Madrid','Club Atletico de Madrid'],
+  'atletico':['Atletico Madrid','Atletico de Madrid'],
+  'atletico madrid':['Atletico de Madrid','Club Atletico de Madrid'],
+  'man united':['Manchester United','Manchester United FC'],
+  'man utd':['Manchester United','Manchester United FC'],
+  'united':['Manchester United','Manchester United FC'],
+  'city':['Manchester City','Manchester City FC'],
+  'man city':['Manchester City','Manchester City FC'],
+  'liverpool':['Liverpool FC','Liverpool'],
+  'arsenal':['Arsenal FC','Arsenal'],
+  'chelsea':['Chelsea FC','Chelsea'],
+  'spurs':['Tottenham Hotspur','Tottenham Hotspur FC'],
+  'tottenham':['Tottenham Hotspur','Tottenham Hotspur FC'],
+  'psg':['Paris Saint-Germain','Paris SG'],
+  'inter':['Inter Milan','FC Internazionale Milano','Internazionale'],
+  'milan':['AC Milan','Milan'],
+  'juve':['Juventus','Juventus FC'],
+  'juventus':['Juventus FC'],
+  'dortmund':['Borussia Dortmund','BVB'],
+  'ajax':['AFC Ajax','Ajax Amsterdam'],
+  'sevilla':['Sevilla FC','Sevilla'],
+  'betis':['Real Betis','Real Betis Balompie'],
+  'athletic':['Athletic Club','Athletic Bilbao'],
+  'athletic bilbao':['Athletic Club','Athletic Bilbao'],
+  'sociedad':['Real Sociedad','Real Sociedad de Futbol'],
+  'real sociedad':['Real Sociedad de Futbol'],
+  'deportivo':['Deportivo de La Coruna','RC Deportivo'],
+  'depor':['Deportivo de La Coruna','RC Deportivo'],
+  'sporting':['Sporting CP','Sporting de Gijon'],
+  'sporting gijon':['Sporting de Gijon','Real Sporting'],
+  'gimnastica':['Gimnástica de Torrelavega','Gimnastica de Torrelavega','Real Sociedad Gimnastica de Torrelavega'],
+  'gimnastica torrelavega':['Gimnástica de Torrelavega','Real Sociedad Gimnastica de Torrelavega']
+ };
+ const terms=[query.trim()];
+ if(aliases[key])terms.push(...aliases[key]);
+ // También prueba formatos habituales de nombres oficiales sin obligar al usuario a escribirlos.
+ if(key.length>=3&&!/^(fc|cf|sc|ac|as|real|club) /.test(key)){
+  terms.push('FC '+query.trim(),query.trim()+' FC','Real '+query.trim());
+ }
+ return [...new Set(terms.map(x=>x.trim()).filter(Boolean))].slice(0,6);
+}
 async function searchTeamHistory(){
  const query=$('teamHistoryQuery').value.trim(),status=$('teamHistoryStatus'),button=$('teamHistorySearchBtn');
  if(query.length<2){status.textContent='Escribe al menos dos letras del equipo.';$('teamHistoryQuery').focus();return;}
- status.textContent='Buscando equipos…';button.disabled=true;button.textContent='Buscando…';
+ status.textContent='Buscando equipos por nombre y alias…';button.disabled=true;button.textContent='Buscando…';
  renderTeamHistorySources();
  $('teamHistoryTeams').innerHTML='';$('teamHistorySelected').hidden=true;teamHistoryTeams=[];teamHistoryEvents=[];selectedHistoryTeam=null;
- const encoded=encodeURIComponent(query.toLowerCase().trim().replace(/\s+/g,'_'));
  try{
-  // La API v2 requiere una clave Premium; la búsqueda gratuita debe usar v1.
+  const terms=teamSearchTerms(query);
+  const responses=await Promise.allSettled(terms.map(term=>fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term))));
   let teams=[];
-  const variants=[query];
-  const clean=query.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
-  if(clean.toLowerCase().includes('gimnast')||clean.toLowerCase().includes('torrelavega')){
-   variants.push('Gimnástica de Torrelavega','Gimnastica de Torrelavega','Real Sociedad Gimnastica de Torrelavega');
-  }
-  for(const term of [...new Set(variants)]){
-   try{
-    const p=await fetchSportsJson('https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t='+encodeURIComponent(term));
-    const found=apiRows(p,['teams','team']);
-    teams.push(...found);
-   }catch(e){}
-   if(teams.length)break;
-  }
-  // Este club está catalogado en TheSportsDB aunque la búsqueda por nombre corto no siempre lo devuelve.
-  if(!teams.length&&(clean.toLowerCase().includes('gimnast')||clean.toLowerCase().includes('torrelavega'))){
-   teams=[{idTeam:'142535',strTeam:'Gimnástica de Torrelavega',strCountry:'Spain',strLeague:'Spanish Segunda Federación Group 1',strSport:'Soccer'}];
+  for(const result of responses){
+   if(result.status==='fulfilled')teams.push(...apiRows(result.value,['teams','team']));
   }
   const normalized=teams.map(normalizeTeam).filter(t=>t.name&&(!t.sport||/soccer|football/i.test(t.sport)));
-  const seen=new Set();teamHistoryTeams=normalized.filter(t=>{const k=(t.id||t.name.toLowerCase());if(seen.has(k))return false;seen.add(k);return true;}).slice(0,12);
+  const seen=new Set();
+  teamHistoryTeams=normalized.filter(t=>{
+   const key=t.id||normalizeTeamSearchText(t.name);
+   if(seen.has(key))return false;
+   seen.add(key);return true;
+  }).slice(0,20);
   renderHistoryTeams();
-  status.textContent=teamHistoryTeams.length?'Elige el equipo correcto para consultar sus últimos partidos.':'No se han encontrado equipos con ese nombre. Prueba con otra parte del nombre o una denominación más completa.';
+  status.textContent=teamHistoryTeams.length?'He encontrado estos equipos. Elige el correcto para consultar sus últimos partidos.':'No se han encontrado equipos. Prueba con el nombre corto, un apodo o una parte del nombre.';
  }catch(error){status.textContent='No se pudo consultar la base de datos ahora. Comprueba tu conexión e inténtalo de nuevo.';}
  finally{button.disabled=false;button.textContent='Buscar equipo';}
 }
