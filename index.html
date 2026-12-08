@@ -746,7 +746,7 @@ async function loadLeagueCatalog(force=false){
       leagueCatalogLeaguesByCountry.set('España',leagues);
       available.push('España');
      }
-     return;
+     continue;
     }
     const leagues=result.leagues.slice();
     if(isSpain){
