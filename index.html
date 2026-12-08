@@ -3211,6 +3211,9 @@ async function activateSession(user){
    supabaseClient.from('matches').select('id,data').eq('user_id',user.id),
    supabaseClient.from('plans').select('id,data').eq('user_id',user.id)
   ]);
+  // Another account may have signed in while these requests were in flight.
+  // Never merge one user's response into the currently active user's data.
+  if(currentUser?.id!==user.id||activatingUserId!==user.id)return;
   if(m.error)throw m.error;if(p.error)throw p.error;
   const cloudMatches=(m.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
   const cloudPlans=(p.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
@@ -3237,6 +3240,7 @@ async function activateSession(user){
   const synced=await syncCloud();
   if(!synced&&currentUser?.id===user.id&&cloudReady)setAuthMessage('Tus datos están cargados. La sincronización con la nube terminará en segundo plano.');
  }catch(error){
+  if(currentUser?.id!==user.id||activatingUserId!==user.id)return;
   console.error('Error sincronizando datos de Supabase',error);cloudReady=false;
   setAuthMessage('Mostrando tus datos guardados en este móvil. No se pudo conectar con la nube; volveremos a intentarlo cuando haya conexión.');
  }finally{if(activatingUserId===user.id)activatingUserId=null;}
