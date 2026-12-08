@@ -951,6 +951,29 @@ html[data-theme="light"] #home .empty{
 @media(max-width:760px){.calendar-month-view{padding:10px;margin-top:14px}.calendar-weekdays,.calendar-month-grid{gap:3px}.calendar-day{min-height:86px;padding:5px 3px;border-radius:7px}.calendar-day-number{width:21px;height:21px;font-size:11px;margin-bottom:4px}.calendar-event{padding:4px 3px;font-size:9px}.calendar-event-title{-webkit-line-clamp:3}.calendar-month-toolbar{gap:5px}.calendar-month-toolbar button{min-width:34px;padding:7px 9px}}
 @media(max-width:390px){.calendar-day{min-height:76px;padding:4px 2px}.calendar-event{font-size:8px;padding:3px 2px}.calendar-event-time{font-size:8px}}
 
+/* Vista semanal y ficha diaria del calendario */
+.calendar-view-switch{display:flex;justify-content:center;gap:6px;margin:-4px 0 12px}
+.calendar-view-switch button{border:1px solid var(--line);border-radius:9px;padding:8px 22px;background:var(--bg);color:var(--muted);font-weight:800}
+.calendar-view-switch button.active{background:var(--accent);border-color:var(--accent);color:#142018}
+.calendar-day{appearance:none;text-align:left;color:var(--text);width:100%;cursor:pointer;transition:border-color .15s,background .15s}
+.calendar-day.is-selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.calendar-more-events{font-size:9px;color:var(--muted);font-weight:800;padding:2px}
+.calendar-week-grid .calendar-day{min-height:180px}
+.calendar-selected-day{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.calendar-selected-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calendar-selected-heading h3{margin:3px 0 0;text-transform:capitalize;font-size:17px}
+.calendar-day-count{white-space:nowrap;font-size:11px;color:var(--muted);font-weight:800}
+.calendar-selected-events{display:grid;gap:8px}
+.calendar-selected-event{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel)}
+.calendar-selected-event.played{border-left-color:#4b9f82}
+.calendar-selected-event-main{display:grid;gap:4px;min-width:0}
+.calendar-selected-event-main>b{overflow-wrap:anywhere}
+.calendar-selected-time{font-size:11px;font-weight:900;color:var(--accent)}
+.calendar-selected-event.played .calendar-selected-time{color:#4b9f82}
+.calendar-selected-event button{flex-shrink:0}
+.calendar-selected-empty{padding:14px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:10px}
+@media(max-width:760px){.calendar-week-grid .calendar-day{min-height:150px}.calendar-selected-day{padding:10px}.calendar-selected-event{align-items:flex-start;flex-direction:column}.calendar-selected-event button{width:100%}}
+@media(max-width:390px){.calendar-week-grid .calendar-day{min-height:125px}}
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -2393,9 +2416,10 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
  <div class="page-heading"><div><div class="eyebrow">TU PRÓXIMA EXPERIENCIA</div><h1>Calendario</h1><p class="muted">Organiza los partidos que quieres vivir. Los próximos planes quedan separados de los que ya han pasado.</p></div><button onclick="openPlan()">＋ Añadir plan</button></div>
  <div id="calendarMetrics" class="stat-strip"></div>
  <section class="calendar-month-view" aria-label="Calendario mensual">
-  <div class="calendar-month-toolbar"><button type="button" class="secondary" onclick="changeCalendarMonth(-1)" aria-label="Mes anterior">‹</button><button type="button" class="secondary calendar-today" onclick="goToCalendarToday()">Hoy</button><h2 id="calendarMonthTitle"></h2><button type="button" class="secondary" onclick="changeCalendarMonth(1)" aria-label="Mes siguiente">›</button></div>
+  <div class="calendar-month-toolbar"><button type="button" class="secondary" onclick="changeCalendarMonth(-1)" aria-label="Periodo anterior">‹</button><button type="button" class="secondary calendar-today" onclick="goToCalendarToday()">Hoy</button><h2 id="calendarMonthTitle"></h2><button type="button" class="secondary" onclick="changeCalendarMonth(1)" aria-label="Periodo siguiente">›</button></div>
+  <div class="calendar-view-switch" role="group" aria-label="Tipo de vista"><button type="button" id="calendarMonthMode" class="active" onclick="setCalendarViewMode('month')">Mes</button><button type="button" id="calendarWeekMode" onclick="setCalendarViewMode('week')">Semana</button></div>
   <div class="calendar-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
-  <div id="calendarMonthGrid" class="calendar-month-grid"></div>
+  <div id="calendarMonthGrid" class="calendar-month-grid"></div><div id="calendarSelectedDay" class="calendar-selected-day" aria-live="polite"></div>
   <div class="calendar-legend"><span><i class="calendar-dot planned"></i> Plan</span><span><i class="calendar-dot played"></i> Partido registrado</span></div>
  </section>
  <div class="plan-columns"><section class="plan-group"><h2>🗓️ Próximos planes</h2><div class="section-note">Partidos con fecha de hoy o futura, y planes por confirmar.</div><div id="upcomingPlanList"></div></section><section class="plan-group"><h2>✓ Ya pasaron</h2><div class="section-note">Tus planes anteriores siguen guardados aquí.</div><div id="pastPlanList"></div></section></div>
@@ -3638,27 +3662,36 @@ function openPlan(){$("planForm").reset();$("planEditId").value='';$("planModal"
 function editPlan(id){const p=(data.plans||[]).find(x=>String(x.id)===String(id));if(!p)return;$("planForm").reset();$("planEditId").value=String(p.id);$("planTeams").value=p.teams||'';$("planDate").value=p.date||'';$("planKickoffTime").value=p.kickoffTime||'';$("planReminderLead").value=p.reminderLead||'';$("planStadium").value=p.stadium||'';$("planTransport").value=p.transport||'';$("planAccommodation").value=p.accommodation||'';$("planBudget").value=p.budget??'';$("planDistanceKm").value=p.distanceKm??'';$("planTravelNotes").value=p.travelNotes||'';$("planNotes").value=p.notes||'';$("planModal").querySelector('.modalhead h2').textContent='Editar plan';refreshPlanNotificationUI();openRouteModal("planModal")}
 $('planForm').onsubmit=e=>{e.preventDefault();const editId=$('planEditId').value,old=(data.plans||[]).find(p=>String(p.id)===String(editId))||{},date=$('planDate').value,kickoffTime=$('planKickoffTime').value,reminderLead=$('planReminderLead').value,kickoffAt=date&&kickoffTime?new Date(date+'T'+kickoffTime).getTime():NaN;if(reminderLead&&(!date||!kickoffTime||!Number.isFinite(kickoffAt)||kickoffAt<=Date.now())){alert('Para activar un recordatorio, indica una fecha y hora futuras.');return;}const updated={teams:$('planTeams').value.trim(),date,kickoffTime,reminderLead,reminderSentAt:(old.date!==date||old.kickoffTime!==kickoffTime||old.reminderLead!==reminderLead)?'':(old.reminderSentAt||''),stadium:$('planStadium').value,transport:$('planTransport').value,accommodation:$('planAccommodation').value,budget:$('planBudget').value,distanceKm:$('planDistanceKm').value,travelNotes:$('planTravelNotes').value,notes:$('planNotes').value};if(editId){const index=data.plans.findIndex(p=>String(p.id)===String(editId));if(index>=0)data.plans[index]={...data.plans[index],...updated};}else data.plans.push({id:Date.now(),...updated});save();closeModal('planModal')};
 let calendarViewDate = new Date();
-function changeCalendarMonth(delta){calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);renderMonthCalendar()}
-function goToCalendarToday(){calendarViewDate=new Date();renderMonthCalendar()}
+let calendarViewMode='month';
+let calendarSelectedDate=calendarDateKey(new Date());
+function calendarDateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function calendarGetEvents(){
+ const out={};const add=(date,event)=>{if(date)(out[date]||(out[date]=[])).push(event)};
+ (data.plans||[]).forEach(p=>{if(p.date)add(p.date,{type:'planned',title:p.teams||'Partido por definir',time:p.kickoffTime||'',id:p.id,stadium:p.stadium||'',place:p.transport||'',notes:p.notes||p.travelNotes||''})});
+ (data.matches||[]).forEach(m=>{if(m.date)add(m.date,{type:'played',title:[m.homeTeam,m.awayTeam].filter(Boolean).join(' vs ')||'Partido registrado',time:m.kickoffTime||m.time||'',id:m.id,stadium:m.stadium||'',place:[m.city,m.country].filter(Boolean).join(', '),notes:m.memory||''})});
+ Object.values(out).forEach(list=>list.sort((x,y)=>(x.time||'').localeCompare(y.time||'')));return out;
+}
+function changeCalendarMonth(delta){if(calendarViewMode==='week'){const d=new Date(calendarSelectedDate+'T00:00:00');d.setDate(d.getDate()+delta*7);calendarSelectedDate=calendarDateKey(d);calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1)}else calendarViewDate=new Date(calendarViewDate.getFullYear(),calendarViewDate.getMonth()+delta,1);renderMonthCalendar()}
+function goToCalendarToday(){const d=new Date();calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1);calendarSelectedDate=calendarDateKey(d);renderMonthCalendar()}
+function setCalendarViewMode(mode){calendarViewMode=mode==='week'?'week':'month';renderMonthCalendar()}
+function selectCalendarDate(key){calendarSelectedDate=key;const d=new Date(key+'T00:00:00');calendarViewDate=new Date(d.getFullYear(),d.getMonth(),1);renderMonthCalendar()}
+function renderCalendarSelectedDay(events){
+ const host=$('calendarSelectedDay');if(!host)return;const d=new Date(calendarSelectedDate+'T00:00:00');
+ const heading=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+ const list=events[calendarSelectedDate]||[];
+ const cards=list.map(ev=>'<article class="calendar-selected-event '+ev.type+'"><div class="calendar-selected-event-main"><span class="calendar-selected-time">'+esc(ev.time||'Hora por confirmar')+'</span><b>'+esc(ev.title)+'</b>'+(ev.stadium?'<span class="meta">🏟️ '+esc(ev.stadium)+'</span>':'')+(ev.place?'<span class="meta">📍 '+esc(ev.place)+'</span>':'')+(ev.notes?'<span class="meta">'+esc(ev.notes)+'</span>':'')+'</div><button type="button" class="secondary" onclick="'+(ev.type==='planned'?'editPlan('+JSON.stringify(String(ev.id))+')':'openMatchDetails('+JSON.stringify(String(ev.id))+')')+'">'+(ev.type==='planned'?'Editar plan':'Ver partido')+'</button></article>').join('');
+ host.innerHTML='<div class="calendar-selected-heading"><div><div class="eyebrow">AGENDA DEL DÍA</div><h3>'+esc(heading.charAt(0).toUpperCase()+heading.slice(1))+'</h3></div><span class="calendar-day-count">'+list.length+' '+(list.length===1?'evento':'eventos')+'</span></div>'+(cards?'<div class="calendar-selected-events">'+cards+'</div>':'<div class="calendar-selected-empty">No tienes partidos ni planes para este día. Puedes añadir uno con «Añadir plan».</div>');
+}
 function renderMonthCalendar(){
- const year=calendarViewDate.getFullYear(),month=calendarViewDate.getMonth();
- const monthName=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(new Date(year,month,1));
- $('calendarMonthTitle').textContent=monthName.charAt(0).toUpperCase()+monthName.slice(1);
- const first=new Date(year,month,1),startOffset=(first.getDay()+6)%7,daysInMonth=new Date(year,month+1,0).getDate();
- const total=Math.ceil((startOffset+daysInMonth)/7)*7;
- const events={};
- const add=(date,event)=>{if(!date)return;(events[date]||(events[date]=[])).push(event)};
- (data.plans||[]).forEach(p=>{if(p.date)add(p.date,{type:'planned',title:p.teams||'Partido por definir',time:p.kickoffTime||'',id:p.id})});
- (data.matches||[]).forEach(m=>{if(m.date)add(m.date,{type:'played',title:[m.homeTeam,m.awayTeam].filter(Boolean).join(' vs ')||'Partido registrado',time:m.kickoffTime||m.time||'',id:m.id})});
- const today=new Date(),todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
- const cells=[];
- for(let i=0;i<total;i++){
-  const day=i-startOffset+1,date=new Date(year,month,day),inMonth=day>0&&day<=daysInMonth;
-  const key=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
-  const dayEvents=(events[key]||[]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
-  cells.push('<div class="calendar-day'+(inMonth?'':' outside-month')+(key===todayKey?' is-today':'')+(dayEvents.length?' has-events':'')+'"><span class="calendar-day-number">'+date.getDate()+'</span><div class="calendar-day-events">'+dayEvents.map(ev=>'<div class="calendar-event '+ev.type+'" '+(ev.type==='planned'?'role="button" tabindex="0" onclick="editPlan(\''+String(ev.id).replace(/'/g,"\\\\'")+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();editPlan(\''+String(ev.id).replace(/'/g,"\\\\'")+'\')} "':'')+' title="'+esc(ev.title+(ev.time?' · '+ev.time:''))+'">'+(ev.time?'<span class="calendar-event-time">'+esc(ev.time)+'</span>':'')+'<span class="calendar-event-title">'+esc(ev.title)+'</span></div>').join('')+'</div></div>');
- }
- $('calendarMonthGrid').innerHTML=cells.join('');
+ const events=calendarGetEvents(),selected=new Date(calendarSelectedDate+'T00:00:00');let start,total,title;
+ if(calendarViewMode==='week'){start=new Date(selected);start.setDate(start.getDate()-((start.getDay()+6)%7));total=7;const last=new Date(start);last.setDate(last.getDate()+6);const fmt=new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short'});title=fmt.format(start)+' – '+fmt.format(last)+' '+last.getFullYear()}
+ else{const y=calendarViewDate.getFullYear(),m=calendarViewDate.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();start=new Date(y,m,1-offset);total=Math.ceil((offset+days)/7)*7;const label=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(first);title=label.charAt(0).toUpperCase()+label.slice(1)}
+ $('calendarMonthTitle').textContent=title;$('calendarMonthMode').classList.toggle('active',calendarViewMode==='month');$('calendarWeekMode').classList.toggle('active',calendarViewMode==='week');
+ const today=calendarDateKey(new Date()),cells=[];
+ for(let i=0;i<total;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=calendarDateKey(d),inMonth=d.getMonth()===calendarViewDate.getMonth()&&d.getFullYear()===calendarViewDate.getFullYear(),list=events[key]||[];
+ const eventHtml=list.slice(0,3).map(ev=>'<span class="calendar-event '+ev.type+'" title="'+esc(ev.title+(ev.time?' · '+ev.time:''))+'">'+(ev.time?'<span class="calendar-event-time">'+esc(ev.time)+'</span>':'')+'<span class="calendar-event-title">'+esc(ev.title)+'</span></span>').join('');
+ cells.push('<button type="button" class="calendar-day'+(calendarViewMode==='month'&&!inMonth?' outside-month':'')+(key===today?' is-today':'')+(key===calendarSelectedDate?' is-selected':'')+(list.length?' has-events':'')+'" onclick="selectCalendarDate(\''+key+'\')" aria-pressed="'+(key===calendarSelectedDate)+'"><span class="calendar-day-number">'+d.getDate()+'</span><span class="calendar-day-events">'+eventHtml+(list.length>3?'<span class="calendar-more-events">+'+(list.length-3)+' más</span>':'')+'</span></button>')}
+ $('calendarMonthGrid').innerHTML=cells.join('');$('calendarMonthGrid').classList.toggle('calendar-week-grid',calendarViewMode==='week');renderCalendarSelectedDay(events);
 }
 function renderPlans(){
  renderMonthCalendar();
