@@ -37,11 +37,25 @@ jobs:
       - name: Sincronizar Android
         run: npx cap sync android
 
+      - name: Configurar espejo Maven Central
+        run: |
+          find android -name '*.gradle' -type f -exec sed -i "s#mavenCentral()#maven { url 'https://maven-central.storage-download.googleapis.com/maven2' }; mavenCentral()#g" {} +
+
       - name: Construir APK de pruebas y AAB de lanzamiento
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease
+          for attempt in 1 2 3; do
+            echo "Intento de compilación $attempt de 3"
+            if ./gradlew --no-daemon assembleDebug bundleRelease; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "La compilación ha fallado tras 3 intentos."
+              exit 1
+            fi
+            sleep $((attempt * 30))
+          done
 
       - name: Guardar APK de pruebas
         uses: actions/upload-artifact@v4
