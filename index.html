@@ -567,6 +567,24 @@ body{background:
  .more-grid{grid-template-columns:1fr}
 }
 
+
+/* Mi temporada: resumen anual dentro del inicio, sin añadir opciones al menú */
+.season-summary{margin:18px 0 24px;padding:clamp(16px,3vw,24px);background:linear-gradient(145deg,#14263a,#0d1726);border-color:#344b62}
+.season-summary-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.season-summary-heading h2{margin:5px 0}.season-summary-heading p{margin:5px 0 0;font-size:13px}
+.season-year-control{display:flex;align-items:center;gap:9px;margin:0;color:var(--muted);font-size:12px}
+.season-year-control select{width:auto;min-width:105px;padding:9px 30px 9px 11px}
+.season-summary-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.season-stat{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:13px;background:#091523}
+.season-stat>span{font-size:18px}.season-stat strong{font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums}.season-stat small,.season-highlight small{font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:800}
+.season-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.season-highlight{display:flex;flex-direction:column;gap:6px;min-width:0;padding:13px;border:1px solid #293d54;border-radius:12px;background:#ffffff05}
+.season-highlight b{font-size:14px;overflow-wrap:anywhere}.season-highlight>span{font-size:12px;color:var(--muted)}
+.season-summary-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}
+.season-empty{display:flex;align-items:center;gap:15px;padding:18px 0 2px}.season-empty-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:#1b3d38;color:var(--gold);font-size:22px}
+.season-empty p{margin:5px 0 12px;font-size:13px}
+@media(max-width:600px){.season-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.season-highlights{grid-template-columns:1fr}.season-summary-footer{align-items:flex-start}.season-summary-footer button{width:100%}.season-year-control{width:100%;justify-content:space-between}.season-year-control select{flex:1;max-width:145px}}
+
 </style><style>.match-open-details{cursor:pointer}.match-open-details:hover{border-color:#456b88}.match-open-details:focus-visible{outline:2px solid #76c9b0;outline-offset:3px}#matchDetailsModal .modalbox{max-width:720px}#matchDetailsModal .match-detail-section{margin:10px 0;padding:11px}#matchDetailsModal .match-detail-section h3{font-size:15px;margin:0 0 8px}#matchDetailsModal .match-detail-hero{padding:11px}#matchDetailsModal .match-detail-hero h3{font-size:18px;margin:5px 0}#matchDetailsModal .match-detail-stat{padding:7px;font-size:13px}#matchDetailsModal .match-detail-team{padding:9px;font-size:13px}#matchDetailsModal .match-detail-team h4{font-size:14px}#matchDetailsModal .match-detail-timeline li{margin:6px 0;font-size:13px}#matchDetailsModal .modalbox{width:min(760px,100%);max-height:92vh;padding:14px}#matchDetailsModal .match-detail-hero{padding:10px}#matchDetailsModal .match-detail-hero h3{font-size:18px}#matchDetailsModal .match-detail-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#matchDetailsModal .match-detail-tabs button{padding:10px;border:1px solid var(--line);background:#101d2e;color:var(--muted);border-radius:10px;font-weight:800}#matchDetailsModal .match-detail-tabs button.active{background:#173b39;color:#8ce0c7;border-color:#397e70}#matchDetailsModal .match-detail-section{margin:9px 0;padding:10px}#matchDetailsModal .match-detail-section h3{font-size:14px;margin-bottom:7px}#matchDetailsModal .match-detail-stat{padding:6px;font-size:12px}#matchDetailsModal .match-detail-team{padding:8px;font-size:12px}#matchDetailsModal .match-detail-team h4{font-size:13px}#matchDetailsModal .match-detail-pane[hidden]{display:none}</style><style>
 #matchDetailsPage{max-width:980px;margin:0 auto}
 #matchDetailsPage .match-detail-page-heading{align-items:center;margin-bottom:16px}
@@ -836,6 +854,13 @@ footer{color:#71839a;letter-spacing:.08em}
  </div>
  <div class="dashboard-section-head"><div><span class="eyebrow">TU TEMPORADA PERSONAL</span><h2>Tu historia, en cifras</h2></div><span class="dashboard-section-note">Se actualiza con tus partidos</span></div>
  <div class="home-metrics dashboard-metrics" id="homeMetrics"></div>
+ <section class="season-summary card" aria-labelledby="seasonSummaryTitle">
+  <div class="season-summary-heading">
+   <div><span class="eyebrow">TU HISTORIA, TEMPORADA A TEMPORADA</span><h2 id="seasonSummaryTitle">Mi temporada</h2><p class="muted">Un resumen de los partidos y recuerdos que has guardado.</p></div>
+   <label class="season-year-control" for="seasonYearSelect">Temporada<select id="seasonYearSelect" aria-label="Seleccionar temporada" onchange="renderSeasonSummary()"></select></label>
+  </div>
+  <div id="seasonSummaryContent" aria-live="polite"></div>
+ </section>
  <div class="dashboard-section-head dashboard-recent-head"><div><span class="eyebrow">SIGUE DONDE LO DEJASTE</span><h2>Tu fútbol reciente</h2></div><button class="text-action" onclick="showPage('matches')">Ver historial <span>↗</span></button></div>
  <div class="home-columns dashboard-feature-grid">
   <article class="card home-feature dashboard-feature"><div class="dashboard-card-top"><div class="eyebrow">ÚLTIMA EXPERIENCIA</div><span class="dashboard-card-icon">◉</span></div><div id="homeLastMatch"></div></article>
@@ -1859,6 +1884,7 @@ function renderHome(){
   ['ESTADIOS CONOCIDOS',st.size],
   ['PAÍSES VISITADOS',countries.size]
  ].map(x=>'<div class="home-metric"><div class="metric-label">'+x[0]+'</div><strong>'+x[1]+'</strong></div>').join('');
+ renderSeasonSummary();
  $('homeLastMatch').innerHTML=last
   ? '<h2>'+esc(last.homeTeam||'Equipo local')+' <span class="muted">vs</span> '+esc(last.awayTeam||'Equipo visitante')+'</h2><div class="home-detail">📅 '+esc(last.date)+'<br>🏟️ '+esc(last.stadium||'Estadio sin indicar')+(last.city?' · '+esc(last.city):'')+(last.homeGoals!==''&&last.awayGoals!==''?'<br>⚽ Resultado: '+esc(last.homeGoals)+' - '+esc(last.awayGoals):'')+'</div><div class="home-link"><button class="secondary" onclick="showPage(\'matches\')">Ver mi historial →</button></div>'
   : '<div class="empty" style="margin-top:14px">Tu primera experiencia aparecerá aquí cuando registres un partido.</div>';
