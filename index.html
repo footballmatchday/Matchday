@@ -1959,6 +1959,174 @@ html[data-theme="sunset"] .eyebrow,html[data-theme="sunset"] .badge{color:#ffbd9
  html[data-theme="graphite"] nav button{letter-spacing:.025em}
 }
 
+
+
+/* Tema Claro — acabado editorial luminoso y contraste consistente */
+html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#f3f6f8;
+ --panel:#ffffff;
+ --panel2:#eaf0f4;
+ --line:#d8e1e8;
+ --txt:#172b3d;
+ --muted:#65788a;
+ --green:#176b50;
+ --blue:#286ca8;
+ --red:#b94350;
+ --accent:#286ca8;
+ --accent-soft:#e2eef8;
+ --accent-border:#b7d0e4;
+ --accent-ink:#ffffff;
+ --light-shadow:0 8px 24px rgba(30,55,76,.07);
+ --light-edge:#dbe4ea;
+}
+html[data-theme="light"] body{
+ background:#f3f6f8!important;
+ background-image:radial-gradient(ellipse at 12% 0%,rgba(53,119,164,.075),transparent 34%),radial-gradient(ellipse at 95% 10%,rgba(40,108,168,.055),transparent 30%)!important;
+ color:#172b3d!important;
+}
+html[data-theme="light"] header{
+ background:rgba(250,252,253,.94)!important;
+ border-bottom:1px solid #dce5eb!important;
+ box-shadow:0 3px 18px rgba(26,48,66,.045);
+ backdrop-filter:blur(16px)!important;
+}
+html[data-theme="light"] .brand{color:#172b3d!important}
+html[data-theme="light"] .brand span{color:#2479ad!important}
+html[data-theme="light"] .sub,html[data-theme="light"] .muted{color:#65788a!important}
+html[data-theme="light"] nav{
+ background:rgba(250,252,253,.82)!important;
+ border:1px solid #dce5eb!important;
+ border-radius:14px!important;
+ box-shadow:0 4px 16px rgba(26,48,66,.045);
+}
+html[data-theme="light"] nav button{
+ color:#53697b!important;
+ border-radius:9px!important;
+}
+html[data-theme="light"] nav button.active{
+ background:#e2eef8!important;
+ color:#1e6598!important;
+ border:1px solid #c1d9eb!important;
+ box-shadow:inset 0 1px #fff,0 2px 6px rgba(40,108,168,.07)!important;
+}
+html[data-theme="light"] main{color:#172b3d}
+html[data-theme="light"] .page-heading{
+ border-bottom:1px solid #dbe4ea!important;
+}
+html[data-theme="light"] .page-heading:before{background:#2c79aa!important}
+html[data-theme="light"] .page-heading h1,
+html[data-theme="light"] h1,html[data-theme="light"] h2,
+html[data-theme="light"] h3{color:#172b3d!important}
+html[data-theme="light"] .eyebrow{color:#286f9f!important}
+html[data-theme="light"] .card,
+html[data-theme="light"] .stadium,
+html[data-theme="light"] .stadium-panel,
+html[data-theme="light"] .plan-group,
+html[data-theme="light"] .plan-card,
+html[data-theme="light"] .memory-note,
+html[data-theme="light"] .memory-photo-card,
+html[data-theme="light"] .memory-note-card,
+html[data-theme="light"] .match,
+html[data-theme="light"] .match-card-v2,
+html[data-theme="light"] .match-tools,
+html[data-theme="light"] .match-search-panel,
+html[data-theme="light"] .match-reminder-panel,
+html[data-theme="light"] .ticket-upload-panel,
+html[data-theme="light"] .ticket-asset,
+html[data-theme="light"] .destination-card,
+html[data-theme="light"] .passport-ground,
+html[data-theme="light"] .passport-badge,
+html[data-theme="light"] .stat-tile,
+html[data-theme="light"] .home-metric,
+html[data-theme="light"] .season-summary,
+html[data-theme="light"] .team-profile,
+html[data-theme="light"] .trip-planner,
+html[data-theme="light"] .trip-summary,
+html[data-theme="light"] .journey-entry,
+html[data-theme="light"] .explore-feature,
+html[data-theme="light"] .challenge-card,
+html[data-theme="light"] .dashboard-feature,
+html[data-theme="light"] .dashboard-shortcut,
+html[data-theme="light"] .modalbox,
+html[data-theme="light"] .empty{
+ background:#fff!important;
+ color:#172b3d!important;
+ border:1px solid #dce5eb!important;
+ border-radius:14px!important;
+ box-shadow:var(--light-shadow)!important;
+}
+html[data-theme="light"] .home-hero,
+html[data-theme="light"] .premium-dashboard-hero{
+ background:linear-gradient(120deg,#e7f0f6 0%,#f8fbfd 58%,#e6f0f6 100%)!important;
+ border:1px solid #d4e2eb!important;
+ color:#172b3d!important;
+ box-shadow:0 12px 30px rgba(30,67,91,.08)!important;
+}
+html[data-theme="light"] .home-hero h1,
+html[data-theme="light"] .premium-dashboard-hero h1,
+html[data-theme="light"] .home-hero p{color:#172b3d!important}
+html[data-theme="light"] .home-hero em{color:#286f9f!important}
+html[data-theme="light"] button:not(.secondary):not(.danger),
+html[data-theme="light"] .btn{
+ background:#286f9f!important;
+ color:#fff!important;
+ border:1px solid #286f9f!important;
+ border-radius:9px!important;
+ box-shadow:0 3px 9px rgba(40,111,159,.14)!important;
+}
+html[data-theme="light"] button.secondary{
+ background:#f4f8fa!important;
+ color:#34566e!important;
+ border:1px solid #d5e0e7!important;
+ box-shadow:none!important;
+}
+html[data-theme="light"] button.danger{
+ background:#fff3f3!important;color:#a93643!important;border:1px solid #efcdd1!important;
+}
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea{
+ background:#fbfdfe!important;
+ color:#172b3d!important;
+ border:1px solid #cfdbe3!important;
+ border-radius:9px!important;
+ box-shadow:inset 0 1px 2px rgba(25,49,67,.025)!important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder{color:#8a9aa7!important}
+html[data-theme="light"] input:focus,
+html[data-theme="light"] select:focus,
+html[data-theme="light"] textarea:focus{
+ border-color:#6b9fc2!important;
+ box-shadow:0 0 0 3px rgba(40,108,168,.12)!important;
+ outline:none!important;
+}
+html[data-theme="light"] label{color:#40596c!important}
+html[data-theme="light"] .badge,
+html[data-theme="light"] [class*="chip"],
+html[data-theme="light"] [class*="tag"]{
+ background:#edf4f8!important;color:#32678c!important;border-color:#d6e5ef!important;
+}
+html[data-theme="light"] .settings-toggle{background:#f7fafb!important;border:1px solid #e0e8ed!important;border-radius:10px;padding:12px!important}
+html[data-theme="light"] .settings-toggle input{accent-color:#286f9f!important}
+html[data-theme="light"] .settings-hint{color:#65788a!important}
+html[data-theme="light"] table{color:#172b3d!important}
+html[data-theme="light"] th{background:#edf3f7!important;color:#34566e!important}
+html[data-theme="light"] td{border-color:#e2e9ee!important}
+html[data-theme="light"] .auth-gate{background:#f3f6f8!important}
+html[data-theme="light"] .auth-box{background:#fff!important;color:#172b3d!important;border:1px solid #dce5eb!important;box-shadow:0 18px 48px rgba(30,55,76,.12)!important}
+html[data-theme="light"] .auth-box h1,
+html[data-theme="light"] .auth-box label{color:#172b3d!important}
+html[data-theme="light"] .auth-help{color:#65788a!important}
+@media(max-width:760px){
+ html[data-theme="light"] nav{background:rgba(250,252,253,.96)!important;box-shadow:0 5px 18px rgba(26,48,66,.1)!important}
+ html[data-theme="light"] .card,
+ html[data-theme="light"] .match-card-v2,
+ html[data-theme="light"] .stadium-panel,
+ html[data-theme="light"] .plan-card{box-shadow:0 4px 14px rgba(30,55,76,.055)!important}
+}
+
 </style>
 </head>
 <body>
