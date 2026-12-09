@@ -3760,11 +3760,12 @@ function openPremiumFeature(key){
  setTimeout(()=>{const target=$(feature.target);if(target){target.scrollIntoView({behavior:'smooth',block:'center'});if(key==='themes')target.focus?.({preventScroll:true});}},120);
 }
 function showPremiumPlans(){
- closeModal('premiumFeatureModal');
- setTimeout(()=>{
-  showPage('premium');
-  setTimeout(()=>document.querySelector('#premium .premium-pricing-grid')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
- },0);
+ const modal=$('premiumFeatureModal');if(modal)modal.classList.remove('open');
+ const currentPage=document.querySelector('.page.active')?.id||'home';
+ if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal==='premiumFeatureModal')history.replaceState({matchday:true,type:'root',page:currentPage},'',location.href);
+ premiumMenuSelection='';
+ showPage('premium');
+ setTimeout(()=>document.querySelector('#premium .premium-pricing-grid')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
 }
 function refreshPremiumUI(){
  const entitled=hasPremiumAccess();
