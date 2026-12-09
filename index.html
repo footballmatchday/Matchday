@@ -3337,7 +3337,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
     <div class="premium-wordmark">MATCHDAY <span>PREMIUM</span></div>
     <h1>Tu pasión. <em>Sin límites.</em></h1>
     <p>Más formas de descubrir, organizar y revivir cada experiencia futbolera.</p>
-    <span class="premium-status">LANZAMIENTO EN PREPARACIÓN</span>
+    <span id="premiumAccountStatus" class="premium-status" role="status" aria-live="polite">COMPROBANDO TU CUENTA…</span>
    </div>
    <div class="premium-hero-ball" aria-hidden="true">⚽</div>
   </div>
@@ -3708,6 +3708,8 @@ async function loadPremiumEntitlement(user){
 }
 function refreshPremiumUI(){
  const entitled=hasPremiumAccess();
+ const accountStatus=$('premiumAccountStatus');
+ if(accountStatus)accountStatus.textContent=entitled?'PREMIUM ACTIVO · ACCESO DE PRUEBA':(premiumEntitlementLoaded?'LANZAMIENTO EN PREPARACIÓN':'COMPROBANDO TU CUENTA…');
  ['.premium-groundhopper','.premium-stats-preview','.premium-season-preview','.premium-report-preview'].forEach(selector=>{const section=document.querySelector(selector);if(section)section.hidden=!entitled;});
  const lock=$('premiumLockedFeatures');if(lock)lock.hidden=entitled;
  const themeSelect=$('matchdayTheme');
