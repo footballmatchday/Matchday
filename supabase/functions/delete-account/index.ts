@@ -93,7 +93,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const authorization = req.headers.get("authorization") || "";
-    const tokenMatch = authorization.match(/^Bearer\\s+(.+)$/i);
+    const tokenMatch = authorization.match(/^Bearer\s+(.+)$/i);
     if (!tokenMatch) return json({ error: "Se necesita una sesión iniciada." }, 401, origin);
     const accessToken = tokenMatch[1];
 
