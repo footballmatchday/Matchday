@@ -3181,7 +3181,33 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 <style id="matchday-premium-ground-map">
 .premium-groundhopper{margin:34px 0}.premium-ground-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.premium-ground-metric{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-direction:column;gap:5px}.premium-ground-metric strong{font-size:25px}.premium-ground-metric span{font-size:10px;letter-spacing:1px;color:var(--muted)}.premium-ground-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:14px}.premium-ground-map-card,.premium-ground-list-card{min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px}.premium-ground-map-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.premium-ground-map-head div{display:grid;gap:4px}.premium-ground-map-head span{font-size:12px;color:var(--muted)}.premium-ground-map-tag{font-size:9px!important;letter-spacing:1px;padding:7px 9px;border-radius:20px;background:rgba(64,210,157,.1);color:var(--accent)!important}.premium-ground-map-card #premiumGroundMap{height:360px;min-height:260px;border-radius:12px;overflow:hidden;background:var(--surface)}.premium-ground-note{font-size:11px;color:var(--muted);padding-top:10px}.premium-ground-list-card label{display:block;font-size:12px;margin-bottom:8px}.premium-ground-list-card input{width:100%;margin-bottom:10px}.premium-ground-list{max-height:380px;overflow:auto;display:grid;gap:7px}.premium-ground-item{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer}.premium-ground-item>span:nth-child(2){min-width:0;display:grid;gap:4px;flex:1}.premium-ground-item b,.premium-ground-item small{overflow-wrap:anywhere}.premium-ground-item small{font-size:10px;color:var(--muted)}.premium-ground-pin{font-size:20px;color:var(--accent)}.premium-ground-arrow{color:var(--muted)}@media(max-width:720px){.premium-ground-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-ground-layout{grid-template-columns:1fr}.premium-ground-map-card #premiumGroundMap{height:300px}.premium-ground-list{max-height:300px}.premium-ground-map-tag{display:none}}
 </style>
-</head>
+<style id="premium-locked-menu">
+nav .premium-nav-item{display:flex;align-items:center;gap:4px;border-color:#c9a45c35;background:#c9a45c0a;color:var(--txt)}
+nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45c);color:var(--gold-bright,#e1c17b)}
+.premium-nav-lock{font-size:10px;line-height:1;opacity:.9}
+.premium-nav-lock[hidden]{display:none}
+.premium-feature-modal{max-width:520px}
+.premium-paywall-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
+.premium-paywall-price{padding:14px;border:1px solid var(--gold-soft,#8f7448);border-radius:13px;background:#c9a45c0b}
+.premium-paywall-price strong{display:block;font-size:25px;line-height:1.2;color:var(--gold-bright,#e1c17b)}
+.premium-paywall-price span{font-size:12px;color:var(--muted)}
+.premium-paywall-note{font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:520px){.premium-paywall-prices{grid-template-columns:1fr}}
+</style>
+<style id="premium-menu-redesign">
+#nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:11px max(14px,calc((100vw - 1180px)/2));background:rgba(8,19,34,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,164,92,.24);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+#nav::-webkit-scrollbar{display:none}#nav button{flex:0 0 auto;min-height:40px;padding:9px 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+#nav button:hover{background:rgba(201,164,92,.09);border-color:rgba(201,164,92,.28);color:var(--txt);transform:translateY(-1px)}
+#nav button.active{background:linear-gradient(135deg,rgba(201,164,92,.24),rgba(201,164,92,.10));border-color:#c9a45c;color:#f0d69d;box-shadow:inset 0 0 0 1px rgba(201,164,92,.08),0 4px 14px rgba(0,0,0,.14)}
+#nav [data-premium-feature="stats"]{margin-left:10px;position:relative}#nav [data-premium-feature="stats"]::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:1px;background:rgba(201,164,92,.34)}
+#nav .premium-nav-item{background:rgba(201,164,92,.045);border-color:rgba(201,164,92,.14);color:#cdbb95}#nav .premium-nav-item.active{color:#f5d994;background:linear-gradient(135deg,rgba(201,164,92,.28),rgba(201,164,92,.12))}#nav .premium-nav-lock{font-size:10px;filter:saturate(.7)}
+.premium-feature-page{max-width:1100px;margin:0 auto}.premium-feature-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 20px;padding:0 0 17px;border-bottom:1px solid rgba(201,164,92,.22)}.premium-feature-heading h1{margin:5px 0}.premium-back-button{flex:0 0 auto}
+.premium-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.premium-theme-option{display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:0}.premium-theme-option>div:last-child{padding:0 16px 16px}.premium-theme-option h2{margin:5px 0;font-size:17px}
+.premium-theme-swatch{height:125px;display:grid;place-items:center;font-size:38px;border-bottom:1px solid rgba(201,164,92,.24)}.champions-swatch{background:radial-gradient(circle at 70% 20%,#82632d,transparent 35%),linear-gradient(135deg,#242039,#0d1729);color:#e4c47d}.retro-swatch{background:radial-gradient(circle at 70% 20%,#667044,transparent 35%),linear-gradient(135deg,#35402b,#1a211a);color:#e5d39a}.neon-swatch{background:radial-gradient(circle at 70% 20%,#8145a4,transparent 38%),linear-gradient(135deg,#251d3d,#101020);color:#e5aaff}
+.premium-theme-status{padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
+@media(max-width:850px){#nav{justify-content:flex-start}#nav button{padding:9px 12px}.premium-theme-options{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#nav{top:0;padding:9px 10px;gap:5px}#nav button{min-height:38px;padding:8px 11px;font-size:11px}.premium-feature-heading{align-items:flex-start;flex-direction:column}.premium-back-button{width:auto}.premium-theme-options{grid-template-columns:1fr}}
+</style></head>
 <body>
 <section class="auth-gate" id="authGate">
  <div class="auth-box">
@@ -3201,7 +3227,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 </section>
 <header><div><div class="brand">MATCH<span>DAY</span> <small style="font-size:11px;color:#91a4bc">8.0</small></div><div class="sub">TU HISTORIA EN LOS ESTADIOS</div></div><div style="display:flex;align-items:center;gap:8px"><span id="accountEmail" class="muted" style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis"></span><button class="secondary" onclick="logout()">Salir</button><button onclick="event.stopPropagation();openMatch()">＋ Añadir partido</button></div></header>
 <nav id="nav" aria-label="Navegación principal">
-<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button data-page="explore">⌖ Explorar</button>
+<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats">▥ Estadísticas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons">▤ Temporadas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports">▧ Informes <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums">⌖ Estadios <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes">✧ Temas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button data-page="explore">⌖ Explorar</button>
 </nav>
 <main>
 <section class="page active" id="home">
@@ -3341,6 +3367,11 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    </div>
    <div class="premium-hero-ball" aria-hidden="true">⚽</div>
   </div>
+  <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREMIUM</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
+  <div class="premium-pricing-grid">
+   <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
+   <article class="premium-price-card premium-price-featured"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span></article>
+  </div>
   <div class="premium-section-heading"><div><span class="eyebrow">VENTAJAS EXCLUSIVAS</span><h2>Tu historia, todavía más completa</h2></div><p class="muted">Estas son las funciones que estamos preparando para Premium.</p></div>
   <div class="premium-feature-grid">
    <article class="premium-feature-card"><span class="premium-feature-icon">▥</span><div><h3>Estadísticas avanzadas</h3><p>Récords personales, comparativas entre temporadas y análisis de tus partidos.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
@@ -3382,33 +3413,32 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    <div class="premium-preview-notice"><strong>Acceso en pruebas:</strong> algunas cuentas autorizadas conservan Premium mientras desarrollamos la verificación de compras. Todavía no hay suscripciones ni cobros activos.</div>
    <p class="premium-data-promise">Tus partidos, fotos, entradas y recuerdos guardados seguirán siendo tuyos y permanecerán accesibles aunque algún día dejes de tener Premium.</p>
   </section>
-  <section class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
-   <div class="premium-section-heading"><div><span class="eyebrow">TU RECORRIDO FUTBOLERO</span><h2 id="premiumGroundhopperTitle">Mapa avanzado de estadios</h2></div><p class="muted">Todos los campos que has visitado, reunidos en un mapa interactivo.</p></div>
-   <div id="premiumGroundMetrics" class="premium-ground-metrics"></div>
-   <div class="premium-ground-layout"><div class="premium-ground-map-card"><div class="premium-ground-map-head"><div><b>Mis estadios en el mapa</b><span>Selecciona un marcador para abrir su ficha.</span></div><span class="premium-ground-map-tag">MAPA INTERACTIVO</span></div><div id="premiumGroundMap" role="application" aria-label="Mapa interactivo de estadios visitados"></div><div id="premiumGroundMapNote" class="premium-ground-note"></div></div>
-   <div class="premium-ground-list-card"><label for="premiumGroundSearch">Buscar estadio</label><input id="premiumGroundSearch" type="search" placeholder="Estadio, ciudad o país…" oninput="renderPremiumStadiumMap()"><div id="premiumGroundList" class="premium-ground-list"></div></div></div>
-  </section>
-  <section class="premium-stats-preview" aria-labelledby="premiumStatsTitle">
-   <div class="premium-section-heading"><div><span class="eyebrow">VISTA PREVIA</span><h2 id="premiumStatsTitle">Tus números, en profundidad</h2></div><p class="muted">Un resumen calculado con los partidos que ya tienes guardados.</p></div>
-   <div id="premiumStatsContent"><div class="premium-stats-empty">Preparando tus estadísticas…</div></div>
-  </section>
-  <section class="premium-season-preview" aria-labelledby="premiumSeasonTitle">
-   <div class="premium-section-heading"><div><span class="eyebrow">TU HISTORIA FUTBOLERA</span><h2 id="premiumSeasonTitle">Álbum de temporadas</h2></div><p class="muted">Tus recuerdos agrupados por temporadas, del 1 de julio al 30 de junio.</p></div>
-   <div id="premiumSeasonAlbums"><div class="premium-season-empty">Preparando tus temporadas…</div></div>
-  </section>
-  <section class="premium-report-preview" aria-labelledby="premiumReportTitle">
-   <div class="premium-section-heading"><div><span class="eyebrow">INFORME PERSONAL</span><h2 id="premiumReportTitle">Informes de temporada</h2></div><p class="muted">Un resumen detallado de cada temporada, calculado con tus partidos guardados.</p></div>
-   <div id="premiumSeasonReports"><div class="premium-report-empty">Preparando tus informes…</div></div>
-  </section>
-  <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREVISTOS</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
-  <div class="premium-pricing-grid">
-   <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
-   <article class="premium-price-card premium-price-featured"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span></article>
-  </div>
+  
+  
+  
+  
   <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay compras ni cobros activos; el acceso se concede únicamente a cuentas autorizadas para pruebas. La verificación de compras se conectará antes del lanzamiento.</p></div>
   <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
  </div>
 </section>
+<section class="page premium-feature-page" id="premiumStadiumPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · ESTADIOS</div><h1>Mapa avanzado de estadios</h1><p class="muted">Consulta tus estadios, ubicaciones y recorridos en una pantalla dedicada.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumStadiumSection" class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">TU RECORRIDO FUTBOLERO</span><h2 id="premiumGroundhopperTitle">Mapa avanzado de estadios</h2></div><p class="muted">Todos los campos que has visitado, reunidos en un mapa interactivo.</p></div>
+   <div id="premiumGroundMetrics" class="premium-ground-metrics"></div>
+   <div class="premium-ground-layout"><div class="premium-ground-map-card"><div class="premium-ground-map-head"><div><b>Mis estadios en el mapa</b><span>Selecciona un marcador para abrir su ficha.</span></div><span class="premium-ground-map-tag">MAPA INTERACTIVO</span></div><div id="premiumGroundMap" role="application" aria-label="Mapa interactivo de estadios visitados"></div><div id="premiumGroundMapNote" class="premium-ground-note"></div></div>
+   <div class="premium-ground-list-card"><label for="premiumGroundSearch">Buscar estadio</label><input id="premiumGroundSearch" type="search" placeholder="Estadio, ciudad o país…" oninput="renderPremiumStadiumMap()"><div id="premiumGroundList" class="premium-ground-list"></div></div></div>
+  </section></section>
+<section class="page premium-feature-page" id="premiumStatsPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · ESTADÍSTICAS</div><h1>Estadísticas avanzadas</h1><p class="muted">Analiza tus partidos, equipos, competiciones y récords personales.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumStatsSection" class="premium-stats-preview" aria-labelledby="premiumStatsTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">VISTA PREVIA</span><h2 id="premiumStatsTitle">Tus números, en profundidad</h2></div><p class="muted">Un resumen calculado con los partidos que ya tienes guardados.</p></div>
+   <div id="premiumStatsContent"><div class="premium-stats-empty">Preparando tus estadísticas…</div></div>
+  </section></section>
+<section class="page premium-feature-page" id="premiumSeasonsPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · TEMPORADAS</div><h1>Álbumes por temporada</h1><p class="muted">Cada temporada reúne sus partidos, fotos, equipos y estadios.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumSeasonSection" class="premium-season-preview" aria-labelledby="premiumSeasonTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">TU HISTORIA FUTBOLERA</span><h2 id="premiumSeasonTitle">Álbum de temporadas</h2></div><p class="muted">Tus recuerdos agrupados por temporadas, del 1 de julio al 30 de junio.</p></div>
+   <div id="premiumSeasonAlbums"><div class="premium-season-empty">Preparando tus temporadas…</div></div>
+  </section></section>
+<section class="page premium-feature-page" id="premiumReportsPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · INFORMES</div><h1>Informes de temporada</h1><p class="muted">Consulta los resúmenes y la evolución de cada temporada.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumReportSection" class="premium-report-preview" aria-labelledby="premiumReportTitle">
+   <div class="premium-section-heading"><div><span class="eyebrow">INFORME PERSONAL</span><h2 id="premiumReportTitle">Informes de temporada</h2></div><p class="muted">Un resumen detallado de cada temporada, calculado con tus partidos guardados.</p></div>
+   <div id="premiumSeasonReports"><div class="premium-report-empty">Preparando tus informes…</div></div>
+  </section></section><section class="page premium-feature-page" id="premiumThemesPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · PERSONALIZACIÓN</div><h1>Temas exclusivos</h1><p class="muted">Dale a MATCHDAY una identidad visual propia con estilos especiales.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><div class="premium-theme-options"><article class="card premium-theme-option"><div class="premium-theme-swatch champions-swatch">✦</div><div><span class="eyebrow">ELEGANTE · DORADO</span><h2>Noche de Champions</h2><p class="muted">Una estética nocturna con detalles dorados.</p><button type="button" onclick="setPremiumTheme('champions')">Aplicar tema</button></div></article><article class="card premium-theme-option"><div class="premium-theme-swatch retro-swatch">⚽</div><div><span class="eyebrow">CLÁSICO · VINTAGE</span><h2>Fútbol clásico</h2><p class="muted">Una apariencia inspirada en el fútbol de siempre.</p><button type="button" onclick="setPremiumTheme('retro')">Aplicar tema</button></div></article><article class="card premium-theme-option"><div class="premium-theme-swatch neon-swatch">✧</div><div><span class="eyebrow">ELÉCTRICO · NOCTURNO</span><h2>Neón de estadio</h2><p class="muted">Contrastes luminosos para una experiencia diferente.</p><button type="button" onclick="setPremiumTheme('neon')">Aplicar tema</button></div></article></div><p id="premiumThemeStatus" class="premium-theme-status" role="status" aria-live="polite">Elige un estilo para personalizar tu MATCHDAY.</p></section>
 <section class="page" id="more">
  <div class="page-heading"><div><div class="eyebrow">AJUSTES Y UTILIDADES</div><h1>Herramientas</h1><p class="muted">Aquí solo encontrarás utilidades de la aplicación. Tus partidos, estadios, pasaporte y colección tienen sus propias secciones en Explorar.</p></div></div>
  <div class="settings-grid">
@@ -3438,6 +3468,19 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
 <div class="toolbar"><button type="submit" id="deleteAccountSubmit" style="background:#b42318">Eliminar definitivamente</button><button type="button" class="secondary" onclick="closeModal('deleteAccountModal')">Cancelar</button></div>
 <div id="deleteAccountStatus" class="meta" role="status"></div>
 </form></div></div>
+<div class="modal" id="premiumFeatureModal" role="dialog" aria-modal="true" aria-labelledby="premiumFeatureModalTitle">
+ <div class="modalbox premium-feature-modal">
+  <div class="modalhead"><h2 id="premiumFeatureModalTitle">Función Premium</h2><button class="close" type="button" onclick="closeModal('premiumFeatureModal')" aria-label="Cerrar">×</button></div>
+  <div class="eyebrow">🔒 CONTENIDO EXCLUSIVO</div>
+  <p id="premiumFeatureModalDescription">Esta función requiere MATCHDAY PREMIUM.</p>
+  <div class="premium-paywall-prices">
+   <div class="premium-paywall-price"><strong>1,99 €</strong><span>por mes</span></div>
+   <div class="premium-paywall-price"><strong>14,99 €</strong><span>por año</span></div>
+  </div>
+  <p class="premium-paywall-note">Precios previstos. Las compras todavía no están activas; podrás suscribirte cuando se habilite el sistema de pago.</p>
+  <div class="toolbar"><button type="button" onclick="showPremiumPlans()">Ver planes y ventajas</button><button type="button" class="secondary" onclick="closeModal('premiumFeatureModal')">Ahora no</button></div>
+ </div>
+</div>
 <footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
 <div class="modal" id="matchModal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Añadir partido</h2><button class="close" onclick="closeModal('matchModal')">×</button></div>
 <div class="match-search-panel">
@@ -3526,8 +3569,8 @@ function applyMatchdayPreferences(){
  document.documentElement.dataset.density=density;
  document.documentElement.dataset.reducedMotion=p.reducedMotion?'true':'false';
  document.documentElement.lang=lang;
- const currency=getMatchdayCurrency(),t=MATCHDAY_TEXTS[lang]||MATCHDAY_TEXTS.es,nav=document.querySelectorAll('#nav button');
- ['home','agenda','collection','explore'].forEach((key,i)=>{if(nav[i])nav[i].textContent=t[key]});
+ const currency=getMatchdayCurrency(),t=MATCHDAY_TEXTS[lang]||MATCHDAY_TEXTS.es;
+ [['home','home'],['calendar','agenda'],['collection','collection'],['explore','explore']].forEach(([page,key])=>{const button=document.querySelector('#nav button[data-page="'+page+'"]');if(button)button.textContent=t[key]});
  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  put('installTitle',t.install);put('installDescription',t.installDesc);put('backupTitle',t.backup);put('backupDescription',t.backupDesc);put('exportBackupBtn',t.export);
  const importLabel=$('importBackupLabel');if(importLabel&&importLabel.firstChild)importLabel.firstChild.textContent=t.import;
@@ -3706,16 +3749,42 @@ async function loadPremiumEntitlement(user){
   return false;
  }
 }
+let premiumMenuSelection='';
+const PREMIUM_MENU_FEATURES={stats:{title:'Estadísticas avanzadas',description:'Desbloquea récords personales, comparativas y análisis detallados de tus partidos.',page:'premiumStatsPage'},seasons:{title:'Álbumes por temporada',description:'Organiza tus partidos, fotografías y recuerdos en álbumes futboleros por temporada.',page:'premiumSeasonsPage'},reports:{title:'Informes de temporada',description:'Consulta resúmenes detallados de tus partidos, goles, estadios y actividad.',page:'premiumReportsPage'},stadiums:{title:'Mapa avanzado de estadios',description:'Descubre en un mapa interactivo los estadios que has visitado y tus recorridos.',page:'premiumStadiumPage'},themes:{title:'Temas exclusivos',description:'Personaliza MATCHDAY con los estilos Noche de Champions, Fútbol clásico y Neón de estadio.',page:'premiumThemesPage'}};
+function updatePremiumNavActive(pageName){
+ const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
+ const navPage=['premium','stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
+ document.querySelectorAll('#nav button').forEach(button=>{
+  const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage;
+  button.classList.toggle('active',selected);
+  if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
+}
+function openPremiumFeature(key){
+ const feature=PREMIUM_MENU_FEATURES[key];if(!feature)return;premiumMenuSelection=key;
+ if(!hasPremiumAccess()){updatePremiumNavActive(document.querySelector('.page.active')?.id||'home');$('premiumFeatureModalTitle').textContent=feature.title;$('premiumFeatureModalDescription').textContent=feature.description+' Esta función requiere MATCHDAY PREMIUM.';openRouteModal('premiumFeatureModal');return;}
+ showPage(feature.page,key);
+}
+function showPremiumPlans(){
+ const modal=$('premiumFeatureModal');if(modal)modal.classList.remove('open');
+ const currentPage=document.querySelector('.page.active')?.id||'home';
+ if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal==='premiumFeatureModal')history.replaceState({matchday:true,type:'root',page:currentPage},'',location.href);
+ premiumMenuSelection='';showPage('premium');setTimeout(()=>document.querySelector('#premium .premium-pricing-grid')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+function setPremiumTheme(theme){
+ if(!hasPremiumAccess()){openPremiumFeature('themes');return;}
+ updateMatchdayPreference('theme',theme);
+ const status=$('premiumThemeStatus');if(status)status.textContent='Tema aplicado: '+({champions:'Noche de Champions',retro:'Fútbol clásico',neon:'Neón de estadio'}[theme]||theme)+'.';
+ document.querySelectorAll('.premium-theme-option button').forEach(button=>button.textContent=button.getAttribute('onclick')?.includes("'"+theme+"'")?'Tema aplicado':'Aplicar tema');
+}
 function refreshPremiumUI(){
- const entitled=hasPremiumAccess();
- const accountStatus=$('premiumAccountStatus');
+ const entitled=hasPremiumAccess(),accountStatus=$('premiumAccountStatus');
  if(accountStatus)accountStatus.textContent=entitled?'PREMIUM ACTIVO · ACCESO DE PRUEBA':(premiumEntitlementLoaded?'LANZAMIENTO EN PREPARACIÓN':'COMPROBANDO TU CUENTA…');
  ['.premium-groundhopper','.premium-stats-preview','.premium-season-preview','.premium-report-preview'].forEach(selector=>{const section=document.querySelector(selector);if(section)section.hidden=!entitled;});
  const lock=$('premiumLockedFeatures');if(lock)lock.hidden=entitled;
- const themeSelect=$('matchdayTheme');
- if(themeSelect)[...themeSelect.options].forEach(option=>{if(PREMIUM_THEME_VALUES.has(option.value))option.disabled=!entitled;});
- const hint=document.querySelector('#more .settings-card .settings-hint');
- if(hint)hint.textContent=entitled?'Premium está activo en esta cuenta. Tus temas exclusivos están disponibles.':'Los temas exclusivos requieren MATCHDAY PREMIUM. Tus preferencias guardadas no se eliminan.';
+ document.querySelectorAll('#nav [data-premium-feature]').forEach(button=>{const lockIcon=button.querySelector('.premium-nav-lock');if(lockIcon)lockIcon.hidden=entitled;button.classList.toggle('premium-nav-unlocked',entitled);const label=button.textContent.replace('🔒','').trim();button.setAttribute('aria-label',entitled?label:label+'; requiere MATCHDAY PREMIUM');});
+ const themeSelect=$('matchdayTheme');if(themeSelect)[...themeSelect.options].forEach(option=>{if(PREMIUM_THEME_VALUES.has(option.value))option.disabled=!entitled;});
+ const hint=document.querySelector('#more .settings-card .settings-hint');if(hint)hint.textContent=entitled?'Premium está activo en esta cuenta. Tus temas exclusivos también están disponibles en Temas.':'Los temas exclusivos requieren MATCHDAY PREMIUM. Tus preferencias guardadas no se eliminan.';
 }
 async function activateSession(user){
  if(!user)return;
@@ -4008,9 +4077,28 @@ function focusPremiumStadium(key){
  const marker=premiumMapMarkers.find(m=>m.stadiumKey===key);if(!marker){const st=getStadiums().find(s=>stadiumKey(s)===key);if(st&&!hasStadiumCoordinates(st))alert('Este estadio todavía no tiene coordenadas. Edita uno de sus partidos para localizarlo.');return;}
  premiumMap.setView(marker.getLatLng(),15,{animate:true});marker.openPopup();
 }
-function renderPage(name){if(name==='premium'){refreshPremiumUI();if(hasPremiumAccess()){renderPremiumStats();renderPremiumSeasonAlbums();renderPremiumSeasonReports();setTimeout(()=>{if(hasPremiumAccess())renderPremiumStadiumMap();},120);}}if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
-function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderPage(name){
+ const premiumEntry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===name);
+ if(premiumEntry&&!hasPremiumAccess()){openPremiumFeature(premiumEntry[0]);return;}
+ if(!['premium','more'].includes(name)&&!premiumEntry)premiumMenuSelection='';
+ if(name==='premium')refreshPremiumUI();
+ if(name==='premiumStatsPage')renderPremiumStats();
+ if(name==='premiumSeasonsPage')renderPremiumSeasonAlbums();
+ if(name==='premiumReportsPage')renderPremiumSeasonReports();
+ if(name==='premiumStadiumPage')setTimeout(()=>{if(hasPremiumAccess())renderPremiumStadiumMap();},120);
+ if(name==='premiumThemesPage'){applyMatchdayPreferences();const theme=readMatchdayPreferences().theme,status=$('premiumThemeStatus');if(status)status.textContent='Tema actual: '+({champions:'Noche de Champions',retro:'Fútbol clásico',neon:'Neón de estadio'}[theme]||'Otro estilo')+'.';document.querySelectorAll('.premium-theme-option button').forEach(button=>button.textContent=button.getAttribute('onclick')?.includes("'"+theme+"'")?'Tema aplicado':'Aplicar tema');}
+ if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));updatePremiumNavActive(name);
+ if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();
+ document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'});
+}
+function showPage(name,premiumFeatureKey=''){
+ if(!document.getElementById(name))return;
+ const premiumEntry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===name);if(premiumEntry&&!hasPremiumAccess()){openPremiumFeature(premiumEntry[0]);return;}
+ premiumMenuSelection=premiumFeatureKey;const current=document.querySelector('.page.active')?.id||'home';if(current===name){updatePremiumNavActive(name);return;}
+ history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
  const menuPages=['home','calendar','collection','explore','premium'];
@@ -4038,7 +4126,9 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
   const now=performance.now(),dt=Math.max(1,now-gesture.lastTime);
   gesture.velocity=(e.clientX-gesture.lastX)/dt;
   gesture.lastX=e.clientX;gesture.lastTime=now;
-  const index=menuPages.indexOf(document.querySelector('nav button.active')?.dataset.page||'home');
+  const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  if(!menuPages.includes(current)){reset();return;}
+  const index=menuPages.indexOf(current);
   const atEdge=(dx>0&&index===0)||(dx<0&&index===menuPages.length-1);
   const resisted=atEdge?dx*.16:dx*.34;
   page.style.transition='none';
@@ -4052,6 +4142,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.data
   const committed=Math.abs(dx)>=threshold||(Math.abs(dx)>28&&speed>.48);
   const horizontal=Math.abs(dx)>Math.abs(dy)*1.2;
   const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  if(!menuPages.includes(current)){reset();return;}
   const index=menuPages.indexOf(current);
   const next=committed&&horizontal?menuPages[index+(dx<0?1:-1)]:null;
   const nextPage=next?document.getElementById(next):null;
@@ -4146,7 +4237,7 @@ function openLeagueCatalogCountry(country){
 function showLeagueCatalogCountries(){leagueCatalogSelected='';$('leagueCatalogCountryView').hidden=true;$('leagueCatalogCountries').hidden=false;renderLeagueCatalog();}
 
 function openRouteModal(id){const modal=$(id);if(!modal)return;modal.classList.add('open');history.pushState({matchday:true,type:'modal',modal:id,page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
-function handleMatchdayPopState(event){const state=event.state;if(state&&state.matchday){if(state.type==='modal'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}if(state.type==='page'&&state.page){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page);return}if(state.type==='root'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page||'home');return}}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
+function handleMatchdayPopState(event){const state=event.state;if(state&&state.matchday){if(state.type==='modal'){if(state.modal==='premiumFeatureModal'){premiumMenuSelection='';updatePremiumNavActive(document.querySelector('.page.active')?.id||'home')}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));return}if(state.type==='page'&&state.page){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page);return}if(state.type==='root'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));renderPage(state.page||'home');return}}document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href)}
 if(!history.state||!history.state.matchday)history.replaceState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
 history.pushState({matchday:true,type:'root',page:document.querySelector('.page.active')?.id||'home'},'',location.href);
 window.addEventListener('popstate',handleMatchdayPopState);
@@ -4645,7 +4736,7 @@ async function loadMatchDetails(id,forceRefresh=false){
   const status=$("matchAutoStatus");if(status)status.textContent=event?"Consulta completada. Solo se han consultado el resultado y los datos básicos.":"No se encontró el encuentro en la fuente gratuita. No se han consultado estadísticas ni alineaciones.";
  }catch(error){const status=$("matchAutoStatus");if(status)status.textContent="No se pudo consultar el encuentro: "+String(error&&error.message||error);host.innerHTML=hero+personalMatchDetails(m);}
 }
-function closeModal(id){const modal=$(id);if(!modal)return;if(modal.classList.contains('open')){if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal===id){history.back();return}modal.classList.remove('open')}}
+function closeModal(id){const modal=$(id);if(!modal)return;if(id==='premiumFeatureModal'){premiumMenuSelection='';updatePremiumNavActive(document.querySelector('.page.active')?.id||'home');}if(modal.classList.contains('open')){if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal===id){history.back();return}modal.classList.remove('open')}}
 let matchTeamSearchTokens={home:0,away:0};
 async function searchMatchTeam(side){
  const input=$(side+'Team'),host=$(side+'TeamSuggestions'),preview=$(side+'TeamCrestPreview'),query=input.value.trim(),token=++matchTeamSearchTokens[side];
