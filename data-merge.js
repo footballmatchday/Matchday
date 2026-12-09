@@ -6,7 +6,9 @@
     cloudRows
       .filter(item => !item || item.id == null || !deleted.has(String(item.id)))
       .forEach(item => records.set(item && item.id != null ? 'id:' + item.id : 'cloud:' + JSON.stringify(item), item));
-    localRows.forEach(item => records.set(item && item.id != null ? 'id:' + item.id : 'local:' + JSON.stringify(item), item));
+    localRows
+      .filter(item => !item || item.id == null || !deleted.has(String(item.id)))
+      .forEach(item => records.set(item && item.id != null ? 'id:' + item.id : 'local:' + JSON.stringify(item), item));
     return [...records.values()];
   }
   const api = Object.freeze({ mergeRecordsById });
