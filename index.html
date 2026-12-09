@@ -3207,7 +3207,54 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
 .premium-theme-status{padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
 @media(max-width:850px){#nav{justify-content:flex-start}#nav button{padding:9px 12px}.premium-theme-options{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){#nav{top:0;padding:9px 10px;gap:5px}#nav button{min-height:38px;padding:8px 11px;font-size:11px}.premium-feature-heading{align-items:flex-start;flex-direction:column}.premium-back-button{width:auto}.premium-theme-options{grid-template-columns:1fr}}
-</style></head>
+</style>
+<style id="matchday-sidebar-navigation">
+:root{--sidebar-width:268px}
+body{padding-left:var(--sidebar-width)!important}
+header{position:sticky!important;top:0!important;z-index:35!important;width:100%!important;margin:0!important;padding:13px 22px!important;display:flex!important;justify-content:flex-start!important;gap:16px!important;min-height:76px}
+.header-brand{display:grid;gap:2px;min-width:170px}.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.menu-toggle{display:none!important}
+#nav{position:fixed!important;inset:0 auto 0 0!important;width:var(--sidebar-width)!important;height:100dvh!important;z-index:80!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;padding:18px 14px!important;overflow-y:auto!important;overflow-x:hidden!important;background:linear-gradient(180deg,#091626 0%,#07111f 100%)!important;border:0!important;border-right:1px solid rgba(201,164,92,.28)!important;border-radius:0!important;box-shadow:12px 0 36px rgba(0,0,0,.24)!important;backdrop-filter:blur(20px)!important;transform:none!important}
+#nav .sidebar-brand{display:flex;align-items:center;gap:11px;padding:4px 5px 20px;margin-bottom:10px;border-bottom:1px solid rgba(201,164,92,.22)}
+.sidebar-brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#d9bd7a,#8e6d37);color:#101827;font-size:23px;font-weight:950}
+.sidebar-brand>div{display:grid;gap:3px}.sidebar-brand strong{font-size:15px;letter-spacing:1.6px;color:#f1dfb8}.sidebar-brand small{font-size:9px;letter-spacing:1.5px;color:#8495aa}.sidebar-close{display:none!important;margin-left:auto!important;padding:4px 10px!important;font-size:24px!important}
+#nav .sidebar-label{padding:10px 11px 5px;color:#71849a;font-size:9px;font-weight:900;letter-spacing:1.7px}
+#nav button{width:100%!important;min-width:0!important;min-height:45px!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:10px 12px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:#9eafc2!important;text-align:left!important;font-size:13px!important;font-weight:750!important;letter-spacing:.01em!important;white-space:nowrap!important;transform:none!important;box-shadow:none!important}
+#nav button .nav-icon{width:23px;flex:0 0 23px;text-align:center;font-size:17px;color:#a6b5c5}
+#nav button>span:nth-child(2){flex:1;min-width:0}
+#nav button:hover{background:rgba(255,255,255,.055)!important;border-color:rgba(201,164,92,.16)!important;color:#f2e4c4!important}
+#nav button.active{background:linear-gradient(100deg,rgba(201,164,92,.23),rgba(201,164,92,.07))!important;border-color:rgba(201,164,92,.42)!important;color:#f1d99f!important;box-shadow:inset 3px 0 #c9a45c!important}
+#nav button.active .nav-icon{color:#e6c77e}
+#nav .premium-sidebar-label{margin-top:10px;padding-top:16px;border-top:1px solid rgba(201,164,92,.18)}
+#nav .premium-nav-item{background:rgba(201,164,92,.035)!important;color:#c5b796!important}
+#nav .premium-nav-item.active{background:linear-gradient(100deg,rgba(201,164,92,.24),rgba(201,164,92,.08))!important;color:#f3dba0!important}
+#nav .premium-nav-lock{margin-left:auto;font-size:10px;opacity:.85}
+#nav .premium-nav-lock[hidden]{display:none!important}
+#nav .sidebar-spacer{flex:1;min-height:14px}
+#nav .sidebar-footer{padding:15px 10px 4px;margin-top:12px;border-top:1px solid rgba(201,164,92,.16);color:#60748b;font-size:9px;letter-spacing:1.3px;text-align:center}
+.sidebar-backdrop{display:none!important}
+main{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+footer{margin-left:0!important}
+.premium-price-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.premium-plan-select{margin-top:8px;width:100%;min-height:42px;border-radius:10px!important}
+.premium-price-card.selected{border-color:#c9a45c!important;box-shadow:0 0 0 1px rgba(201,164,92,.45),0 12px 28px rgba(0,0,0,.2)!important}
+.premium-plan-selection{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 25px;padding:15px 17px;border:1px solid rgba(201,164,92,.3);border-radius:14px;background:rgba(201,164,92,.06)}
+.premium-plan-selection p{margin:0;color:var(--muted);font-size:13px}.premium-plan-selection strong{color:var(--gold-bright,#e1c17b)}
+@media(max-width:760px){
+ body{padding-left:0!important}
+ header{position:sticky!important;top:0!important;width:100%!important;padding:10px 12px!important;gap:9px!important;min-height:65px}
+ .menu-toggle{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;flex:0 0 40px!important;padding:0!important;border-radius:11px!important;background:rgba(201,164,92,.12)!important;border:1px solid rgba(201,164,92,.28)!important;color:#e5cc91!important;font-size:21px!important}
+ .header-brand{min-width:0}.header-brand .brand{font-size:20px}.header-brand .sub{font-size:8px}.header-actions{gap:5px}.header-actions #accountEmail{display:none}.header-actions button{padding:8px 9px!important;font-size:10px!important}
+ #nav{width:min(310px,86vw)!important;transform:translateX(-105%)!important;transition:transform .24s ease!important;box-shadow:18px 0 45px rgba(0,0,0,.42)!important;padding-top:calc(18px + env(safe-area-inset-top))!important}
+ body.sidebar-open #nav{transform:translateX(0)!important}
+ .sidebar-close{display:block!important}
+ .sidebar-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:70!important;border:0!important;border-radius:0!important;background:rgba(0,0,0,.58)!important;opacity:0!important;pointer-events:none!important;transition:opacity .24s ease!important}
+ body.sidebar-open .sidebar-backdrop{opacity:1!important;pointer-events:auto!important}
+ .premium-plan-selection{align-items:stretch;flex-direction:column}
+}
+@media(min-width:761px){#nav{transform:none!important}}
+@media(prefers-reduced-motion:reduce){#nav,.sidebar-backdrop{transition:none!important}}
+</style>
+</head>
 <body>
 <section class="auth-gate" id="authGate">
  <div class="auth-box">
@@ -3225,10 +3272,15 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
   <div class="auth-msg" id="authMsg" role="status"></div>
  </div>
 </section>
-<header><div><div class="brand">MATCH<span>DAY</span> <small style="font-size:11px;color:#91a4bc">8.0</small></div><div class="sub">TU HISTORIA EN LOS ESTADIOS</div></div><div style="display:flex;align-items:center;gap:8px"><span id="accountEmail" class="muted" style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis"></span><button class="secondary" onclick="logout()">Salir</button><button onclick="event.stopPropagation();openMatch()">＋ Añadir partido</button></div></header>
+<header><button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav" onclick="toggleSidebar()">☰</button><div class="header-brand"><div class="brand">MATCH<span>DAY</span> <small style="font-size:11px;color:#91a4bc">8.0</small></div><div class="sub">TU HISTORIA EN LOS ESTADIOS</div></div><div class="header-actions"><span id="accountEmail" class="muted" style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis"></span><button class="secondary" onclick="logout()">Salir</button><button onclick="event.stopPropagation();openMatch()">＋ Añadir partido</button></div></header>
 <nav id="nav" aria-label="Navegación principal">
-<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats">▥ Estadísticas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons">▤ Temporadas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports">▧ Informes <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums">⌖ Estadios <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes">✧ Temas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button data-page="explore">⌖ Explorar</button>
-</nav>
+<div class="sidebar-brand"><span class="sidebar-brand-mark">M</span><div><strong>MATCHDAY</strong><small>MENÚ PRINCIPAL</small></div><button type="button" class="sidebar-close" aria-label="Cerrar menú" onclick="closeSidebar()">×</button></div>
+<div class="sidebar-label">TU ESPACIO</div>
+<button class="active" data-page="home"><span class="nav-icon">⌂</span><span>Inicio</span></button><button data-page="calendar"><span class="nav-icon">▦</span><span>Agenda</span></button><button data-page="collection"><span class="nav-icon">▧</span><span>Colección</span></button>
+<div class="sidebar-label premium-sidebar-label">MATCHDAY PREMIUM</div>
+<button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats"><span class="nav-icon">▥</span><span>Estadísticas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons"><span class="nav-icon">▤</span><span>Temporadas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports"><span class="nav-icon">▧</span><span>Informes</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums"><span class="nav-icon">⌖</span><span>Estadios</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes"><span class="nav-icon">✧</span><span>Temas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<div class="sidebar-spacer"></div><div class="sidebar-label">DESCUBRIR</div><button data-page="explore"><span class="nav-icon">⌖</span><span>Explorar</span></button><div class="sidebar-footer">TU HISTORIA EN LOS ESTADIOS</div>
+</nav><button type="button" id="sidebarBackdrop" class="sidebar-backdrop" aria-label="Cerrar menú" onclick="closeSidebar()"></button>
 <main>
 <section class="page active" id="home">
  <div class="dashboard-topline"><span class="dashboard-kicker">MATCHDAY <i>·</i> TU VIDA EN EL FÚTBOL</span><span class="dashboard-live"><span></span> TU ARCHIVO PERSONAL</span></div>
@@ -3369,9 +3421,10 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
   </div>
   <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREMIUM</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
   <div class="premium-pricing-grid">
-   <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
-   <article class="premium-price-card premium-price-featured"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span></article>
+   <article class="premium-price-card" data-plan-card="monthly"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span><button type="button" class="secondary premium-plan-select" onclick="selectPremiumPlan('monthly')">Elegir mensual</button></article>
+   <article class="premium-price-card premium-price-featured" data-plan-card="annual"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span><button type="button" class="premium-plan-select" onclick="selectPremiumPlan('annual')">Elegir anual</button></article>
   </div>
+  <div class="premium-plan-selection" id="premiumPlanSelection" aria-live="polite"><p>Selecciona una tarifa para ver el resumen antes de continuar.</p><button type="button" id="premiumPlanContinue" disabled onclick="continuePremiumPlan()">Continuar</button></div>
   <div class="premium-section-heading"><div><span class="eyebrow">VENTAJAS EXCLUSIVAS</span><h2>Tu historia, todavía más completa</h2></div><p class="muted">Estas son las funciones que estamos preparando para Premium.</p></div>
   <div class="premium-feature-grid">
    <article class="premium-feature-card"><span class="premium-feature-icon">▥</span><div><h3>Estadísticas avanzadas</h3><p>Récords personales, comparativas entre temporadas y análisis de tus partidos.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
@@ -3750,6 +3803,12 @@ async function loadPremiumEntitlement(user){
  }
 }
 let premiumMenuSelection='';
+let selectedPremiumPlan='';
+function toggleSidebar(){const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);const toggle=$('menuToggle');if(toggle){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');}}
+function closeSidebar(){document.body.classList.remove('sidebar-open');const toggle=$('menuToggle');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú');}}
+function selectPremiumPlan(plan){if(!['monthly','annual'].includes(plan))return;selectedPremiumPlan=plan;document.querySelectorAll('[data-plan-card]').forEach(card=>card.classList.toggle('selected',card.dataset.planCard===plan));const summary=$('premiumPlanSelection');const button=$('premiumPlanContinue');if(summary){const label=plan==='monthly'?'Mensual · 1,99 € cada mes':'Anual · 14,99 € cada año';summary.querySelector('p').innerHTML='Tarifa seleccionada: <strong>'+label+'</strong>. Todavía no se realizará ningún cobro.';}if(button)button.disabled=false;}
+function continuePremiumPlan(){if(!selectedPremiumPlan)return;const label=selectedPremiumPlan==='monthly'?'Mensual · 1,99 €/mes':'Anual · 14,99 €/año';const summary=$('premiumPlanSelection');if(summary){summary.querySelector('p').innerHTML='<strong>'+label+'</strong> seleccionada. El sistema de pagos todavía no está conectado: no introduzcas datos bancarios y no se realizará ningún cargo.';summary.scrollIntoView({behavior:'smooth',block:'center'});}}
+
 const PREMIUM_MENU_FEATURES={stats:{title:'Estadísticas avanzadas',description:'Desbloquea récords personales, comparativas y análisis detallados de tus partidos.',page:'premiumStatsPage'},seasons:{title:'Álbumes por temporada',description:'Organiza tus partidos, fotografías y recuerdos en álbumes futboleros por temporada.',page:'premiumSeasonsPage'},reports:{title:'Informes de temporada',description:'Consulta resúmenes detallados de tus partidos, goles, estadios y actividad.',page:'premiumReportsPage'},stadiums:{title:'Mapa avanzado de estadios',description:'Descubre en un mapa interactivo los estadios que has visitado y tus recorridos.',page:'premiumStadiumPage'},themes:{title:'Temas exclusivos',description:'Personaliza MATCHDAY con los estilos Noche de Champions, Fútbol clásico y Neón de estadio.',page:'premiumThemesPage'}};
 function updatePremiumNavActive(pageName){
  const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
@@ -4098,7 +4157,7 @@ function showPage(name,premiumFeatureKey=''){
  premiumMenuSelection=premiumFeatureKey;const current=document.querySelector('.page.active')?.id||'home';if(current===name){updatePremiumNavActive(name);return;}
  history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name);
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page));
+document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{closeSidebar();b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page);});
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
  const menuPages=['home','calendar','collection','explore','premium'];
