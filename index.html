@@ -3623,7 +3623,7 @@ function applyMatchdayPreferences(){
  document.documentElement.dataset.reducedMotion=p.reducedMotion?'true':'false';
  document.documentElement.lang=lang;
  const currency=getMatchdayCurrency(),t=MATCHDAY_TEXTS[lang]||MATCHDAY_TEXTS.es;
- [['home','home'],['calendar','agenda'],['collection','collection'],['explore','explore']].forEach(([page,key])=>{const button=document.querySelector('#nav button[data-page="'+page+'"]');if(button)button.textContent=t[key]});
+ [['home','home'],['calendar','agenda'],['collection','collection'],['explore','explore']].forEach(([page,key])=>{const button=document.querySelector('#nav button[data-page="'+page+'"]'),label=button?.querySelector('span:nth-child(2)');if(label)label.textContent=t[key]});
  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  put('installTitle',t.install);put('installDescription',t.installDesc);put('backupTitle',t.backup);put('backupDescription',t.backupDesc);put('exportBackupBtn',t.export);
  const importLabel=$('importBackupLabel');if(importLabel&&importLabel.firstChild)importLabel.firstChild.textContent=t.import;
@@ -5455,7 +5455,7 @@ function importData(e){
  reader.readAsText(file);e.target.value='';
 }
 document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',e=>{if(e.target===modal)closeModal(modal.id)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=[...document.querySelectorAll('.modal.open')].pop();if(modal)closeModal(modal.id)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=[...document.querySelectorAll('.modal.open')].pop();if(modal)closeModal(modal.id);else closeSidebar();}});
 // Los datos se cargan después de validar la sesión y separar cada cuenta.
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script><div id="photoViewer" aria-modal="true" role="dialog" aria-label="Foto ampliada" onclick="closePhotoViewer()"><button type="button" class="photo-viewer-close" aria-label="Cerrar foto" onclick="event.stopPropagation();closePhotoViewer()">×</button><img id="photoViewerImage" src="" alt="" onclick="event.stopPropagation()"><div class="photo-viewer-hint">Toca fuera de la foto o × para cerrar</div></div>
