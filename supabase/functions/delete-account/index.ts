@@ -29,15 +29,26 @@ function json(body: Record<string, unknown>, status: number, origin: string | nu
   });
 }
 
-function getJwtIssuedAt(token: string): number | null {
+function hasRecentPasswordAuthentication(token: string, now: number): boolean {
   try {
     const payload = token.split(".")[1];
-    if (!payload) return null;
+    if (!payload) return false;
     const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
-    const claims = JSON.parse(atob(normalized));
-    return Number.isFinite(claims.iat) ? Number(claims.iat) : null;
+    const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
+    const claims = JSON.parse(atob(padded));
+    if (!Array.isArray(claims.amr)) return false;
+
+    return claims.amr.some((entry: unknown) => {
+      if (!entry || typeof entry !== "object") return false;
+      const method = (entry as { method?: unknown }).method;
+      const timestamp = (entry as { timestamp?: unknown }).timestamp;
+      return method === "password"
+        && Number.isFinite(timestamp)
+        && Number(timestamp) <= now + 30
+        && now - Number(timestamp) <= 5 * 60;
+    });
   } catch {
-    return null;
+    return false;
   }
 }
 
@@ -82,7 +93,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const authorization = req.headers.get("authorization") || "";
-    const tokenMatch = authorization.match(/^Bearer\s+(.+)$/i);
+    const tokenMatch = authorization.match(/^Bearer\\s+(.+)$/i);
     if (!tokenMatch) return json({ error: "Se necesita una sesión iniciada." }, 401, origin);
     const accessToken = tokenMatch[1];
 
@@ -93,12 +104,6 @@ Deno.serve(async (req: Request) => {
       return json({ error: "El servicio de eliminación no está configurado correctamente." }, 500, origin);
     }
 
-    const issuedAt = getJwtIssuedAt(accessToken);
-    const now = Math.floor(Date.now() / 1000);
-    if (!issuedAt || issuedAt > now + 30 || now - issuedAt > 5 * 60) {
-      return json({ error: "Por seguridad, vuelve a confirmar tu contraseña e inténtalo otra vez." }, 401, origin);
-    }
-
     const userClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: "Bearer " + accessToken } },
       auth: { persistSession: false, autoRefreshToken: false },
@@ -106,13 +111,22 @@ Deno.serve(async (req: Request) => {
     const { data: userData, error: userError } = await userClient.auth.getUser(accessToken);
     if (userError || !userData.user) return json({ error: "La sesión no es válida. Vuelve a iniciar sesión." }, 401, origin);
 
-    const admin = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
+    // iat only proves that a token was issued recently; a refreshed stolen
+    // session can also receive a new iat. Require Supabase's signed AMR claim
+    // to show a recent password authentication instead.
+    const now = Math.floor(Date.now() / 1000);
+    if (!hasRecentPasswordAuthentication(accessToken, now)) {
+      return json({ error: "Por seguridad, vuelve a confirmar tu contraseña e inténtalo otra vez." }, 401, origin);
+    }
+
     const body = await req.json().catch(() => ({}));
     if (body?.confirmation !== "ELIMINAR") {
       return json({ error: "Falta la confirmación explícita de eliminación." }, 400, origin);
     }
+
+    const admin = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
 
     // Only delete files in the authenticated user's own top-level folder.
     const userPrefix = userData.user.id;
