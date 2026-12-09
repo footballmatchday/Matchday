@@ -37,10 +37,10 @@
 - Consumes: `mergeRecordsById(cloudRows, localRows, deletedIds)`
 - Produces: regression coverage for duplicate IDs, deleted IDs, and id-less rows.
 
-- [ ] **Step 1: Write tests** for local-over-cloud precedence on duplicate IDs, exclusion of deleted IDs from both sources, and preservation of distinct records without IDs.
-- [ ] **Step 2: Run** `npm test` and verify the new tests exercise the current helper.
-- [ ] **Step 3: Change implementation only if a test demonstrates a real defect.**
-- [ ] **Step 4: Run** `npm test` again and verify all tests pass.
+- [x] **Step 1: Write tests** for local-over-cloud precedence on duplicate IDs, exclusion of deleted IDs from both sources, and preservation of distinct records without IDs.
+- [x] **Step 2: Run** `npm test` and verify the new tests exercise the current helper.
+- [x] **Step 3: Change implementation only if a test demonstrates a real defect.** No helper change was needed; existing behavior passed the new cases.
+- [x] **Step 4: Run** `npm test` again and verify all tests pass.
 
 ### Task 2: Make dependency risk visible in CI
 
@@ -51,17 +51,26 @@
 - Consumes: package lock and npm audit JSON output.
 - Produces: concise summaries for all dependency advisories and production-only advisories.
 
-- [ ] **Step 1: Add a non-blocking audit step** after `npm ci`, saving JSON to the runner temp directory.
-- [ ] **Step 2: Print only package name, severity, direct/transitive status, advisory title/URL, and suggested fix availability.**
-- [ ] **Step 3: Run the Android workflow** and inspect the actual advisory report before changing dependencies.
-- [ ] **Step 4: Confirm the normal test and Android build steps still complete.
+- [x] **Step 1: Add a non-blocking audit step** after `npm ci`, saving JSON to the runner temp directory.
+- [x] **Step 2: Print only package name, severity, direct/transitive status, advisory title/URL, and suggested fix availability.**
+- [x] **Step 3: Run the Android workflow** and inspect the actual advisory report before changing dependencies.
+- [x] **Step 4: Confirm the normal test and Android build steps still complete.
 
 ### Task 3: Verify the audit branch
 
 **Files:**
 - All files changed in Tasks 1–2.
 
-- [ ] **Step 1: Run** `npm test`.
-- [ ] **Step 2: Run** `npm run build`.
-- [ ] **Step 3: Inspect Git diff** for accidental changes to product behavior, credentials, or user data.
-- [ ] **Step 4: Keep changes in a pull request until CI passes; do not merge or deploy automatically.**
+- [x] **Step 1: Run** `npm test` — 13 tests passed, 0 failed.
+- [x] **Step 2: Run** `npm run build` — completed successfully in GitHub Actions.
+- [x] **Step 3: Inspect Git diff** — changes are limited to tests, CI reporting, and this plan; no app behavior, credentials, or user data changed.
+- [x] **Step 4: Keep changes in a pull request until CI passes; do not merge or deploy automatically.** PR #223 remains open and unmerged.
+
+## Dependency audit findings (2026-12-09)
+
+- All dependencies: 3 advisories — 1 high and 2 critical.
+- Production dependencies only: 0 advisories.
+- Direct development/build dependencies affected: `@capacitor/android` (critical) and `@capacitor/cli` (high).
+- Transitive dependency affected: `tar` (critical), through the Capacitor CLI dependency tree.
+- npm reports a compatible patch path at Capacitor `7.6.11`. Do not hand-edit the lockfile; perform the update with npm, then run the full Android build and regression suite in a separate dependency-update change.
+- These advisories are reported, not fixed, by this audit PR. The Android build tooling still needs a verified security update before release.
