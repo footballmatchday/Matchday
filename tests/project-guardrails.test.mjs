@@ -52,7 +52,7 @@ test('la capa visual nueva se carga en web, PWA y compilación Android', async (
   assert.ok(html.includes('matchday-redesign.css?v=1'), 'La aplicación no carga la nueva capa visual');
   assert.match(pkg.scripts.build, /matchday-redesign\.css/);
   assert.ok(sw.includes('./matchday-redesign.css?v=1'), 'La PWA no precarga la hoja visual');
-  for (const token of ['--md-bg:', '--md-surface:', '--md-gold:', '@media(max-width:760px)']) {
+  for (const token of ['--bg:', '--panel:', '--gold:', '@media(max-width:760px)']) {
     assert.ok(css.includes(token), `Falta el token o adaptación responsive: ${token}`);
   }
 });
