@@ -31,8 +31,14 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Generar y validar lockfile de npm
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          npm ci
+          node -e "process.stdout.write('LOCKFILE_BASE64=' + require('fs').readFileSync('package-lock.json','base64') + '\\n')"
+
       - name: Instalar dependencias
-        run: npm install
+        run: npm ci
 
       - name: Preparar archivos web
         run: npm run build
