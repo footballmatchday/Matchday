@@ -3194,7 +3194,20 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
 .premium-paywall-note{font-size:12px;color:var(--muted);line-height:1.55}
 @media(max-width:520px){.premium-paywall-prices{grid-template-columns:1fr}}
 </style>
-</head>
+<style id="premium-menu-redesign">
+#nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:11px max(14px,calc((100vw - 1180px)/2));background:rgba(8,19,34,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,164,92,.24);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+#nav::-webkit-scrollbar{display:none}#nav button{flex:0 0 auto;min-height:40px;padding:9px 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+#nav button:hover{background:rgba(201,164,92,.09);border-color:rgba(201,164,92,.28);color:var(--txt);transform:translateY(-1px)}
+#nav button.active{background:linear-gradient(135deg,rgba(201,164,92,.24),rgba(201,164,92,.10));border-color:#c9a45c;color:#f0d69d;box-shadow:inset 0 0 0 1px rgba(201,164,92,.08),0 4px 14px rgba(0,0,0,.14)}
+#nav [data-premium-feature="stats"]{margin-left:10px;position:relative}#nav [data-premium-feature="stats"]::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:1px;background:rgba(201,164,92,.34)}
+#nav .premium-nav-item{background:rgba(201,164,92,.045);border-color:rgba(201,164,92,.14);color:#cdbb95}#nav .premium-nav-item.active{color:#f5d994;background:linear-gradient(135deg,rgba(201,164,92,.28),rgba(201,164,92,.12))}#nav .premium-nav-lock{font-size:10px;filter:saturate(.7)}
+.premium-feature-page{max-width:1100px;margin:0 auto}.premium-feature-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 20px;padding:0 0 17px;border-bottom:1px solid rgba(201,164,92,.22)}.premium-feature-heading h1{margin:5px 0}.premium-back-button{flex:0 0 auto}
+.premium-theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.premium-theme-option{display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:0}.premium-theme-option>div:last-child{padding:0 16px 16px}.premium-theme-option h2{margin:5px 0;font-size:17px}
+.premium-theme-swatch{height:125px;display:grid;place-items:center;font-size:38px;border-bottom:1px solid rgba(201,164,92,.24)}.champions-swatch{background:radial-gradient(circle at 70% 20%,#82632d,transparent 35%),linear-gradient(135deg,#242039,#0d1729);color:#e4c47d}.retro-swatch{background:radial-gradient(circle at 70% 20%,#667044,transparent 35%),linear-gradient(135deg,#35402b,#1a211a);color:#e5d39a}.neon-swatch{background:radial-gradient(circle at 70% 20%,#8145a4,transparent 38%),linear-gradient(135deg,#251d3d,#101020);color:#e5aaff}
+.premium-theme-status{padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
+@media(max-width:850px){#nav{justify-content:flex-start}#nav button{padding:9px 12px}.premium-theme-options{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#nav{top:0;padding:9px 10px;gap:5px}#nav button{min-height:38px;padding:8px 11px;font-size:11px}.premium-feature-heading{align-items:flex-start;flex-direction:column}.premium-back-button{width:auto}.premium-theme-options{grid-template-columns:1fr}}
+</style></head>
 <body>
 <section class="auth-gate" id="authGate">
  <div class="auth-box">
@@ -3214,7 +3227,7 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
 </section>
 <header><div><div class="brand">MATCH<span>DAY</span> <small style="font-size:11px;color:#91a4bc">8.0</small></div><div class="sub">TU HISTORIA EN LOS ESTADIOS</div></div><div style="display:flex;align-items:center;gap:8px"><span id="accountEmail" class="muted" style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis"></span><button class="secondary" onclick="logout()">Salir</button><button onclick="event.stopPropagation();openMatch()">＋ Añadir partido</button></div></header>
 <nav id="nav" aria-label="Navegación principal">
-<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button class="premium-nav-item" data-page="premium" data-premium-feature="stats">▥ Estadísticas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premium" data-premium-feature="seasons">▤ Temporadas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premium" data-premium-feature="reports">▧ Informes <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premium" data-premium-feature="stadiums">⌖ Estadios+ <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premium" data-premium-feature="themes">✧ Temas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button data-page="explore">⌖ Explorar</button>
+<button class="active" data-page="home">⌂ Inicio</button><button data-page="calendar">▦ Agenda</button><button data-page="collection">▧ Colección</button><button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats">▥ Estadísticas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons">▤ Temporadas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports">▧ Informes <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums">⌖ Estadios <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes">✧ Temas <span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button data-page="explore">⌖ Explorar</button>
 </nav>
 <main>
 <section class="page active" id="home">
@@ -3339,9 +3352,7 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
  </div>
  <div class="section-head"><div><h2>Mis retos futboleros</h2><p class="muted">Objetivos que avanzan automáticamente con tus experiencias guardadas.</p></div><span class="section-note">Tu progreso personal</span></div>
  <div id="personalChallenges" class="personal-challenges" aria-live="polite"></div>
- <p class="challenge-footnote">Los retos se calculan a partir de tus partidos y estadios registrados. No modifican ni duplican tus datos.</p>
-</section>
-<section class="page" id="premium">
+ <p class="challenge-footnote">Los retos se calculan a partir de tus partidos y estadios registrados. <section class="page" id="premium">
  <div class="premium-page">
   <div class="premium-hero">
    <div class="premium-orbit premium-orbit-one"></div><div class="premium-orbit premium-orbit-two"></div>
@@ -3400,26 +3411,32 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
    <div class="premium-preview-notice"><strong>Acceso en pruebas:</strong> algunas cuentas autorizadas conservan Premium mientras desarrollamos la verificación de compras. Todavía no hay suscripciones ni cobros activos.</div>
    <p class="premium-data-promise">Tus partidos, fotos, entradas y recuerdos guardados seguirán siendo tuyos y permanecerán accesibles aunque algún día dejes de tener Premium.</p>
   </section>
-  <section id="premiumStadiumSection" class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
+  
+  
+  
+  
+  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay compras ni cobros activos; el acceso se concede únicamente a cuentas autorizadas para pruebas. La verificación de compras se conectará antes del lanzamiento.</p></div>
+  <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
+ </div>
+</section>
+<section class="page premium-feature-page" id="premiumStadiumPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · ESTADIOS</div><h1>Mapa avanzado de estadios</h1><p class="muted">Consulta tus estadios, ubicaciones y recorridos en una pantalla dedicada.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumStadiumSection" class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">TU RECORRIDO FUTBOLERO</span><h2 id="premiumGroundhopperTitle">Mapa avanzado de estadios</h2></div><p class="muted">Todos los campos que has visitado, reunidos en un mapa interactivo.</p></div>
    <div id="premiumGroundMetrics" class="premium-ground-metrics"></div>
    <div class="premium-ground-layout"><div class="premium-ground-map-card"><div class="premium-ground-map-head"><div><b>Mis estadios en el mapa</b><span>Selecciona un marcador para abrir su ficha.</span></div><span class="premium-ground-map-tag">MAPA INTERACTIVO</span></div><div id="premiumGroundMap" role="application" aria-label="Mapa interactivo de estadios visitados"></div><div id="premiumGroundMapNote" class="premium-ground-note"></div></div>
    <div class="premium-ground-list-card"><label for="premiumGroundSearch">Buscar estadio</label><input id="premiumGroundSearch" type="search" placeholder="Estadio, ciudad o país…" oninput="renderPremiumStadiumMap()"><div id="premiumGroundList" class="premium-ground-list"></div></div></div>
-  </section>
-  <section id="premiumStatsSection" class="premium-stats-preview" aria-labelledby="premiumStatsTitle">
+  </section></section>
+<section class="page premium-feature-page" id="premiumStatsPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · ESTADÍSTICAS</div><h1>Estadísticas avanzadas</h1><p class="muted">Analiza tus partidos, equipos, competiciones y récords personales.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumStatsSection" class="premium-stats-preview" aria-labelledby="premiumStatsTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">VISTA PREVIA</span><h2 id="premiumStatsTitle">Tus números, en profundidad</h2></div><p class="muted">Un resumen calculado con los partidos que ya tienes guardados.</p></div>
    <div id="premiumStatsContent"><div class="premium-stats-empty">Preparando tus estadísticas…</div></div>
-  </section>
-  <section id="premiumSeasonSection" class="premium-season-preview" aria-labelledby="premiumSeasonTitle">
+  </section></section>
+<section class="page premium-feature-page" id="premiumSeasonsPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · TEMPORADAS</div><h1>Álbumes por temporada</h1><p class="muted">Cada temporada reúne sus partidos, fotos, equipos y estadios.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumSeasonSection" class="premium-season-preview" aria-labelledby="premiumSeasonTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">TU HISTORIA FUTBOLERA</span><h2 id="premiumSeasonTitle">Álbum de temporadas</h2></div><p class="muted">Tus recuerdos agrupados por temporadas, del 1 de julio al 30 de junio.</p></div>
    <div id="premiumSeasonAlbums"><div class="premium-season-empty">Preparando tus temporadas…</div></div>
-  </section>
-  <section id="premiumReportSection" class="premium-report-preview" aria-labelledby="premiumReportTitle">
+  </section></section>
+<section class="page premium-feature-page" id="premiumReportsPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · INFORMES</div><h1>Informes de temporada</h1><p class="muted">Consulta los resúmenes y la evolución de cada temporada.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumReportSection" class="premium-report-preview" aria-labelledby="premiumReportTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">INFORME PERSONAL</span><h2 id="premiumReportTitle">Informes de temporada</h2></div><p class="muted">Un resumen detallado de cada temporada, calculado con tus partidos guardados.</p></div>
    <div id="premiumSeasonReports"><div class="premium-report-empty">Preparando tus informes…</div></div>
-  </section>
-  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay compras ni cobros activos; el acceso se concede únicamente a cuentas autorizadas para pruebas. La verificación de compras se conectará antes del lanzamiento.</p></div>
-  <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
+  </section></section><section class="page premium-feature-page" id="premiumThemesPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · PERSONALIZACIÓN</div><h1>Temas exclusivos</h1><p class="muted">Dale a MATCHDAY una identidad visual propia con estilos especiales.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><div class="premium-theme-options"><article class="card premium-theme-option"><div class="premium-theme-swatch champions-swatch">✦</div><div><span class="eyebrow">ELEGANTE · DORADO</span><h2>Noche de Champions</h2><p class="muted">Una estética nocturna con detalles dorados.</p><button type="button" onclick="setPremiumTheme('champions')">Aplicar tema</button></div></article><article class="card premium-theme-option"><div class="premium-theme-swatch retro-swatch">⚽</div><div><span class="eyebrow">CLÁSICO · VINTAGE</span><h2>Fútbol clásico</h2><p class="muted">Una apariencia inspirada en el fútbol de siempre.</p><button type="button" onclick="setPremiumTheme('retro')">Aplicar tema</button></div></article><article class="card premium-theme-option"><div class="premium-theme-swatch neon-swatch">✧</div><div><span class="eyebrow">ELÉCTRICO · NOCTURNO</span><h2>Neón de estadio</h2><p class="muted">Contrastes luminosos para una experiencia diferente.</p><button type="button" onclick="setPremiumTheme('neon')">Aplicar tema</button></div></article></div><p id="premiumThemeStatus" class="premium-theme-status" role="status" aria-live="polite">Elige un estilo para personalizar tu MATCHDAY.</p></section>>Volver a Inicio</button></div>
  </div>
 </section>
 <section class="page" id="more">
