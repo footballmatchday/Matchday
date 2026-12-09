@@ -3569,8 +3569,8 @@ function applyMatchdayPreferences(){
  document.documentElement.dataset.density=density;
  document.documentElement.dataset.reducedMotion=p.reducedMotion?'true':'false';
  document.documentElement.lang=lang;
- const currency=getMatchdayCurrency(),t=MATCHDAY_TEXTS[lang]||MATCHDAY_TEXTS.es,nav=document.querySelectorAll('#nav button');
- ['home','agenda','collection','explore'].forEach((key,i)=>{if(nav[i])nav[i].textContent=t[key]});
+ const currency=getMatchdayCurrency(),t=MATCHDAY_TEXTS[lang]||MATCHDAY_TEXTS.es;
+ [['home','home'],['calendar','agenda'],['collection','collection'],['explore','explore']].forEach(([page,key])=>{const button=document.querySelector('#nav button[data-page="'+page+'"]');if(button)button.textContent=t[key]});
  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
  put('installTitle',t.install);put('installDescription',t.installDesc);put('backupTitle',t.backup);put('backupDescription',t.backupDesc);put('exportBackupBtn',t.export);
  const importLabel=$('importBackupLabel');if(importLabel&&importLabel.firstChild)importLabel.firstChild.textContent=t.import;
@@ -3750,56 +3750,37 @@ async function loadPremiumEntitlement(user){
  }
 }
 let premiumMenuSelection='';
-const PREMIUM_MENU_FEATURES={
- stats:{title:'Estadísticas avanzadas',description:'Desbloquea récords personales, comparativas y análisis detallados de tus partidos.',target:'premiumStatsSection'},
- seasons:{title:'Álbumes por temporada',description:'Organiza tus partidos, fotografías y recuerdos en álbumes futboleros por temporada.',target:'premiumSeasonSection'},
- reports:{title:'Informes de temporada',description:'Consulta resúmenes detallados de tus partidos, goles, estadios y actividad.',target:'premiumReportSection'},
- stadiums:{title:'Mapa avanzado de estadios',description:'Descubre en un mapa interactivo los estadios que has visitado y tus recorridos.',target:'premiumStadiumSection'},
- themes:{title:'Temas exclusivos',description:'Personaliza MATCHDAY con los estilos Noche de Champions, Fútbol clásico y Neón de estadio.',target:'matchdayTheme'}
-};
+const PREMIUM_MENU_FEATURES={stats:{title:'Estadísticas avanzadas',description:'Desbloquea récords personales, comparativas y análisis detallados de tus partidos.',page:'premiumStatsPage'},seasons:{title:'Álbumes por temporada',description:'Organiza tus partidos, fotografías y recuerdos en álbumes futboleros por temporada.',page:'premiumSeasonsPage'},reports:{title:'Informes de temporada',description:'Consulta resúmenes detallados de tus partidos, goles, estadios y actividad.',page:'premiumReportsPage'},stadiums:{title:'Mapa avanzado de estadios',description:'Descubre en un mapa interactivo los estadios que has visitado y tus recorridos.',page:'premiumStadiumPage'},themes:{title:'Temas exclusivos',description:'Personaliza MATCHDAY con los estilos Noche de Champions, Fútbol clásico y Neón de estadio.',page:'premiumThemesPage'}};
 function updatePremiumNavActive(pageName){
+ const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
  const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
- document.querySelectorAll('#nav button').forEach(button=>{
-  const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===premiumMenuSelection:(!premiumMenuSelection&&button.dataset.page===navPage);
-  button.classList.toggle('active',selected);
- });
+ document.querySelectorAll('#nav button').forEach(button=>{const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage;button.classList.toggle('active',selected);});
 }
 function openPremiumFeature(key){
- const feature=PREMIUM_MENU_FEATURES[key];if(!feature)return;
- premiumMenuSelection=key;updatePremiumNavActive(document.querySelector('.page.active')?.id||'home');
- if(!hasPremiumAccess()){
-  $('premiumFeatureModalTitle').textContent=feature.title;
-  $('premiumFeatureModalDescription').textContent=feature.description+' Esta función requiere MATCHDAY PREMIUM.';
-  openRouteModal('premiumFeatureModal');return;
- }
- const page=key==='themes'?'more':'premium';
- showPage(page,key);
- setTimeout(()=>{const target=$(feature.target);if(target){target.scrollIntoView({behavior:'smooth',block:'center'});if(key==='themes')target.focus?.({preventScroll:true});}},120);
+ const feature=PREMIUM_MENU_FEATURES[key];if(!feature)return;premiumMenuSelection=key;
+ if(!hasPremiumAccess()){updatePremiumNavActive(document.querySelector('.page.active')?.id||'home');$('premiumFeatureModalTitle').textContent=feature.title;$('premiumFeatureModalDescription').textContent=feature.description+' Esta función requiere MATCHDAY PREMIUM.';openRouteModal('premiumFeatureModal');return;}
+ showPage(feature.page,key);
 }
 function showPremiumPlans(){
  const modal=$('premiumFeatureModal');if(modal)modal.classList.remove('open');
  const currentPage=document.querySelector('.page.active')?.id||'home';
  if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal==='premiumFeatureModal')history.replaceState({matchday:true,type:'root',page:currentPage},'',location.href);
- premiumMenuSelection='';
- showPage('premium');
- setTimeout(()=>document.querySelector('#premium .premium-pricing-grid')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+ premiumMenuSelection='';showPage('premium');setTimeout(()=>document.querySelector('#premium .premium-pricing-grid')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+function setPremiumTheme(theme){
+ if(!hasPremiumAccess()){openPremiumFeature('themes');return;}
+ updateMatchdayPreference('theme',theme);
+ const status=$('premiumThemeStatus');if(status)status.textContent='Tema aplicado: '+({champions:'Noche de Champions',retro:'Fútbol clásico',neon:'Neón de estadio'}[theme]||theme)+'.';
+ document.querySelectorAll('.premium-theme-option button').forEach(button=>button.textContent=button.getAttribute('onclick')?.includes("'"+theme+"'")?'Tema aplicado':'Aplicar tema');
 }
 function refreshPremiumUI(){
- const entitled=hasPremiumAccess();
- const accountStatus=$('premiumAccountStatus');
+ const entitled=hasPremiumAccess(),accountStatus=$('premiumAccountStatus');
  if(accountStatus)accountStatus.textContent=entitled?'PREMIUM ACTIVO · ACCESO DE PRUEBA':(premiumEntitlementLoaded?'LANZAMIENTO EN PREPARACIÓN':'COMPROBANDO TU CUENTA…');
  ['.premium-groundhopper','.premium-stats-preview','.premium-season-preview','.premium-report-preview'].forEach(selector=>{const section=document.querySelector(selector);if(section)section.hidden=!entitled;});
  const lock=$('premiumLockedFeatures');if(lock)lock.hidden=entitled;
- document.querySelectorAll('#nav [data-premium-feature]').forEach(button=>{
-  const lockIcon=button.querySelector('.premium-nav-lock');if(lockIcon)lockIcon.hidden=entitled;
-  button.classList.toggle('premium-nav-unlocked',entitled);
-  const label=button.textContent.replace('🔒','').trim();
-  button.setAttribute('aria-label',entitled?label:label+'; requiere MATCHDAY PREMIUM');
- });
- const themeSelect=$('matchdayTheme');
- if(themeSelect)[...themeSelect.options].forEach(option=>{if(PREMIUM_THEME_VALUES.has(option.value))option.disabled=!entitled;});
- const hint=document.querySelector('#more .settings-card .settings-hint');
- if(hint)hint.textContent=entitled?'Premium está activo en esta cuenta. Tus temas exclusivos están disponibles.':'Los temas exclusivos requieren MATCHDAY PREMIUM. Tus preferencias guardadas no se eliminan.';
+ document.querySelectorAll('#nav [data-premium-feature]').forEach(button=>{const lockIcon=button.querySelector('.premium-nav-lock');if(lockIcon)lockIcon.hidden=entitled;button.classList.toggle('premium-nav-unlocked',entitled);const label=button.textContent.replace('🔒','').trim();button.setAttribute('aria-label',entitled?label:label+'; requiere MATCHDAY PREMIUM');});
+ const themeSelect=$('matchdayTheme');if(themeSelect)[...themeSelect.options].forEach(option=>{if(PREMIUM_THEME_VALUES.has(option.value))option.disabled=!entitled;});
+ const hint=document.querySelector('#more .settings-card .settings-hint');if(hint)hint.textContent=entitled?'Premium está activo en esta cuenta. Tus temas exclusivos también están disponibles en Temas.':'Los temas exclusivos requieren MATCHDAY PREMIUM. Tus preferencias guardadas no se eliminan.';
 }
 async function activateSession(user){
  if(!user)return;
@@ -4092,8 +4073,27 @@ function focusPremiumStadium(key){
  const marker=premiumMapMarkers.find(m=>m.stadiumKey===key);if(!marker){const st=getStadiums().find(s=>stadiumKey(s)===key);if(st&&!hasStadiumCoordinates(st))alert('Este estadio todavía no tiene coordenadas. Edita uno de sus partidos para localizarlo.');return;}
  premiumMap.setView(marker.getLatLng(),15,{animate:true});marker.openPopup();
 }
-function renderPage(name){if(!['premium','more'].includes(name))premiumMenuSelection='';if(name==='premium'){refreshPremiumUI();if(hasPremiumAccess()){renderPremiumStats();renderPremiumSeasonAlbums();renderPremiumSeasonReports();setTimeout(()=>{if(hasPremiumAccess())renderPremiumStadiumMap();},120);}}if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));updatePremiumNavActive(name);if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
-function showPage(name,premiumFeatureKey=''){if(!document.getElementById(name))return;premiumMenuSelection=premiumFeatureKey;const current=document.querySelector('.page.active')?.id||'home';if(current===name){updatePremiumNavActive(name);return;}history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
+function renderPage(name){
+ const premiumEntry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===name);
+ if(premiumEntry&&!hasPremiumAccess()){openPremiumFeature(premiumEntry[0]);return;}
+ if(!['premium','more'].includes(name)&&!premiumEntry)premiumMenuSelection='';
+ if(name==='premium')refreshPremiumUI();
+ if(name==='premiumStatsPage')renderPremiumStats();
+ if(name==='premiumSeasonsPage')renderPremiumSeasonAlbums();
+ if(name==='premiumReportsPage')renderPremiumSeasonReports();
+ if(name==='premiumStadiumPage')setTimeout(()=>{if(hasPremiumAccess())renderPremiumStadiumMap();},120);
+ if(name==='premiumThemesPage'){applyMatchdayPreferences();const theme=readMatchdayPreferences().theme,status=$('premiumThemeStatus');if(status)status.textContent='Tema actual: '+({champions:'Noche de Champions',retro:'Fútbol clásico',neon:'Neón de estadio'}[theme]||'Otro estilo')+'.';document.querySelectorAll('.premium-theme-option button').forEach(button=>button.textContent=button.getAttribute('onclick')?.includes("'"+theme+"'")?'Tema aplicado':'Aplicar tema');}
+ if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));updatePremiumNavActive(name);
+ if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();
+ document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'});
+}
+function showPage(name,premiumFeatureKey=''){
+ if(!document.getElementById(name))return;
+ const premiumEntry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===name);if(premiumEntry&&!hasPremiumAccess()){openPremiumFeature(premiumEntry[0]);return;}
+ premiumMenuSelection=premiumFeatureKey;const current=document.querySelector('.page.active')?.id||'home';if(current===name){updatePremiumNavActive(name);return;}
+ history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name);
+}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
@@ -4122,7 +4122,9 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.premi
   const now=performance.now(),dt=Math.max(1,now-gesture.lastTime);
   gesture.velocity=(e.clientX-gesture.lastX)/dt;
   gesture.lastX=e.clientX;gesture.lastTime=now;
-  const index=menuPages.indexOf(document.querySelector('nav button.active')?.dataset.page||'home');
+  const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  if(!menuPages.includes(current)){reset();return;}
+  const index=menuPages.indexOf(current);
   const atEdge=(dx>0&&index===0)||(dx<0&&index===menuPages.length-1);
   const resisted=atEdge?dx*.16:dx*.34;
   page.style.transition='none';
@@ -4136,6 +4138,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>b.dataset.premi
   const committed=Math.abs(dx)>=threshold||(Math.abs(dx)>28&&speed>.48);
   const horizontal=Math.abs(dx)>Math.abs(dy)*1.2;
   const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  if(!menuPages.includes(current)){reset();return;}
   const index=menuPages.indexOf(current);
   const next=committed&&horizontal?menuPages[index+(dx<0?1:-1)]:null;
   const nextPage=next?document.getElementById(next):null;
