@@ -3306,6 +3306,7 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 }
 </style>
 
+ <link rel="stylesheet" href="./matchday-redesign.css?v=1">
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -3619,6 +3620,7 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 <div class="modal" id="stadiumModal"><div class="modalbox"><div class="modalhead"><h2 id="stadiumModalTitle">Ficha del estadio</h2><button class="close" onclick="closeModal('stadiumModal')">×</button></div><div id="stadiumDetail"></div></div></div>
 <div class="modal" id="planModal"><div class="modalbox"><div class="modalhead"><h2>Nuevo partido que quiero ver</h2><button class="close" onclick="closeModal('planModal')">×</button></div><form id="planForm"><input type="hidden" id="planEditId"><label>Partido</label><input id="planTeams" required placeholder="Equipo A vs Equipo B"><div class="formgrid"><div><label>Fecha prevista</label><input id="planDate" type="date"></div><div><label>Hora del partido</label><input id="planKickoffTime" type="time"></div></div><label>Estadio</label><input id="planStadium" placeholder="Nombre del campo"><details class="trip-planner trip-planner-details"><summary>Organizar desplazamiento y presupuesto</summary><div class="formgrid"><div><label>Transporte previsto</label><select id="planTransport"><option value="">Por decidir</option><option>Andando</option><option>Transporte público</option><option>Autobús</option><option>Tren</option><option>Coche</option><option>Avión</option><option>Otro</option></select></div><div><label>Alojamiento (opcional)</label><input id="planAccommodation" maxlength="120" placeholder="Hotel, casa, vuelta en el día…"></div><div><label id="planBudgetLabel">Presupuesto estimado (EUR)</label><input id="planBudget" type="number" min="0" max="1000000" step="0.01" placeholder="Ej. 80"></div><div><label>Distancia prevista (km)</label><input id="planDistanceKm" type="number" min="0" max="100000" step="0.1" placeholder="Ej. 250"></div></div><label>Detalles del viaje</label><textarea id="planTravelNotes" rows="2" placeholder="Salida, conexiones, punto de encuentro…"></textarea></details><label>Notas del partido</label><textarea id="planNotes" placeholder="Entradas pendientes, información del encuentro…"></textarea><div class="match-reminder-panel"><div class="eyebrow">AVISOS MATCHDAY</div><b>Que no se te pase el próximo partido</b><div class="formgrid"><div><label>Recordarme</label><select id="planReminderLead"><option value="">Sin recordatorio</option><option value="1440">1 día antes</option><option value="120">2 horas antes</option></select></div><div id="planNotificationAction"><label>Notificaciones</label><button type="button" class="secondary" onclick="requestPlanNotifications()">Activar avisos</button></div></div><p id="planReminderPermissionStatus" class="meta">Configura el aviso aquí, en tu calendario. Solo se programa para próximos partidos. MATCHDAY debe estar abierto para mostrarlo.</p></div><div class="toolbar"><button>Guardar plan</button></div></form></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="./data-merge.js"></script>
 <script>
 let KEY='matchday_collection_v8';
 const LEGACY_KEY='matchday_collection_v8';
@@ -3952,13 +3954,7 @@ async function activateSession(user){
   const cloudMatches=(m.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
   const cloudPlans=(p.data||[]).flatMap(row=>Array.isArray(row.data)?row.data:[]);
   // Combinar por ID: se conservan registros locales que falten en la nube.
-  const mergeRecords=(cloudRows,localRows,deletedIds=[])=>{
-   const records=new Map(),deleted=new Set(deletedIds.map(String));
-   cloudRows.filter(item=>!item||item.id==null||!deleted.has(String(item.id))).forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'cloud:'+JSON.stringify(item),item));
-   // En caso de conflicto, conservar la copia local que el usuario acaba de recuperar.
-   localRows.forEach(item=>records.set(item&&item.id!=null?'id:'+item.id:'local:'+JSON.stringify(item),item));
-   return [...records.values()];
-  };
+  const mergeRecords=MatchdayDataMerge.mergeRecordsById;
   data={
    matches:mergeRecords(cloudMatches,data.matches||[],data.deletedMatches||[]),
    plans:mergeRecords(cloudPlans,data.plans||[],data.deletedPlans||[]),
