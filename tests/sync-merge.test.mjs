@@ -25,6 +25,15 @@ test('filtra registros de nube marcados como eliminados', () => {
   assert.deepEqual(result, [{ id: '22', team: 'conservado' }]);
 });
 
+test('no resucita registros eliminados aunque sigan presentes en la copia local', () => {
+  const result = mergeRecordsById(
+    [{ id: 'm1', team: 'eliminado en nube' }],
+    [{ id: 'm1', team: 'copia local antigua' }, { id: 'm2', team: 'conservado' }],
+    ['m1']
+  );
+  assert.deepEqual(result, [{ id: 'm2', team: 'conservado' }]);
+});
+
 test('mantiene separados los registros que no tienen ID', () => {
   assert.deepEqual(
     mergeRecordsById([{ team: 'nube' }], [{ team: 'dispositivo' }]),
