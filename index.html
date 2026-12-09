@@ -594,6 +594,11 @@ body{background:
 
 
 /* MATCHDAY PREMIUM UI — renovación visual global sin modificar navegación ni funciones */
+.premium-locked-panel{display:flex;align-items:center;gap:18px;margin:18px 0 24px;padding:22px;border:1px solid var(--gold-soft);border-radius:18px;background:linear-gradient(130deg,#1b2639,#111b2b);box-shadow:var(--shadow-card)}
+.premium-locked-panel[hidden],.premium-groundhopper[hidden],.premium-stats-preview[hidden],.premium-season-preview[hidden],.premium-report-preview[hidden]{display:none!important}
+.premium-lock-icon{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:16px;background:#c9a45c1c;font-size:25px}
+.premium-locked-panel h2{margin:5px 0}.premium-locked-panel p{max-width:680px;color:var(--muted);line-height:1.55}.premium-lock-status{display:inline-block;color:var(--gold-bright);font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+@media(max-width:600px){.premium-locked-panel{align-items:flex-start;padding:16px;gap:12px}.premium-lock-icon{width:42px;height:42px}}
 :root{
  --gold:#c9a45c;--gold-bright:#e1c17b;--gold-soft:#8f7448;
  --surface:#111d2d;--surface-raised:#17263a;--surface-deep:#0b1523;
@@ -3344,6 +3349,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    <article class="premium-feature-card"><span class="premium-feature-icon">⌖</span><div><h3>Mapa avanzado de estadios</h3><p>Explora tus visitas y descubre de un vistazo tu recorrido futbolero.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
    <article class="premium-feature-card"><span class="premium-feature-icon">▧</span><div><h3>Informes de temporada</h3><p>Resúmenes visuales con tus partidos, estadios y experiencias del año.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
   </div>
+  <section id="premiumLockedFeatures" class="premium-locked-panel" hidden aria-live="polite"><div class="premium-lock-icon">🔒</div><div><span class="eyebrow">FUNCIONES PREMIUM</span><h2>Desbloquea todas las herramientas avanzadas</h2><p>Las estadísticas avanzadas, los álbumes e informes de temporada y el mapa avanzado se mostrarán aquí cuando esta cuenta tenga MATCHDAY PREMIUM activo.</p><span class="premium-lock-status">Acceso protegido por la cuenta</span></div></section>
   <section class="premium-plan-comparison" aria-labelledby="premiumPlanComparisonTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">DOS FORMAS DE VIVIR MATCHDAY</span><h2 id="premiumPlanComparisonTitle">Elige tu experiencia</h2></div><p class="muted">Lo esencial siempre será gratuito. Premium añade herramientas para profundizar en tu historia futbolera.</p></div>
    <div class="premium-plan-columns">
@@ -3373,7 +3379,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
      <span class="premium-plan-access">VENTAJAS EXCLUSIVAS</span>
     </article>
    </div>
-   <div class="premium-preview-notice"><strong>Acceso de pruebas abierto:</strong> las funciones Premium siguen disponibles temporalmente mientras desarrollamos MATCHDAY. Todavía no hay suscripciones, cobros ni bloqueos activos.</div>
+   <div class="premium-preview-notice"><strong>Acceso en pruebas:</strong> algunas cuentas autorizadas conservan Premium mientras desarrollamos la verificación de compras. Todavía no hay suscripciones ni cobros activos.</div>
    <p class="premium-data-promise">Tus partidos, fotos, entradas y recuerdos guardados seguirán siendo tuyos y permanecerán accesibles aunque algún día dejes de tener Premium.</p>
   </section>
   <section class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
@@ -3399,7 +3405,7 @@ html[data-theme="light"] .backup-actions #importBackupLabel{color:#fff!important
    <article class="premium-price-card"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span></article>
    <article class="premium-price-card premium-price-featured"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span></article>
   </div>
-  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay suscripciones, compras ni cobros activos. Las funciones esenciales seguirán siendo gratuitas y las ventajas Premium se activarán cuando exista un sistema de suscripción y verificación seguro.</p></div>
+  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay compras ni cobros activos; el acceso se concede únicamente a cuentas autorizadas para pruebas. La verificación de compras se conectará antes del lanzamiento.</p></div>
   <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
  </div>
 </section>
@@ -3472,6 +3478,8 @@ const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null,accountDeletionInProgress=false;
+let premiumEntitlement=null,premiumEntitlementLoaded=false,premiumEntitlementUserId=null;
+const PREMIUM_THEME_VALUES=new Set(['champions','retro','neon']);
 let localCacheAvailable=true;
 let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[], premiumMap=null, premiumMapMarkers=[];
 const $=id=>document.getElementById(id);
@@ -3513,7 +3521,7 @@ function formatMoney(value){const amount=Number(value)||0,code=getMatchdayCurren
 const MATCHDAY_CURRENCY_REGIONS={AED:'AE',AFN:'AF',ALL:'AL',AMD:'AM',ANG:'CW',AOA:'AO',ARS:'AR',AUD:'AU',AWG:'AW',AZN:'AZ',BAM:'BA',BBD:'BB',BDT:'BD',BGN:'BG',BHD:'BH',BIF:'BI',BMD:'BM',BND:'BN',BOB:'BO',BRL:'BR',BSD:'BS',BTN:'BT',BWP:'BW',BYN:'BY',BZD:'BZ',CAD:'CA',CDF:'CD',CHF:'CH',CLP:'CL',CNY:'CN',COP:'CO',CRC:'CR',CUP:'CU',CVE:'CV',CZK:'CZ',DJF:'DJ',DKK:'DK',DOP:'DO',DZD:'DZ',EGP:'EG',ERN:'ER',ETB:'ET',EUR:'EU',FJD:'FJ',FKP:'FK',GBP:'GB',GEL:'GE',GHS:'GH',GIP:'GI',GMD:'GM',GNF:'GN',GTQ:'GT',GYD:'GY',HKD:'HK',HNL:'HN',HTG:'HT',HUF:'HU',IDR:'ID',ILS:'IL',INR:'IN',IQD:'IQ',IRR:'IR',ISK:'IS',JMD:'JM',JOD:'JO',JPY:'JP',KES:'KE',KGS:'KG',KHR:'KH',KMF:'KM',KPW:'KP',KRW:'KR',KWD:'KW',KYD:'KY',KZT:'KZ',LAK:'LA',LBP:'LB',LKR:'LK',LRD:'LR',LSL:'LS',LYD:'LY',MAD:'MA',MDL:'MD',MGA:'MG',MKD:'MK',MMK:'MM',MNT:'MN',MOP:'MO',MRU:'MR',MUR:'MU',MVR:'MV',MWK:'MW',MXN:'MX',MYR:'MY',MZN:'MZ',NAD:'NA',NGN:'NG',NIO:'NI',NOK:'NO',NPR:'NP',NZD:'NZ',OMR:'OM',PAB:'PA',PEN:'PE',PGK:'PG',PHP:'PH',PKR:'PK',PLN:'PL',PYG:'PY',QAR:'QA',RON:'RO',RSD:'RS',RUB:'RU',RWF:'RW',SAR:'SA',SBD:'SB',SCR:'SC',SDG:'SD',SEK:'SE',SGD:'SG',SHP:'SH',SLE:'SL',SLL:'SL',SOS:'SO',SRD:'SR',SSP:'SS',STN:'ST',SYP:'SY',SZL:'SZ',THB:'TH',TJS:'TJ',TMT:'TM',TND:'TN',TOP:'TO',TRY:'TR',TTD:'TT',TWD:'TW',TZS:'TZ',UAH:'UA',UGX:'UG',USD:'US',UYU:'UY',UZS:'UZ',VES:'VE',VND:'VN',VUV:'VU',WST:'WS',XAF:'CM',XCD:'AG',XOF:'SN',XPF:'PF',YER:'YE',ZAR:'ZA',ZMW:'ZM',ZWL:'ZW'};
 function populateCurrencyOptions(select,lang,selected){if(!select)return;let names,regions;try{names=new Intl.DisplayNames([lang||'es'],{type:'currency'});regions=new Intl.DisplayNames([lang||'es'],{type:'region'})}catch(e){}const uniqueCodes=[...new Set(MATCHDAY_CURRENCY_CODES)],options=uniqueCodes.map(code=>{const region=MATCHDAY_CURRENCY_REGIONS[code];let country=region&&regions?regions.of(region):'';if(code==='EUR')country=({en:'European Union',es:'Unión Europea',pt:'União Europeia',fr:'Union européenne',it:'Unione europea',de:'Europäische Union'}[lang]||'Unión Europea');if(['XAF','XOF','XCD','XPF'].includes(code))country=({en:'Several countries and territories',es:'Varios países y territorios',pt:'Vários países e territórios',fr:'Plusieurs pays et territoires',it:'Diversi paesi e territori',de:'Mehrere Länder und Gebiete'}[lang]||'Varios países y territorios');return{code,name:names?names.of(code):code,country:country||'—'}}).sort((a,b)=>a.name.localeCompare(b.name,lang||'es'));const labels=new Set();select.innerHTML=options.map(x=>{const label=x.name+' — '+x.country+' ('+x.code+')';if(labels.has(label))throw new Error('Opción de moneda duplicada: '+label);labels.add(label);return'<option value="'+x.code+'">'+label+'</option>'}).join('');select.value=uniqueCodes.includes(selected)?selected:'EUR'}
 function applyMatchdayPreferences(){
- const p=readMatchdayPreferences(),theme=['dark','matte','light','pitch','electric','burgundy','graphite','sunset','champions','retro','neon'].includes(p.theme)?p.theme:'matte',density=p.density==='compact'?'compact':'comfortable',lang=['es','en','pt','fr','it','de','ca','gl','eu','nl','ro','pl','ru','uk','tr','ar','zh','ja','ko','hi','bn','id','th','vi','sv'].includes(p.language)?p.language:'es';
+ const p=readMatchdayPreferences(),requestedTheme=['dark','matte','light','pitch','electric','burgundy','graphite','sunset','champions','retro','neon'].includes(p.theme)?p.theme:'matte',theme=PREMIUM_THEME_VALUES.has(requestedTheme)&&!hasPremiumAccess()?'matte':requestedTheme,density=p.density==='compact'?'compact':'comfortable',lang=['es','en','pt','fr','it','de','ca','gl','eu','nl','ro','pl','ru','uk','tr','ar','zh','ja','ko','hi','bn','id','th','vi','sv'].includes(p.language)?p.language:'es';
  document.documentElement.dataset.theme=theme==='dark'?'dark':theme;
  document.documentElement.dataset.density=density;
  document.documentElement.dataset.reducedMotion=p.reducedMotion?'true':'false';
@@ -3539,13 +3547,17 @@ function applyMatchdayPreferences(){
   labels[2].querySelector('p').textContent=({en:'Choose how prices and budgets are displayed. Saved amounts are not converted.',pt:'Escolha como os preços e orçamentos são apresentados. Os valores guardados não são convertidos.',fr:'Choisissez comment afficher les prix et budgets. Les montants enregistrés ne sont pas convertis.',it:'Scegli come visualizzare prezzi e budget. Gli importi salvati non vengono convertiti.',de:'Wähle die Anzeige von Preisen und Budgets. Gespeicherte Beträge werden nicht umgerechnet.'}[lang]||'Elige cómo se muestran los precios y presupuestos. Las cantidades guardadas no se convierten.');
  }
  const prefTheme=$('matchdayTheme'),size=$('matchdayDensity'),motion=$('matchdayMotion'),language=$('matchdayLanguage'),currencySelect=$('matchdayCurrency');
- if(prefTheme)prefTheme.value=p.theme||'matte';
+ if(prefTheme)prefTheme.value=theme;
  if(size)size.value=density;if(motion)motion.checked=!!p.reducedMotion;if(language)language.value=lang;populateCurrencyOptions(currencySelect,lang,currency);['ticketPriceLabel','extraCostLabel','planBudgetLabel'].forEach((id,i)=>{const el=$(id);if(el){const labelsByLanguage=[({en:'Ticket price',pt:'Preço do bilhete',fr:'Prix du billet',it:'Prezzo del biglietto',de:'Ticketpreis'}[lang]||'Precio de la entrada'),({en:'Other expenses',pt:'Outras despesas',fr:'Autres dépenses',it:'Altre spese',de:'Sonstige Ausgaben'}[lang]||'Otros gastos'),({en:'Estimated budget',pt:'Orçamento estimado',fr:'Budget estimé',it:'Budget stimato',de:'Geschätztes Budget'}[lang]||'Presupuesto estimado')];el.textContent=labelsByLanguage[i]+' ('+currency+')';}});
  if(prefTheme){const opts=prefTheme.options;[t.dark,t.matte,t.light,t.pitch,t.electric,t.burgundy,t.graphite,t.sunset].forEach((v,i)=>{if(opts[i]&&v)opts[i].textContent=v})}
  if(size){size.options[0].textContent=t.comfortable;size.options[1].textContent=t.compact}
  const installBtn=$('installAppBtn');if(installBtn&&!matchdayIsInstalled())installBtn.textContent=t.installButton;
+ refreshPremiumUI();
 }
 function updateMatchdayPreference(key,value){
+ if(key==='theme'&&PREMIUM_THEME_VALUES.has(value)&&!hasPremiumAccess()){
+  alert('Este tema está reservado para cuentas con MATCHDAY PREMIUM activo.');applyMatchdayPreferences();return;
+ }
  const p=readMatchdayPreferences();p[key]=value;
  try{localStorage.setItem(MATCHDAY_PREFS_KEY,JSON.stringify(p))}catch(e){}
  applyMatchdayPreferences();
@@ -3670,13 +3682,46 @@ function setAuthMessage(message){const el=$('authMsg');if(el)el.textContent=mess
 function showAuth(message=''){
  document.body.classList.remove('authenticated');
  cloudReady=false;currentUser=null;
+ premiumEntitlement=null;premiumEntitlementLoaded=false;premiumEntitlementUserId=null;
+ refreshPremiumUI();applyMatchdayPreferences();
  setAuthMessage(message);
+}
+function hasPremiumAccess(){
+ if(!currentUser||!premiumEntitlementLoaded||premiumEntitlementUserId!==currentUser.id||!premiumEntitlement)return false;
+ if(premiumEntitlement.status!=='active'&&premiumEntitlement.status!=='grace_period')return false;
+ if(premiumEntitlement.expires_at){const expiry=Date.parse(premiumEntitlement.expires_at);if(!Number.isFinite(expiry)||expiry<=Date.now())return false;}
+ return true;
+}
+async function loadPremiumEntitlement(user){
+ premiumEntitlement=null;premiumEntitlementLoaded=false;premiumEntitlementUserId=user?.id||null;refreshPremiumUI();
+ if(!user?.id)return false;
+ try{
+  const {data:row,error}=await supabaseClient.from('premium_entitlements').select('status,source,product_id,expires_at,last_verified_at').eq('user_id',user.id).maybeSingle();
+  if(currentUser?.id!==user.id)return false;
+  if(error)throw error;
+  premiumEntitlement=row||null;premiumEntitlementLoaded=true;refreshPremiumUI();applyMatchdayPreferences();
+  return hasPremiumAccess();
+ }catch(error){
+  if(currentUser?.id===user.id){premiumEntitlement=null;premiumEntitlementLoaded=true;refreshPremiumUI();applyMatchdayPreferences();console.warn('No se pudo verificar el acceso Premium; se mantiene bloqueado por seguridad.',error);}
+  return false;
+ }
+}
+function refreshPremiumUI(){
+ const entitled=hasPremiumAccess();
+ ['.premium-groundhopper','.premium-stats-preview','.premium-season-preview','.premium-report-preview'].forEach(selector=>{const section=document.querySelector(selector);if(section)section.hidden=!entitled;});
+ const lock=$('premiumLockedFeatures');if(lock)lock.hidden=entitled;
+ const themeSelect=$('matchdayTheme');
+ if(themeSelect)[...themeSelect.options].forEach(option=>{if(PREMIUM_THEME_VALUES.has(option.value))option.disabled=!entitled;});
+ const hint=document.querySelector('#more .settings-card .settings-hint');
+ if(hint)hint.textContent=entitled?'Premium está activo en esta cuenta. Tus temas exclusivos están disponibles.':'Los temas exclusivos requieren MATCHDAY PREMIUM. Tus preferencias guardadas no se eliminan.';
 }
 async function activateSession(user){
  if(!user)return;
  if(currentUser?.id===user.id&&(cloudReady||activatingUserId===user.id))return;
  activatingUserId=user.id;
  cloudReady=false;currentUser=user;KEY='matchday_collection_v8_user_'+user.id;
+ await loadPremiumEntitlement(user);
+ if(currentUser?.id!==user.id||activatingUserId!==user.id)return;
  $('accountEmail').textContent=user.email||'Cuenta conectada';
  let hasLocal=false;
  try{
@@ -3961,7 +4006,7 @@ function focusPremiumStadium(key){
  const marker=premiumMapMarkers.find(m=>m.stadiumKey===key);if(!marker){const st=getStadiums().find(s=>stadiumKey(s)===key);if(st&&!hasStadiumCoordinates(st))alert('Este estadio todavía no tiene coordenadas. Edita uno de sus partidos para localizarlo.');return;}
  premiumMap.setView(marker.getLatLng(),15,{animate:true});marker.openPopup();
 }
-function renderPage(name){if(name==='premium'){renderPremiumStats();renderPremiumSeasonAlbums();renderPremiumSeasonReports();setTimeout(renderPremiumStadiumMap,120);}if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
+function renderPage(name){if(name==='premium'){refreshPremiumUI();if(hasPremiumAccess()){renderPremiumStats();renderPremiumSeasonAlbums();renderPremiumSeasonReports();setTimeout(()=>{if(hasPremiumAccess())renderPremiumStadiumMap();},120);}}if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(name)?'explore':name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===navPage));if(name==='stadiums')setTimeout(renderMap,100);if(name==='passport')setTimeout(renderPassport,100);if(name==='matches')renderMatches();if(name==='calendar')renderPlans();if(name==='explore')renderChallenges();document.documentElement.scrollTop=0;document.body.scrollTop=0;window.scrollTo({top:0,behavior:'instant'})}
 function showPage(name){if(!document.getElementById(name))return;const current=document.querySelector('.page.active')?.id||'home';if(current===name)return;history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
