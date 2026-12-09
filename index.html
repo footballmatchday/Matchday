@@ -3753,8 +3753,12 @@ let premiumMenuSelection='';
 const PREMIUM_MENU_FEATURES={stats:{title:'Estadísticas avanzadas',description:'Desbloquea récords personales, comparativas y análisis detallados de tus partidos.',page:'premiumStatsPage'},seasons:{title:'Álbumes por temporada',description:'Organiza tus partidos, fotografías y recuerdos en álbumes futboleros por temporada.',page:'premiumSeasonsPage'},reports:{title:'Informes de temporada',description:'Consulta resúmenes detallados de tus partidos, goles, estadios y actividad.',page:'premiumReportsPage'},stadiums:{title:'Mapa avanzado de estadios',description:'Descubre en un mapa interactivo los estadios que has visitado y tus recorridos.',page:'premiumStadiumPage'},themes:{title:'Temas exclusivos',description:'Personaliza MATCHDAY con los estilos Noche de Champions, Fútbol clásico y Neón de estadio.',page:'premiumThemesPage'}};
 function updatePremiumNavActive(pageName){
  const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
- const navPage=['stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
- document.querySelectorAll('#nav button').forEach(button=>{const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage;button.classList.toggle('active',selected);});
+ const navPage=['premium','stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
+ document.querySelectorAll('#nav button').forEach(button=>{
+  const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage;
+  button.classList.toggle('active',selected);
+  if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
 }
 function openPremiumFeature(key){
  const feature=PREMIUM_MENU_FEATURES[key];if(!feature)return;premiumMenuSelection=key;
