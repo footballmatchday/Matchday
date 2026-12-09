@@ -3209,9 +3209,10 @@ nav .premium-nav-item.active{background:#c9a45c20;border-color:var(--gold,#c9a45
 @media(max-width:560px){#nav{top:0;padding:9px 10px;gap:5px}#nav button{min-height:38px;padding:8px 11px;font-size:11px}.premium-feature-heading{align-items:flex-start;flex-direction:column}.premium-back-button{width:auto}.premium-theme-options{grid-template-columns:1fr}}
 </style>
 <style id="matchday-sidebar-navigation">
-:root{--sidebar-width:268px}
-body{padding-left:var(--sidebar-width)!important}
-header{position:sticky!important;top:0!important;z-index:35!important;width:100%!important;margin:0!important;padding:13px 22px!important;display:flex!important;justify-content:flex-start!important;gap:16px!important;min-height:76px}
+:root{--sidebar-width:250px}
+body{padding-left:0!important}
+header,main,footer{margin-left:var(--sidebar-width)!important;width:calc(100% - var(--sidebar-width))!important}
+header{position:sticky!important;top:0!important;z-index:35!important;padding:13px 22px!important;display:flex!important;justify-content:flex-start!important;gap:16px!important;min-height:76px;min-width:0}
 .header-brand{display:grid;gap:2px;min-width:170px}.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.menu-toggle{display:none!important}
 #nav{position:fixed!important;inset:0 auto 0 0!important;width:var(--sidebar-width)!important;height:100dvh!important;z-index:80!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;padding:18px 14px!important;overflow-y:auto!important;overflow-x:hidden!important;background:linear-gradient(180deg,#091626 0%,#07111f 100%)!important;border:0!important;border-right:1px solid rgba(201,164,92,.28)!important;border-radius:0!important;box-shadow:12px 0 36px rgba(0,0,0,.24)!important;backdrop-filter:blur(20px)!important;transform:none!important}
 #nav .sidebar-brand{display:flex;align-items:center;gap:11px;padding:4px 5px 20px;margin-bottom:10px;border-bottom:1px solid rgba(201,164,92,.22)}
@@ -3232,8 +3233,8 @@ header{position:sticky!important;top:0!important;z-index:35!important;width:100%
 #nav .sidebar-spacer{flex:1;min-height:14px}
 #nav .sidebar-footer{padding:15px 10px 4px;margin-top:12px;border-top:1px solid rgba(201,164,92,.16);color:#60748b;font-size:9px;letter-spacing:1.3px;text-align:center}
 .sidebar-backdrop{display:none!important}
-main{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
-footer{margin-left:0!important}
+main{max-width:1180px!important;margin-right:auto!important;padding-left:clamp(14px,2vw,24px)!important;padding-right:clamp(14px,2vw,24px)!important}
+footer{margin-right:0!important}
 .premium-price-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .premium-plan-select{margin-top:8px;width:100%;min-height:42px;border-radius:10px!important}
 .premium-price-card.selected{border-color:#c9a45c!important;box-shadow:0 0 0 1px rgba(201,164,92,.45),0 12px 28px rgba(0,0,0,.2)!important}
@@ -3241,8 +3242,10 @@ footer{margin-left:0!important}
 .premium-plan-selection p{margin:0;color:var(--muted);font-size:13px}.premium-plan-selection strong{color:var(--gold-bright,#e1c17b)}
 @media(max-width:760px){
  body{padding-left:0!important}
+ header,main,footer{margin-left:0!important;width:100%!important}
+ main{max-width:1180px!important;margin-right:auto!important}
  body.sidebar-open{overflow:hidden!important}
- header{position:sticky!important;top:0!important;width:100%!important;padding:10px 12px!important;gap:9px!important;min-height:65px}
+ header{position:sticky!important;top:0!important;width:100%!important;padding:10px 12px!important;gap:9px!important;min-height:65px;min-width:0}
  .menu-toggle{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;flex:0 0 40px!important;padding:0!important;border-radius:11px!important;background:rgba(201,164,92,.12)!important;border:1px solid rgba(201,164,92,.28)!important;color:#e5cc91!important;font-size:21px!important}
  .header-brand{min-width:0}.header-brand .brand{font-size:20px}.header-brand .sub{font-size:8px}.header-actions{gap:5px}.header-actions #accountEmail{display:none}.header-actions button{padding:8px 9px!important;font-size:10px!important}
  #nav{width:min(310px,86vw)!important;transform:translateX(-105%)!important;transition:transform .24s ease!important;box-shadow:18px 0 45px rgba(0,0,0,.42)!important;padding-top:calc(18px + env(safe-area-inset-top))!important}
