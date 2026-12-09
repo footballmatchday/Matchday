@@ -39,5 +39,7 @@ test('la integración de datos mantiene sus controles de seguridad visibles', as
 
 test('el proceso de compilación prepara la aplicación web', async () => {
   const pkg = JSON.parse(await read('../package.json'));
-  assert.match(pkg.scripts.build, /cp index\.html www\/index\.html/);
+  assert.match(pkg.scripts.build, /cp index\.html data-merge\.js www\//);
+  const html = await read('../index.html');
+  assert.ok(html.includes('<script src="./data-merge.js"></script>'));
 });
