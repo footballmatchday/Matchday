@@ -145,3 +145,20 @@ La comprobación de Supabase devuelve el aviso `auth_leaked_password_protection`
 - Verificar los orígenes usados por la web y el wrapper Android antes de cambiar CORS.
 - Determinar si el plan Supabase ofrece la opción de protección de contraseñas filtradas.
 - No se ha realizado ningún cambio en producción ni se ha alterado ningún dato de usuario durante esta auditoría.
+
+
+## 7. Campos ya disponibles en los formularios actuales
+
+La inspección del formulario de partidos confirma que ya existen estos campos: equipos local/visitante, goles, fecha y hora, competición, estadio, ciudad, país, latitud/longitud, valoración, precio de entrada, otros gastos, grada/sector, fila/asiento, punto de compra, acompañantes, favorito, escudos, foto del partido, foto de entrada, archivo de entrada, modo de viaje, kilómetros y recuerdo personal.
+
+El planificador de partidos futuros ya incluye partido, fecha/hora, estadio, transporte previsto, alojamiento, presupuesto estimado, distancia prevista, detalles del viaje, notas y recordatorio. Por tanto, la fase de viajes será una ampliación de esta función existente, no un módulo paralelo.
+
+El bucket `matchday-media` está configurado como privado, con límite de 1,5 MB y tipos permitidos `image/*` y `application/pdf`. Las políticas de `storage.objects` restringen lectura, alta, modificación y borrado a la carpeta cuyo primer segmento es el ID del usuario autenticado.
+
+## 8. Implicaciones para el orden de desarrollo
+
+- MATCHDAY Wrapped puede construirse inicialmente sin migraciones de base de datos, usando los campos actuales y mostrando solo métricas con datos disponibles.
+- El Pasaporte avanzado debe mejorar la calidad y normalización de ciudad/país/coordenadas sin fusionar automáticamente estadios que puedan ser distintos.
+- Los informes pueden aprovechar valoración, gastos, fotos, kilómetros y campos de viaje existentes.
+- El planificador avanzado debe completar y presentar mejor los datos de viaje ya guardados, manteniendo compatibilidad con los planes existentes.
+- La colección exclusiva debe reutilizar el bucket privado y sus políticas actuales; cualquier ampliación de tamaño o tipos requerirá revisar límites, seguridad y costes.
