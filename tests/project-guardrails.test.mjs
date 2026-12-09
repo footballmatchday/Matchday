@@ -39,7 +39,7 @@ test('la integración de datos mantiene sus controles de seguridad visibles', as
 
 test('el proceso de compilación prepara la aplicación web', async () => {
   const pkg = JSON.parse(await read('../package.json'));
-  assert.match(pkg.scripts.build, /cp index\.html data-merge\.js www\//);
+  assert.match(pkg.scripts.build, /cp index\.html data-merge\.js matchday-redesign\.css www\//);
   const html = await read('../index.html');
   assert.ok(html.includes('<script src="./data-merge.js"></script>'));
 });
@@ -50,7 +50,7 @@ test('la capa visual nueva se carga en web, PWA y compilación Android', async (
   const sw = await read('../sw.js');
   const css = await read('../matchday-redesign.css');
   assert.ok(html.includes('matchday-redesign.css?v=1'), 'La aplicación no carga la nueva capa visual');
-  assert.match(pkg.scripts.build, /matchday-redesign\\.css/);
+  assert.match(pkg.scripts.build, /matchday-redesign\.css/);
   assert.ok(sw.includes('./matchday-redesign.css?v=1'), 'La PWA no precarga la hoja visual');
   for (const token of ['--md-bg:', '--md-surface:', '--md-gold:', '@media(max-width:760px)']) {
     assert.ok(css.includes(token), `Falta el token o adaptación responsive: ${token}`);
