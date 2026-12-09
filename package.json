@@ -4,7 +4,7 @@
   "private": true,
   "description": "MATCHDAY - Mi diario de fútbol",
   "scripts": {
-    "build": "mkdir -p www && cp index.html data-merge.js www/",
+    "build": "mkdir -p www && cp index.html data-merge.js matchday-redesign.css www/",
     "test": "node --test"
   },
   "dependencies": {
