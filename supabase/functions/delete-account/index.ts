@@ -29,13 +29,13 @@ function json(body: Record<string, unknown>, status: number, origin: string | nu
   });
 }
 
-function getJwtAuthTime(token: string): number | null {
+function getJwtIssuedAt(token: string): number | null {
   try {
     const payload = token.split(".")[1];
     if (!payload) return null;
     const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
     const claims = JSON.parse(atob(normalized));
-    return Number.isFinite(claims.auth_time) ? Number(claims.auth_time) : null;
+    return Number.isFinite(claims.iat) ? Number(claims.iat) : null;
   } catch {
     return null;
   }
@@ -93,9 +93,9 @@ Deno.serve(async (req: Request) => {
       return json({ error: "El servicio de eliminación no está configurado correctamente." }, 500, origin);
     }
 
-    const authTime = getJwtAuthTime(accessToken);
+    const issuedAt = getJwtIssuedAt(accessToken);
     const now = Math.floor(Date.now() / 1000);
-    if (!authTime || authTime > now + 30 || now - authTime > 5 * 60) {
+    if (!issuedAt || issuedAt > now + 30 || now - issuedAt > 5 * 60) {
       return json({ error: "Por seguridad, vuelve a confirmar tu contraseña e inténtalo otra vez." }, 401, origin);
     }
 
