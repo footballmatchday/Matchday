@@ -4470,7 +4470,7 @@ function ticketAssetsHTML(m){
   const safePdf=type==="application/pdf"&&(/^data:application\/pdf;base64,/i.test(attachment)||isMatchdayStorageSignedUrl(attachment));
   html+='<div class="ticket-asset"><b>Entrada virtual</b><div class="meta">'+esc(m.ticketAttachmentName||"Archivo adjunto")+'</div>'+
    (safeImage?'<img class="photo ticket-preview" src="'+esc(safeImageUrl(attachment))+'" alt="Entrada virtual" onclick="event.stopPropagation();openPhotoViewer(this.src,this.alt)">':
-   safePdf?'<a class="btn ticket-open-file" href="'+esc(attachment)+'" target="_blank" rel="noopener" download="'+esc(m.ticketAttachmentName||"entrada.pdf")+'">Abrir / guardar PDF</a>':
+   safePdf?'<a class="btn ticket-open-file" href="'+esc(safePdfAttachmentUrl(attachment))+'" target="_blank" rel="noopener" download="'+esc(m.ticketAttachmentName||"entrada.pdf")+'">Abrir / guardar PDF</a>':
    '<p class="meta">El archivo adjunto no tiene un formato compatible y no se abrirá.</p>')+'</div>';
  }
  return html?'<div class="ticket-assets">'+html+'</div>':"";
@@ -4673,7 +4673,17 @@ async function hydrateMatchMediaUrls(records){
  }));
 }
 function isMatchdayStorageSignedUrl(value){
- return typeof value==='string'&&value.startsWith(SUPABASE_URL+'/storage/v1/object/sign/matchday-media/');
+ if(typeof value!=='string'||!value.trim())return false;
+ try{
+  const url=new URL(value),base=new URL(SUPABASE_URL);
+  return url.protocol==='https:'&&url.origin===base.origin&&!url.username&&!url.password&&url.pathname.startsWith('/storage/v1/object/sign/matchday-media/')&&url.pathname.length>('/storage/v1/object/sign/matchday-media/').length;
+ }catch(error){return false;}
+}
+function safePdfAttachmentUrl(value){
+ const raw=String(value||'').trim();
+ if(/^data:application\/pdf;base64,/i.test(raw))return raw;
+ if(!isMatchdayStorageSignedUrl(raw))return '';
+ try{return new URL(raw).href;}catch(error){return '';}
 }
 $('matchForm').onsubmit=async e=>{
  e.preventDefault();
