@@ -34,6 +34,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Auditar vulnerabilidades de dependencias
+        run: npm audit --audit-level=high
+
       - name: Ejecutar pruebas de regresión básicas
         run: npm test
 
