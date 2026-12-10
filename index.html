@@ -3304,6 +3304,9 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
  body nav#nav button{width:100%!important;min-height:45px!important;justify-content:flex-start!important;padding:10px 12px!important;font-size:13px!important}
  body nav#nav .sidebar-close{display:grid!important;width:32px!important;min-width:32px!important;min-height:32px!important;flex:0 0 32px!important;place-items:center!important;padding:0!important;margin-left:auto!important}
 }
+
+.premium-report-share{flex:none;white-space:nowrap;font-size:12px;padding:8px 10px}
+@media(max-width:600px){.premium-report-head{flex-wrap:wrap}.premium-report-share{margin-left:auto}}
 </style>
 
  <link rel="stylesheet" href="./matchday-redesign.css?v=1">
@@ -4167,7 +4170,7 @@ function renderPremiumSeasonReports(){
 async function sharePremiumSeasonCard(startYear,button){
  if(!hasPremiumAccess()){openPremiumFeature('reports');return;}
  const start=Number(startYear);if(!Number.isInteger(start)||start<2000||start>2100)return;
- const matches=(data.matches||[]).filter(m=>{const date=String(m?.date||'');if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))return false;const parts=date.split('-').map(Number),year=parts[0],month=parts[1];return (month>=7?year:year-1)===start;}).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const matches=(data.matches||[]).filter(m=>{const date=String(m?.date||'');if(date.length!==10||date[4]!=='-'||date[7]!=='-')return false;const parts=date.split('-').map(Number),year=parts[0],month=parts[1];return (month>=7?year:year-1)===start;}).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  if(!matches.length){alert('Todavía no hay partidos para crear esta tarjeta.');return;}if(button)button.disabled=true;
  try{
   const stadiums=new Map(),competitions=new Map();let goals=0,scored=0,photos=0,ratingTotal=0,ratingCount=0;
