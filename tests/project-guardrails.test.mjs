@@ -150,3 +150,13 @@ test('las estadísticas Premium comparan las dos temporadas más recientes con d
   assert.ok(html.includes('temporadas más recientes con partidos registrados'), 'Debe explicarse el criterio de comparación');
   assert.ok(html.includes('no presupone que una temporada esté completa'), 'Debe advertirse que los registros pueden ser parciales');
 });
+
+
+test('las estadísticas Premium identifican los récords de mejor valoración y más goles con datos completos', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('const ratedMatches=allMatches.filter'), 'El mejor partido debe usar solo valoraciones válidas y filtros activos');
+  assert.ok(html.includes('const scoredMatches=allMatches.filter'), 'El récord de goles debe exigir ambos marcadores');
+  assert.ok(html.includes('Partido mejor valorado'), 'Debe mostrarse el partido mejor valorado');
+  assert.ok(html.includes('Partido con más goles'), 'Debe mostrarse el partido con más goles');
+  assert.ok(html.includes('Aún sin marcadores completos'), 'Debe existir un estado vacío cuando no hay resultados completos');
+});
