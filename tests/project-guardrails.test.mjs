@@ -56,3 +56,32 @@ test('la capa visual nueva se carga en web, PWA y compilación Android', async (
     assert.ok(css.includes(token), `Falta el token o adaptación responsive: ${token}`);
   }
 });
+
+
+test('el acceso a cuentas mantiene separados los datos locales por usuario', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes("KEY='matchday_collection_v8_user_'+user.id"), 'La copia local debe usar una clave distinta por usuario');
+  assert.ok(html.includes(".from('matches').select('id,data').eq('user_id',user.id)"), 'La lectura de partidos debe limitarse al usuario autenticado');
+  assert.ok(html.includes(".from('plans').select('id,data').eq('user_id',user.id)"), 'La lectura de planes debe limitarse al usuario autenticado');
+});
+
+test('la carga de nube descarta respuestas tardías de otra cuenta', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('if(currentUser?.id!==user.id||activatingUserId!==user.id)return;'), 'Debe comprobarse que la cuenta activa sigue siendo la misma antes de combinar datos');
+  assert.ok(html.includes("Never merge one user's response into the currently active user's data."), 'Debe documentarse la protección frente a respuestas de otra sesión');
+});
+
+test('la sincronización escribe partidos y planes asociados al usuario activo', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('async function saveTable(table,payload,userId)'), 'Falta la función de guardado de datos en nube');
+  assert.ok(html.includes("const row={user_id:userId,data:payload}"), 'Cada fila sincronizada debe llevar el identificador de su propietario');
+  assert.ok(html.includes("supabaseClient.from(table).upsert(row,{onConflict:'user_id'})"), 'La sincronización debe actualizar la fila del usuario sin crear duplicados');
+});
+
+test('Premium permanece bloqueado si no hay una autorización válida', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('if(!currentUser||!premiumEntitlementLoaded||premiumEntitlementUserId!==currentUser.id||!premiumEntitlement)return false;'), 'Sin usuario o sin verificación no debe existir acceso Premium');
+  assert.ok(html.includes("premiumEntitlement.status!=='active'&&premiumEntitlement.status!=='grace_period'"), 'Solo deben aceptarse estados Premium autorizados');
+  assert.ok(html.includes("if(!Number.isFinite(expiry)||expiry<=Date.now())return false;"), 'Una autorización caducada o con fecha inválida debe bloquear el acceso');
+  assert.ok(html.includes('premiumEntitlement=null;premiumEntitlementLoaded=true;refreshPremiumUI();applyMatchdayPreferences();'), 'Si falla la consulta Premium, el acceso debe quedar cerrado');
+});
