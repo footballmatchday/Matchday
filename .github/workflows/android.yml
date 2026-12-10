@@ -1,7 +1,7 @@
 name: Construir MATCHDAY Android
 
 permissions:
-  contents: read
+  contents: write
 
 on:
   workflow_dispatch:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Instalar Java
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
@@ -34,15 +36,29 @@ jobs:
       - name: Regenerar lockfile con npm
         run: npm install --package-lock-only --ignore-scripts
 
-      - name: Guardar lockfile generado (temporal)
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: MATCHDAY-PACKAGE-LOCK-GENERADO
-          path: package-lock.json
-          if-no-files-found: error
+      - name: Guardar lockfile actualizado en la rama
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_NAME: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate lockfile for Capacitor security update"
+            git push origin "HEAD:refs/heads/${BRANCH_NAME}"
+          else
+            echo "El package-lock.json ya está actualizado."
+          fi
 
       - name: Instalar dependencias
         run: npm ci
+
+      - name: Auditoría de dependencias
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json'); const v=a.metadata?.vulnerabilities || {}; console.log('Auditoría npm:', JSON.stringify(v)); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + item.severity + ' | direct=' + item.isDirect + ' | fix=' + JSON.stringify(item.fixAvailable)); if ((v.high || 0) > 0 || (v.critical || 0) > 0) process.exit(1)"
 
       - name: Ejecutar pruebas de regresión básicas
         run: npm test
