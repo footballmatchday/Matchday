@@ -1,7 +1,7 @@
 name: Construir MATCHDAY Android
 
 permissions:
-  contents: read
+  contents: write
 
 on:
   workflow_dispatch:
@@ -34,15 +34,23 @@ jobs:
       - name: Regenerar lockfile con versiones parcheadas
         run: npm install --package-lock-only --ignore-scripts
 
+      - name: Guardar lockfile actualizado en la rama de la PR
+        if: github.event_name == 'pull_request'
+        run: |
+          cp package-lock.json /tmp/matchday-package-lock.json
+          git fetch origin "$GITHUB_HEAD_REF"
+          git checkout -B "$GITHUB_HEAD_REF" "origin/$GITHUB_HEAD_REF"
+          cp /tmp/matchday-package-lock.json package-lock.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- package-lock.json; then
+            git add package-lock.json
+            git commit -m "chore: update patched npm dependency lockfile"
+            git push origin "$GITHUB_HEAD_REF"
+          fi
+
       - name: Instalar dependencias
         run: npm ci
-
-      - name: Guardar lockfile regenerado temporalmente
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: MATCHDAY-PACKAGE-LOCK-REGENERADO
-          path: package-lock.json
-          if-no-files-found: error
 
       - name: Auditar vulnerabilidades de dependencias
         run: npm audit --audit-level=high
