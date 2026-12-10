@@ -162,3 +162,40 @@ El bucket `matchday-media` está configurado como privado, con límite de 1,5 MB
 - Los informes pueden aprovechar valoración, gastos, fotos, kilómetros y campos de viaje existentes.
 - El planificador avanzado debe completar y presentar mejor los datos de viaje ya guardados, manteniendo compatibilidad con los planes existentes.
 - La colección exclusiva debe reutilizar el bucket privado y sus políticas actuales; cualquier ampliación de tamaño o tipos requerirá revisar límites, seguridad y costes.
+
+
+## 9. Revisión de continuidad — 2026-12-10
+
+### Estado de la fase 0
+
+- Las PR #226 y #227 están integradas en `main`: actualización de dependencias con auditoría de seguridad y pruebas de regresión para aislamiento de cuentas/sincronización/Premium.
+- La PR #229 está integrada en `main`: protección de `matchday-football-data` con cuota persistente por usuario, validación JWT, límite de cuerpo y respuesta 429.
+- **La protección de la API aún no está activa en Supabase**: su migración SQL y la nueva versión de la Edge Function siguen pendientes de despliegue coordinado.
+- La comprobación de seguridad de Supabase sigue mostrando el aviso de protección frente a contraseñas filtradas desactivada. No se ha cambiado esa configuración.
+
+### Auditoría Premium actualizada
+
+- `premium_entitlements` existe en Supabase, tiene RLS habilitado y una clave primaria por usuario. El cliente solo tiene lectura; no se han concedido permisos de escritura al navegador.
+- El frontend bloquea las funciones Premium cuando no hay sesión, no se ha cargado el entitlement, pertenece a otra cuenta, el estado no está permitido o la fecha de caducidad es inválida/pasada.
+- Las pantallas Premium existentes incluyen estadísticas, álbumes, informes, mapa de estadios y temas. Se reutilizan datos ya guardados.
+- Los botones de selección mensual/anual son actualmente demostrativos: `continuePremiumPlan()` solo informa de que el sistema de pagos no está conectado. No existe todavía una función de servidor para verificar compras de Google Play ni un flujo de notificaciones/renovaciones.
+- En el proyecto Supabase se observan actualmente las Edge Functions `delete-account` y `matchday-football-data`; no hay una función de verificación de compras Premium.
+- No se ha concedido Premium mediante cambios en el navegador ni se han realizado cobros.
+
+### Orden de ejecución revisado
+
+1. **Cerrar la fase 0 de forma segura:** revisar/desplegar coordinadamente la protección de API cuando se autorice; verificar en entorno real; revisar la opción de contraseñas filtradas.
+2. **Auditar y completar Wrapped:** inspeccionar la función y sus datos actuales antes de crear duplicados. Priorizar año seleccionable, métricas fiables, estados vacíos y tarjeta compartible con privacidad.
+3. **Pasaporte avanzado:** mejorar normalización y progreso sin fusionar registros ambiguos.
+4. **Estadísticas/temporadas e informes:** filtros y comparativas basadas exclusivamente en datos disponibles.
+5. **Planificador de viajes y colección:** ampliar lo existente, sin duplicar formularios ni hacer públicos los medios.
+6. **Compras:** integrar Google Play Billing y verificación en servidor antes de activar pagos reales. El servidor debe validar producto, token, cuenta, estado, caducidad, renovación, cancelación y revocación antes de escribir el entitlement.
+
+### Condiciones de seguridad adicionales
+
+- Nunca aceptar del cliente un simple `isPremium=true`, precio o estado como prueba de compra.
+- No almacenar tokens de compra en texto claro si no es imprescindible; limitar acceso y definir retención.
+- Asociar cada compra a la cuenta MATCHDAY autenticada y evitar reutilizar un mismo token entre cuentas.
+- Mantener idempotencia para notificaciones y reintentos de Google Play.
+- No publicar ni activar cobros hasta completar pruebas de compra de prueba, renovación, cancelación, caducidad, reembolso y pérdida de conexión.
+- Cualquier migración o despliegue en Supabase requiere revisión previa y autorización expresa; la integración en GitHub no activa por sí sola el cambio en producción.
