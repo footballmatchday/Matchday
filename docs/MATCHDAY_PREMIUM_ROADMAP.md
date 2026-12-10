@@ -214,3 +214,12 @@ El bucket `matchday-media` está configurado como privado, con límite de 1,5 MB
 - Todas las métricas y rankings se recalculan con el subconjunto filtrado; se conserva el historial original sin modificar registros.
 - Incluye limpieza de filtros y estado vacío cuando no hay coincidencias.
 - No requiere migraciones ni cambios en Supabase.
+
+
+### Comparativa de temporadas — en desarrollo
+
+- Compara las dos temporadas más recientes con partidos registrados, usando el calendario futbolístico de julio a junio.
+- Respeta los filtros activos de estadísticas.
+- Incluye partidos, goles con marcador completo, estadios, fotos y valoración media cuando exista.
+- Indica que una temporada puede estar incompleta y no inventa datos.
+- Reutiliza datos locales existentes; no requiere cambios de Supabase.
