@@ -114,3 +114,14 @@ test('los informes Premium permiten generar una tarjeta compartible sin modifica
   assert.ok(html.includes('link.download=filename'), 'Debe existir una alternativa de descarga');
   assert.ok(html.includes('data-season-start="\'+season.startYear+\'"'), 'Cada tarjeta debe usar la temporada correspondiente');
 });
+
+
+test('el pasaporte Premium resume destinos y desplazamientos sin modificar registros', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('function renderPremiumTravelInsights()'), 'Falta el resumen avanzado del pasaporte');
+  assert.ok(html.includes("metrics.innerHTML=[['PAÍSES',countries.size],['DESTINOS',destinations.size],['KM REGISTRADOS'"), 'Debe mostrar métricas derivadas de los partidos guardados');
+  assert.ok(html.includes("countriesHost.innerHTML=rows(countries"), 'Debe mostrar el desglose de países');
+  assert.ok(html.includes("destinationsHost.innerHTML=rows(destinations"), 'Debe mostrar el desglose de destinos');
+  assert.ok(html.includes("modesHost.innerHTML=rows(modes"), 'Debe mostrar los medios de desplazamiento');
+  assert.ok(html.includes('renderPremiumTravelInsights();'), 'El resumen debe actualizarse al abrir el mapa Premium');
+});
