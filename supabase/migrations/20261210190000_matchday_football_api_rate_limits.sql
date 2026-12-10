@@ -17,7 +17,7 @@ create table if not exists private.matchday_api_rate_limits (
 alter table private.matchday_api_rate_limits enable row level security;
 revoke all on table private.matchday_api_rate_limits from public, anon, authenticated;
 
-create or replace function public.matchday_consume_api_rate_limit()
+create or replace function public.matchday_consume_api_rate_limit(p_cost integer default 1)
 returns jsonb
 language plpgsql
 security definer
@@ -31,6 +31,9 @@ declare
 begin
   if v_user_id is null then
     raise exception using errcode = '42501', message = 'Authentication required';
+  end if;
+  if p_cost is null or p_cost < 1 or p_cost > 3 then
+    raise exception using errcode = '22023', message = 'Invalid request cost';
   end if;
 
   insert into private.matchday_api_rate_limits as current_limit (
@@ -49,7 +52,7 @@ begin
     end,
     minute_request_count = case
       when current_limit.minute_window_started_at <= v_now - interval '1 minute' then 1
-      else least(current_limit.minute_request_count + 1, 16)
+      else least(current_limit.minute_request_count + p_cost, 16)
     end,
     day_window_started_at = case
       when current_limit.day_window_started_at <= v_now - interval '24 hours' then v_now
@@ -57,7 +60,7 @@ begin
     end,
     day_request_count = case
       when current_limit.day_window_started_at <= v_now - interval '24 hours' then 1
-      else least(current_limit.day_request_count + 1, 101)
+      else least(current_limit.day_request_count + p_cost, 101)
     end,
     updated_at = v_now
   returning * into v_row;
@@ -80,5 +83,5 @@ begin
 end;
 $function$;
 
-revoke all on function public.matchday_consume_api_rate_limit() from public, anon;
-grant execute on function public.matchday_consume_api_rate_limit() to authenticated;
+revoke all on function public.matchday_consume_api_rate_limit(integer) from public, anon;
+grant execute on function public.matchday_consume_api_rate_limit(integer) to authenticated;
