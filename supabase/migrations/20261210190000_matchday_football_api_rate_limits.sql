@@ -44,14 +44,14 @@ begin
     day_request_count,
     updated_at
   )
-  values (v_user_id, v_now, 1, v_now, 1, v_now)
+  values (v_user_id, v_now, p_cost, v_now, p_cost, v_now)
   on conflict (user_id) do update set
     minute_window_started_at = case
       when current_limit.minute_window_started_at <= v_now - interval '1 minute' then v_now
       else current_limit.minute_window_started_at
     end,
     minute_request_count = case
-      when current_limit.minute_window_started_at <= v_now - interval '1 minute' then 1
+      when current_limit.minute_window_started_at <= v_now - interval '1 minute' then p_cost
       else least(current_limit.minute_request_count + p_cost, 16)
     end,
     day_window_started_at = case
@@ -59,7 +59,7 @@ begin
       else current_limit.day_window_started_at
     end,
     day_request_count = case
-      when current_limit.day_window_started_at <= v_now - interval '24 hours' then 1
+      when current_limit.day_window_started_at <= v_now - interval '24 hours' then p_cost
       else least(current_limit.day_request_count + p_cost, 101)
     end,
     updated_at = v_now
