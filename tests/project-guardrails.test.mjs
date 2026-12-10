@@ -61,7 +61,7 @@ test('la capa visual nueva se carga en web, PWA y compilación Android', async (
 test('la función de datos futbolísticos exige cuota persistente antes de consultar al proveedor', async () => {
   const fn = await read('../supabase/functions/matchday-football-data/index.ts');
   const migration = await read('../supabase/migrations/20261210190000_matchday_football_api_rate_limits.sql');
-  assert.ok(fn.includes('consumeRateLimit(authorization)'), 'La función debe comprobar la cuota por petición');
+  assert.ok(fn.includes('consumeRateLimit(authorization, body.action === "details" ? 3 : 1)'), 'Las consultas de detalles deben contabilizar sus tres llamadas al proveedor');
   assert.ok(fn.includes('if (!quota?.allowed)'), 'Las peticiones por encima de la cuota deben bloquearse');
   assert.ok(fn.includes('"Retry-After"'), 'El cliente debe recibir cuándo puede reintentar');
   assert.ok(fn.includes('if (!authorization?.startsWith("Bearer "))'), 'La función debe exigir el JWT de sesión');
@@ -69,5 +69,5 @@ test('la función de datos futbolísticos exige cuota persistente antes de consu
   assert.ok(migration.includes("interval '1 minute'"), 'Debe existir una ventana corta de control');
   assert.ok(migration.includes("interval '24 hours'"), 'Debe existir una cuota diaria');
   assert.ok(migration.includes('revoke all on table private.matchday_api_rate_limits from public, anon, authenticated'), 'La tabla de cuotas no debe ser accesible desde clientes');
-  assert.ok(migration.includes('grant execute on function public.matchday_consume_api_rate_limit() to authenticated'), 'Solo usuarios autenticados deben invocar el limitador');
+  assert.ok(migration.includes('grant execute on function public.matchday_consume_api_rate_limit(integer) to authenticated'), 'Solo usuarios autenticados deben invocar el limitador');
 });
