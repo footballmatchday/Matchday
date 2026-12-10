@@ -3310,7 +3310,7 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 @media(max-width:600px){.premium-report-head{flex-wrap:wrap}.premium-report-share{margin-left:auto}}
 </style>
 
- <link rel="stylesheet" href="./matchday-redesign.css?v=1">
+ <link rel="stylesheet" href="./matchday-redesign.css?v=2">
 </head>
 <body>
 <section class="auth-gate" id="authGate">
@@ -3332,11 +3332,24 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 <header><button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav" onclick="toggleSidebar()">☰</button><div class="header-brand"><div class="brand">MATCH<span>DAY</span> <small style="font-size:11px;color:#91a4bc">8.0</small></div><div class="sub">TU HISTORIA EN LOS ESTADIOS</div></div><div class="header-actions"><span id="accountEmail" class="muted" style="font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis"></span><button class="secondary" onclick="logout()">Salir</button><button onclick="event.stopPropagation();openMatch()">＋ Añadir partido</button></div></header>
 <nav id="nav" aria-label="Navegación principal">
 <div class="sidebar-brand"><span class="sidebar-brand-mark">M</span><div><strong>MATCHDAY</strong><small>MENÚ PRINCIPAL</small></div><button type="button" class="sidebar-close" aria-label="Cerrar menú" onclick="closeSidebar()">×</button></div>
-<div class="sidebar-label">TU ESPACIO</div>
-<button class="active" data-page="home"><span class="nav-icon">⌂</span><span>Inicio</span></button><button data-page="calendar"><span class="nav-icon">▦</span><span>Agenda</span></button><button data-page="collection"><span class="nav-icon">▧</span><span>Colección</span></button>
+<div class="sidebar-label">MI MATCHDAY</div>
+<button class="active" data-page="home"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+<button data-page="matches"><span class="nav-icon">⚽</span><span>Partidos</span></button>
+<button data-page="favoriteTeam"><span class="nav-icon">♜</span><span>Mi equipo</span></button>
+<button data-page="stadiums"><span class="nav-icon">⌖</span><span>Estadios</span></button>
+<button data-page="passport"><span class="nav-icon">◎</span><span>Pasaporte</span></button>
+<button data-page="calendar"><span class="nav-icon">▦</span><span>Agenda</span></button>
+<button data-page="collection"><span class="nav-icon">▧</span><span>Colección</span></button>
 <div class="sidebar-label premium-sidebar-label">MATCHDAY PREMIUM</div>
-<button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats"><span class="nav-icon">▥</span><span>Estadísticas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons"><span class="nav-icon">▤</span><span>Temporadas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports"><span class="nav-icon">▧</span><span>Informes</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums"><span class="nav-icon">⌖</span><span>Estadios</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button><button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes"><span class="nav-icon">✧</span><span>Temas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
-<div class="sidebar-spacer"></div><div class="sidebar-label">DESCUBRIR</div><button data-page="explore"><span class="nav-icon">⌖</span><span>Explorar</span></button><div class="sidebar-footer">TU HISTORIA EN LOS ESTADIOS</div>
+<button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats"><span class="nav-icon">▥</span><span>Estadísticas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons"><span class="nav-icon">▤</span><span>Temporadas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports"><span class="nav-icon">▧</span><span>Informes</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums"><span class="nav-icon">⌖</span><span>Estadios Premium</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes"><span class="nav-icon">✧</span><span>Temas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<div class="sidebar-spacer"></div>
+<div class="sidebar-label">DESCUBRIR</div>
+<button data-page="explore"><span class="nav-icon">✦</span><span>Explorar</span></button>
+<div class="sidebar-footer">TU HISTORIA EN LOS ESTADIOS</div>
 </nav><button type="button" id="sidebarBackdrop" class="sidebar-backdrop" aria-label="Cerrar menú" onclick="closeSidebar()"></button>
 <main>
 <section class="page active" id="home">
@@ -4275,7 +4288,7 @@ function showPage(name,premiumFeatureKey=''){
 document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{closeSidebar();b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page);});
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
- const menuPages=['home','calendar','collection','explore','premium'];
+ const menuPages=['home','matches','favoriteTeam','stadiums','passport','calendar','collection','explore'];
  const area=document;
  if(!area)return;
  let gesture=null;
