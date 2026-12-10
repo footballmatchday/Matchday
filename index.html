@@ -4288,7 +4288,7 @@ function showPage(name,premiumFeatureKey=''){
 document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{closeSidebar();b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page);});
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
- const menuPages=['home','calendar','collection','explore','premium'];
+ const menuPages=['home','matches','favoriteTeam','stadiums','passport','calendar','collection','explore'];
  const area=document;
  if(!area)return;
  let gesture=null;
