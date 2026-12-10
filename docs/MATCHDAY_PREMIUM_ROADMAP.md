@@ -199,3 +199,10 @@ El bucket `matchday-media` está configurado como privado, con límite de 1,5 MB
 - Mantener idempotencia para notificaciones y reintentos de Google Play.
 - No publicar ni activar cobros hasta completar pruebas de compra de prueba, renovación, cancelación, caducidad, reembolso y pérdida de conexión.
 - Cualquier migración o despliegue en Supabase requiere revisión previa y autorización expresa; la integración en GitHub no activa por sí sola el cambio en producción.
+
+
+### Avance de la fase 2 — Pasaporte avanzado
+
+- La PR de pasaporte avanzado añade al mapa Premium un resumen derivado de los partidos existentes: países, destinos, kilómetros registrados, partidos con coordenadas y medios de desplazamiento.
+- Los rankings muestran los cinco primeros elementos por número de partidos. Las ubicaciones incompletas se señalan, pero no se completan automáticamente ni se fusionan registros.
+- No se añaden tablas, migraciones ni escrituras; el resumen solo lee `data.matches`.
