@@ -160,3 +160,26 @@ test('las estadísticas Premium identifican los récords de mejor valoración y 
   assert.ok(html.includes('Partido con más goles'), 'Debe mostrarse el partido con más goles');
   assert.ok(html.includes('Aún sin marcadores completos'), 'Debe existir un estado vacío cuando no hay resultados completos');
 });
+
+
+test('el rediseño editorial mantiene navegación y componentes visuales principales', async () => {
+  const html = await read('../index.html');
+  const css = await read('../matchday-redesign.css');
+  const sw = await read('../sw.js');
+  assert.ok(html.includes('matchday-redesign.css?v=2'), 'La web debe cargar la versión actual del rediseño');
+  assert.ok(sw.includes('matchday-pwa-v175'), 'La PWA debe invalidar la caché visual anterior');
+  for (const selector of [
+    'body.authenticated{display:grid',
+    '#nav>button[data-page]',
+    '.home-hero{',
+    '.home-metrics{',
+    '.match{',
+    '.stadium-layout{',
+    '.memory-photo-grid{',
+    '@media(max-width:760px)'
+  ]) {
+    assert.ok(css.includes(selector), `Falta una parte del rediseño: ${selector}`);
+  }
+  assert.ok(css.includes('--bg:#07111d'), 'Debe mantenerse el azul noche como fondo');
+  assert.ok(css.includes('--gold:#d8b66d'), 'Debe mantenerse el dorado como acento principal');
+});
