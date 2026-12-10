@@ -140,3 +140,13 @@ test('las estadísticas Premium permiten filtrar por equipo, competición, estad
   assert.ok(html.includes("(!from||String(m.date).slice(0,10)>=from)&&(!to||String(m.date).slice(0,10)<=to)"), 'El rango de fechas debe limitar las estadísticas');
   assert.ok(html.includes('Mostrando \'+allMatches.length+\' de \'+source.length+\' partidos'), 'Debe indicar cuántos partidos cumplen los filtros');
 });
+
+
+test('las estadísticas Premium comparan las dos temporadas más recientes con datos registrados', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('Comparativa de temporadas'), 'Falta el bloque comparativo');
+  assert.ok(html.includes('const seasonGroups=new Map()'), 'Las temporadas deben agruparse desde los partidos filtrados');
+  assert.ok(html.includes('const seasonCompare=[...seasonGroups.values()]'), 'Deben seleccionarse las temporadas más recientes');
+  assert.ok(html.includes('temporadas más recientes con partidos registrados'), 'Debe explicarse el criterio de comparación');
+  assert.ok(html.includes('no presupone que una temporada esté completa'), 'Debe advertirse que los registros pueden ser parciales');
+});
