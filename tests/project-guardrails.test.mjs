@@ -65,6 +65,8 @@ test('la función de datos futbolísticos exige cuota persistente antes de consu
   assert.ok(fn.includes('if (!quota?.allowed)'), 'Las peticiones por encima de la cuota deben bloquearse');
   assert.ok(fn.includes('"Retry-After"'), 'El cliente debe recibir cuándo puede reintentar');
   assert.ok(fn.includes('if (!authorization?.startsWith("Bearer "))'), 'La función debe exigir el JWT de sesión');
+  assert.ok(fn.includes('const reader = req.body?.getReader()'), 'El tamaño del cuerpo debe limitarse también cuando no hay Content-Length');
+  assert.ok(fn.includes('if (totalBytes > 4096)'), 'La lectura del cuerpo debe detenerse al superar el máximo permitido');
   assert.ok(migration.includes('auth.uid()'), 'La cuota debe asociarse al usuario autenticado en la base de datos');
   assert.ok(migration.includes('values (v_user_id, v_now, p_cost, v_now, p_cost, v_now)'), 'La primera consulta debe contabilizar el coste completo');
   assert.ok(migration.includes('then p_cost'), 'El reinicio de ventanas debe contabilizar el coste completo');
