@@ -26,7 +26,7 @@ function getPublishableKey() {
   }
 }
 
-async function consumeRateLimit(authorization: string) {
+async function consumeRateLimit(authorization: string, requestCost: number) {
   const url = Deno.env.get("SUPABASE_URL");
   const publishableKey = getPublishableKey();
   if (!url || !publishableKey) throw new Error("No se pudo inicializar la protección de uso.");
@@ -37,7 +37,7 @@ async function consumeRateLimit(authorization: string) {
       "Authorization": authorization,
       "Content-Type": "application/json",
     },
-    body: "{}",
+    body: JSON.stringify({ p_cost: requestCost }),
   });
   if (!response.ok) {
     console.error("No se pudo comprobar el límite de uso:", response.status);
@@ -104,7 +104,7 @@ Deno.serve(async (req) => {
 
     // The database derives auth.uid() from the verified caller JWT.
     // If the database check is unavailable, fail closed before contacting API-Football.
-    const quota = await consumeRateLimit(authorization);
+    const quota = await consumeRateLimit(authorization, body.action === "details" ? 3 : 1);
     if (!quota?.allowed) {
       const retryAfter = Math.max(1, Number(quota?.retry_after_seconds) || 60);
       return json(
