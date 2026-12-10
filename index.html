@@ -4209,7 +4209,7 @@ function renderPremiumTravelInsights(){
  const metrics=$('premiumTravelMetrics'),countriesHost=$('premiumTravelCountries'),destinationsHost=$('premiumTravelDestinations'),modesHost=$('premiumTravelModes');
  if(!metrics||!countriesHost||!destinationsHost||!modesHost)return;
  const matches=Array.isArray(data.matches)?data.matches:[];
- const norm=value=>String(value||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+ const norm=value=>String(value||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const countries=new Map(),destinations=new Map(),modes=new Map();
  let km=0,kmCount=0,locatedMatches=0,missingLocation=0;
  matches.forEach(m=>{
