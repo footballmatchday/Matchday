@@ -223,3 +223,11 @@ El bucket `matchday-media` está configurado como privado, con límite de 1,5 MB
 - Incluye partidos, goles con marcador completo, estadios, fotos y valoración media cuando exista.
 - Indica que una temporada puede estar incompleta y no inventa datos.
 - Reutiliza datos locales existentes; no requiere cambios de Supabase.
+
+
+### Récords personales Premium — en desarrollo
+
+- Añade el partido mejor valorado, solo con notas válidas de 1 a 10.
+- Añade el partido con más goles, solo cuando ambos marcadores estén completos y sean numéricos.
+- Ambos récords respetan los filtros activos y muestran estados vacíos honestos.
+- No modifica los registros ni requiere cambios de Supabase.
