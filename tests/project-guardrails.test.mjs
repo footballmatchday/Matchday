@@ -133,7 +133,7 @@ test('las estadísticas Premium permiten filtrar por equipo, competición, estad
     assert.ok(html.includes('id="'+id+'"'), 'Falta el filtro '+id);
   }
   assert.ok(html.includes('function clearPremiumStatsFilters()'), 'Debe existir una acción para limpiar los filtros');
-  assert.ok(html.includes("filter(m=>m&&/^\\\\d{4}-\\\\d{2}-\\\\d{2}/.test(String(m.date||'')))"), 'La lista filtrable debe aceptar fechas ISO con la expresión regular correcta');
+  assert.ok(html.includes("filter(m=>m&&/^\\d{4}-\\d{2}-\\d{2}/.test(String(m.date||'')))"), 'La lista filtrable debe aceptar fechas ISO con la expresión regular correcta');
   assert.ok(html.includes("(!team||[m.homeTeam,m.awayTeam].some(v=>String(v||'').trim()===team))"), 'El filtro de equipo debe incluir partidos como local o visitante');
   assert.ok(html.includes("(!competition||String(m.competition||'').trim()===competition)"), 'El filtro de competición debe aplicarse a los datos');
   assert.ok(html.includes("(!stadium||String(m.stadium||'').trim()===stadium)"), 'El filtro de estadio debe aplicarse a los datos');
