@@ -104,3 +104,13 @@ test('la función de datos futbolísticos exige cuota persistente antes de consu
   assert.ok(migration.includes('revoke all on table private.matchday_api_rate_limits from public, anon, authenticated'), 'La tabla de cuotas no debe ser accesible desde clientes');
   assert.ok(migration.includes('grant execute on function public.matchday_consume_api_rate_limit(integer) to authenticated'), 'Solo usuarios autenticados deben invocar el limitador');
 });
+
+
+test('los informes Premium permiten generar una tarjeta compartible sin modificar los datos guardados', async () => {
+  const html = await read('../index.html');
+  assert.ok(html.includes('async function sharePremiumSeasonCard(startYear,button)'), 'Falta el generador de tarjetas de temporada');
+  assert.ok(html.includes("if(!hasPremiumAccess()){openPremiumFeature('reports');return;}"), 'La generación de tarjetas debe estar protegida por Premium');
+  assert.ok(html.includes('navigator.canShare({files:[file]})'), 'Debe ofrecer compartir la imagen en dispositivos compatibles');
+  assert.ok(html.includes('link.download=filename'), 'Debe existir una alternativa de descarga');
+  assert.ok(html.includes('data-season-start="\'+season.startYear+\'"'), 'Cada tarjeta debe usar la temporada correspondiente');
+});
