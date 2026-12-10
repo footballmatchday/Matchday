@@ -14,5 +14,8 @@
     "@capacitor/assets": "4.0.0",
     "@capacitor/cli": "7.6.11",
     "@capacitor/android": "7.6.11"
+  },
+  "overrides": {
+    "tar": "8.0.2"
   }
 }
