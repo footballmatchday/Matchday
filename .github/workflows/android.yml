@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
 
       - name: Regenerar lockfile con versiones parcheadas
-        run: npm install --package-lock-only --ignore-scripts
+        run: npm install --package-lock-only --ignore-scripts && npm audit fix --package-lock-only --ignore-scripts
 
       - name: Instalar dependencias
         run: npm ci
