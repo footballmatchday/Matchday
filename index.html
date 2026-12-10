@@ -4067,7 +4067,7 @@ function clearPremiumStatsFilters(){
 }
 function renderPremiumStats(){
  const host=$('premiumStatsContent');if(!host)return;
- const source=(data.matches||[]).filter(m=>m&&/^\\d{4}-\\d{2}-\\d{2}/.test(String(m.date||'')));
+ const source=(data.matches||[]).filter(m=>m&&/^\d{4}-\d{2}-\d{2}/.test(String(m.date||'')));
  const fill=(id,values,allLabel)=>{const el=$(id);if(!el)return;const previous=el.value,items=[...new Set(values.map(v=>String(v||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));el.innerHTML='<option value="">'+allLabel+'</option>'+items.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(items.includes(previous))el.value=previous;};
  fill('premiumStatsTeam',source.flatMap(m=>[m.homeTeam,m.awayTeam]),'Todos los equipos');
  fill('premiumStatsCompetition',source.map(m=>m.competition),'Todas las competiciones');
