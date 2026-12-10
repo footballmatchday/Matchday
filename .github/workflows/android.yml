@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Instalar Java
         uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
@@ -31,8 +33,44 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Instalar dependencias
+      - name: Instalar dependencias bloqueadas
         run: npm ci
+
+      - name: Auditoría de dependencias
+        shell: bash
+        run: |
+          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          let report;
+          try {
+            report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/npm-audit.json', 'utf8'));
+          } catch {
+            console.error('No se pudo interpretar el informe npm audit.');
+            process.exit(1);
+          }
+          const counts = report.metadata?.vulnerabilities || {};
+          console.log('Auditoría npm:', JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            const advisories = (item.via || []).filter(entry => entry && typeof entry === 'object');
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable,
+              advisories: advisories.map(entry => ({
+                title: entry.title,
+                url: entry.url,
+                range: entry.range
+              }))
+            }));
+          }
+          if ((counts.high || 0) > 0 || (counts.critical || 0) > 0) {
+            console.error('La auditoría detecta vulnerabilidades altas o críticas.');
+            process.exit(1);
+          }
+          NODE
 
       - name: Ejecutar pruebas de regresión básicas
         run: npm test
