@@ -36,9 +36,6 @@ jobs:
       - name: Regenerar lockfile con npm
         run: npm install --package-lock-only --ignore-scripts
 
-      - name: Aplicar solo correcciones compatibles de seguridad
-        run: npm audit fix --ignore-scripts
-
       - name: Guardar lockfile actualizado en la rama
         if: github.event_name == 'pull_request'
         env:
@@ -48,7 +45,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package-lock.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: apply compatible dependency security fixes"
+            git commit -m "chore: regenerate lockfile with patched transitive dependencies"
             git push origin "HEAD:refs/heads/${BRANCH_NAME}"
           else
             echo "El package-lock.json ya está actualizado."
