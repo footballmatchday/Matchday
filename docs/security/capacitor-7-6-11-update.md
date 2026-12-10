@@ -2,6 +2,7 @@
 
 - Actualizados `@capacitor/core`, `@capacitor/cli` y `@capacitor/android` a 7.6.11.
 - `package-lock.json` regenerado por npm y guardado en esta rama.
-- La primera auditoría posterior eliminó las vulnerabilidades críticas y los avisos previos de Capacitor.
-- Queda pendiente validar la corrección compatible de la vulnerabilidad alta detectada en `tar` y repetir pruebas, build web y compilación Android.
-- No integrar ni publicar hasta que la auditoría y CI terminen correctamente.
+- La auditoría inicial eliminó los avisos críticos y los avisos previos de Capacitor.
+- Se añadió un override de npm para `tar@8.1.5`, porque la rama 7.x usada transitivamente seguía afectada por avisos de seguridad.
+- Pendiente: confirmar auditoría sin vulnerabilidades altas/críticas, pruebas, build web y compilación Android.
+- No integrar ni publicar hasta que todas las comprobaciones terminen correctamente.
