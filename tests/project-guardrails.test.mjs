@@ -66,6 +66,8 @@ test('la función de datos futbolísticos exige cuota persistente antes de consu
   assert.ok(fn.includes('"Retry-After"'), 'El cliente debe recibir cuándo puede reintentar');
   assert.ok(fn.includes('if (!authorization?.startsWith("Bearer "))'), 'La función debe exigir el JWT de sesión');
   assert.ok(migration.includes('auth.uid()'), 'La cuota debe asociarse al usuario autenticado en la base de datos');
+  assert.ok(migration.includes('values (v_user_id, v_now, p_cost, v_now, p_cost, v_now)'), 'La primera consulta debe contabilizar el coste completo');
+  assert.ok(migration.includes('then p_cost'), 'El reinicio de ventanas debe contabilizar el coste completo');
   assert.ok(migration.includes("interval '1 minute'"), 'Debe existir una ventana corta de control');
   assert.ok(migration.includes("interval '24 hours'"), 'Debe existir una cuota diaria');
   assert.ok(migration.includes('revoke all on table private.matchday_api_rate_limits from public, anon, authenticated'), 'La tabla de cuotas no debe ser accesible desde clientes');
