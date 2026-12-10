@@ -37,9 +37,40 @@ jobs:
         run: npm ci
 
       - name: Auditoría de dependencias
+        shell: bash
         run: |
-          npm audit --json > npm-audit.json || true
-          node -e "const a=require('./npm-audit.json'); const v=a.metadata?.vulnerabilities || {}; console.log('Auditoría npm:', JSON.stringify(v)); for (const [name, item] of Object.entries(a.vulnerabilities || {})) console.log(name + ': ' + item.severity + ' | direct=' + item.isDirect + ' | fix=' + JSON.stringify(item.fixAvailable)); if ((v.high || 0) > 0 || (v.critical || 0) > 0) process.exit(1)"
+          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || true
+          node <<'NODE'
+          const fs = require('node:fs');
+          let report;
+          try {
+            report = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/npm-audit.json', 'utf8'));
+          } catch {
+            console.error('No se pudo interpretar el informe npm audit.');
+            process.exit(1);
+          }
+          const counts = report.metadata?.vulnerabilities || {};
+          console.log('Auditoría npm:', JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            const advisories = (item.via || []).filter(entry => entry && typeof entry === 'object');
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable,
+              advisories: advisories.map(entry => ({
+                title: entry.title,
+                url: entry.url,
+                range: entry.range
+              }))
+            }));
+          }
+          if ((counts.high || 0) > 0 || (counts.critical || 0) > 0) {
+            console.error('La auditoría detecta vulnerabilidades altas o críticas.');
+            process.exit(1);
+          }
+          NODE
 
       - name: Ejecutar pruebas de regresión básicas
         run: npm test
