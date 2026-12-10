@@ -206,3 +206,11 @@ El bucket `matchday-media` está configurado como privado, con límite de 1,5 MB
 - La PR de pasaporte avanzado añade al mapa Premium un resumen derivado de los partidos existentes: países, destinos, kilómetros registrados, partidos con coordenadas y medios de desplazamiento.
 - Los rankings muestran los cinco primeros elementos por número de partidos. Las ubicaciones incompletas se señalan, pero no se completan automáticamente ni se fusionan registros.
 - No se añaden tablas, migraciones ni escrituras; el resumen solo lee `data.matches`.
+
+
+### Avance de la fase 3 — Estadísticas avanzadas
+
+- La pantalla de Estadísticas Premium incorpora filtros por equipo (local o visitante), competición, estadio y rango de fechas.
+- Todas las métricas y rankings se recalculan con el subconjunto filtrado; se conserva el historial original sin modificar registros.
+- Incluye limpieza de filtros y estado vacío cuando no hay coincidencias.
+- No requiere migraciones ni cambios en Supabase.
