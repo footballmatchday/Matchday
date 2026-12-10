@@ -31,8 +31,18 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Regenerar lockfile con versiones parcheadas
+        run: npm install --package-lock-only --ignore-scripts
+
       - name: Instalar dependencias
         run: npm ci
+
+      - name: Guardar lockfile regenerado temporalmente
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: MATCHDAY-PACKAGE-LOCK-REGENERADO
+          path: package-lock.json
+          if-no-files-found: error
 
       - name: Auditar vulnerabilidades de dependencias
         run: npm audit --audit-level=high
