@@ -274,3 +274,48 @@ body.authenticated .auth-gate{display:none}
  .memory-photo-card img{height:185px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* MATCHDAY v3 — preserve the Stadium Editorial palette in the default Matte theme.
+   The legacy theme block has higher selector specificity than the base design tokens. */
+html[data-theme="matte"]{
+ --bg:#07111d;
+ --bg2:#0b1825;
+ --panel:#101f2d;
+ --panel2:#172b3b;
+ --panel3:#20394a;
+ --line:#2a4350;
+ --line-soft:rgba(177,209,187,.14);
+ --txt:#f5f7f2;
+ --muted:#9aabb4;
+ --green:#b7f36b;
+ --green-2:#7bc84b;
+ --gold:#d8b96e;
+ --gold-soft:#eddaa5;
+ --red:#ff7f83;
+ --blue:#79b8db;
+ --surface:linear-gradient(145deg,#142838,#0c1a28);
+ --surface-raised:linear-gradient(145deg,#1b3444,#102230);
+ --glow:0 20px 55px rgba(0,0,0,.32);
+ --radius:18px;
+}
+html[data-theme="matte"] body{background:radial-gradient(ellipse at 75% -18%,rgba(61,113,91,.22),transparent 40%),radial-gradient(ellipse at 5% 55%,rgba(35,73,99,.16),transparent 34%),var(--bg)!important}
+html[data-theme="matte"] .card,
+html[data-theme="matte"] .stadium,
+html[data-theme="matte"] .plan-group,
+html[data-theme="matte"] .plan-card,
+html[data-theme="matte"] .memory-note{
+ background:var(--surface)!important;
+ border-color:var(--line)!important;
+ color:var(--txt)!important;
+}
+html[data-theme="matte"] .home-metric,
+html[data-theme="matte"] .stat-tile,
+html[data-theme="matte"] .stadium-panel,
+html[data-theme="matte"] .match-tools,
+html[data-theme="matte"] .destination-card,
+html[data-theme="matte"] .passport-ground,
+html[data-theme="matte"] .passport-badge{
+ background:var(--surface)!important;
+ border-color:var(--line)!important;
+}
