@@ -1,7 +1,1793 @@
 {
-  "generatedAt": null,
+  "generatedAt": "2026-12-14T21:16:45.192Z",
   "source": "TheSportsDB",
-  "countryCandidates": 0,
-  "failedCountries": [],
-  "countries": []
+  "countryCandidates": 261,
+  "failedCountries": [
+    {
+      "country": "Burkina Faso",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Bulgaria",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Botswana",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Cameroon",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Ethiopia",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "French Guiana",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Guernsey",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Japan",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Kenya",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Kyrgyzstan",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Madagascar",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Marshall Islands",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Mauritius",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Maldives",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Poland",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "St. Pierre & Miquelon",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Russia",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Slovakia",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Turks & Caicos Islands",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Türkiye",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Trinidad & Tobago",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Zambia",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Zimbabwe",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Macau",
+      "error": "Error: HTTP 429"
+    },
+    {
+      "country": "Kosovo",
+      "error": "Error: HTTP 429"
+    }
+  ],
+  "countries": [
+    {
+      "name": "Andorra",
+      "leagues": [
+        {
+          "name": "Andorran 1a Divisió"
+        },
+        {
+          "name": "Andorran Cup"
+        },
+        {
+          "name": "Andorran Segona Divisió"
+        }
+      ]
+    },
+    {
+      "name": "United Arab Emirates",
+      "leagues": [
+        {
+          "name": "UAE First Division League"
+        },
+        {
+          "name": "UAE League Cup"
+        },
+        {
+          "name": "UAE Pro League"
+        }
+      ]
+    },
+    {
+      "name": "Albania",
+      "leagues": [
+        {
+          "name": "Albanian Kategoria e Parë"
+        },
+        {
+          "name": "Albanian Superliga"
+        }
+      ]
+    },
+    {
+      "name": "Armenia",
+      "leagues": [
+        {
+          "name": "Armenian Cup"
+        },
+        {
+          "name": "Armenian First League"
+        },
+        {
+          "name": "Armenian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Angola",
+      "leagues": [
+        {
+          "name": "Angolan Girabola"
+        }
+      ]
+    },
+    {
+      "name": "Argentina",
+      "leagues": [
+        {
+          "name": "Argentina Primera B Metropolitana"
+        },
+        {
+          "name": "Argentina Torneo Federal A"
+        },
+        {
+          "name": "Argentinian Copa de la Liga Profesional"
+        },
+        {
+          "name": "Argentinian Primera B Nacional"
+        },
+        {
+          "name": "Argentinian Primera C"
+        }
+      ]
+    },
+    {
+      "name": "Austria",
+      "leagues": [
+        {
+          "name": "Austrian Bundesliga"
+        },
+        {
+          "name": "Austrian Cup"
+        },
+        {
+          "name": "Austrian Erste Liga"
+        },
+        {
+          "name": "Austrian Regionalliga Mitte"
+        },
+        {
+          "name": "Austrian Regionalliga Nord"
+        }
+      ]
+    },
+    {
+      "name": "Australia",
+      "leagues": [
+        {
+          "name": "Australia ACT NPL"
+        },
+        {
+          "name": "Australia Brisbane Premier League"
+        },
+        {
+          "name": "Australia Cup"
+        },
+        {
+          "name": "Australia New South Wales NPL"
+        },
+        {
+          "name": "Australia Northern NSW NPL"
+        }
+      ]
+    },
+    {
+      "name": "Aruba",
+      "leagues": [
+        {
+          "name": "Aruban Division di Honor"
+        }
+      ]
+    },
+    {
+      "name": "Azerbaijan",
+      "leagues": [
+        {
+          "name": "Azerbaijan Cup"
+        },
+        {
+          "name": "Azerbaijan First Division"
+        },
+        {
+          "name": "Azerbaijani Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Barbados",
+      "leagues": [
+        {
+          "name": "Barbados Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Bangladesh",
+      "leagues": [
+        {
+          "name": "Bangladesh Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Belgium",
+      "leagues": [
+        {
+          "name": "Belgian Challenger Pro League"
+        },
+        {
+          "name": "Belgian Cup"
+        },
+        {
+          "name": "Belgian Pro League"
+        },
+        {
+          "name": "Belgian Super Cup"
+        },
+        {
+          "name": "Belgian Womens Pro League"
+        }
+      ]
+    },
+    {
+      "name": "Bahrain",
+      "leagues": [
+        {
+          "name": "Bahrain Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Burundi",
+      "leagues": [
+        {
+          "name": "Burundi Ligue A"
+        }
+      ]
+    },
+    {
+      "name": "Benin",
+      "leagues": [
+        {
+          "name": "Benin Championnat National"
+        }
+      ]
+    },
+    {
+      "name": "Bermuda",
+      "leagues": [
+        {
+          "name": "Bermuda Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Bolivia",
+      "leagues": [
+        {
+          "name": "Bolivian Nacional B Copa Simón Bolívar"
+        },
+        {
+          "name": "Bolivian Primera División"
+        },
+        {
+          "name": "Copa Bolivia"
+        }
+      ]
+    },
+    {
+      "name": "Brazil",
+      "leagues": [
+        {
+          "name": "Brazil Brasileiro Women"
+        },
+        {
+          "name": "Brazil Serie D"
+        },
+        {
+          "name": "Brazilian Campeonato Acreano"
+        },
+        {
+          "name": "Brazilian Campeonato Alagoano"
+        },
+        {
+          "name": "Brazilian Campeonato Amapaense"
+        }
+      ]
+    },
+    {
+      "name": "Bhutan",
+      "leagues": [
+        {
+          "name": "Bhutan Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Belarus",
+      "leagues": [
+        {
+          "name": "Belarus Vyscha Liga"
+        },
+        {
+          "name": "Belarusian Cup"
+        },
+        {
+          "name": "Belarusian First League"
+        }
+      ]
+    },
+    {
+      "name": "Canada",
+      "leagues": [
+        {
+          "name": "Canadian Championship"
+        },
+        {
+          "name": "Canadian Northern Super League"
+        },
+        {
+          "name": "Canadian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Switzerland",
+      "leagues": [
+        {
+          "name": "Swiss 1. Liga Classic Group 1"
+        },
+        {
+          "name": "Swiss 1. Liga Classic Group 2"
+        },
+        {
+          "name": "Swiss 1. Liga Classic Group 3"
+        },
+        {
+          "name": "Swiss Challenge League"
+        },
+        {
+          "name": "Swiss Cup"
+        }
+      ]
+    },
+    {
+      "name": "Chile",
+      "leagues": [
+        {
+          "name": "Chile Primera B"
+        },
+        {
+          "name": "Chile Primera Division"
+        },
+        {
+          "name": "Chile Segunda División"
+        },
+        {
+          "name": "Chilean Copa de la Liga"
+        },
+        {
+          "name": "Copa Chile"
+        }
+      ]
+    },
+    {
+      "name": "China",
+      "leagues": [
+        {
+          "name": "China FA Cup"
+        },
+        {
+          "name": "China League One"
+        },
+        {
+          "name": "China league Two"
+        },
+        {
+          "name": "Chinese Super League"
+        }
+      ]
+    },
+    {
+      "name": "Colombia",
+      "leagues": [
+        {
+          "name": "Colombian Liga DIMAYOR"
+        },
+        {
+          "name": "Colombian Torneo DIMAYOR"
+        },
+        {
+          "name": "Copa Colombia"
+        },
+        {
+          "name": "Superliga Colombiana"
+        }
+      ]
+    },
+    {
+      "name": "Costa Rica",
+      "leagues": [
+        {
+          "name": "Costa-Rica Liga FPD"
+        },
+        {
+          "name": "Supercopa de Costa Rica"
+        }
+      ]
+    },
+    {
+      "name": "Cyprus",
+      "leagues": [
+        {
+          "name": "Cypriot Cup"
+        },
+        {
+          "name": "Cypriot First Division"
+        },
+        {
+          "name": "Cypriot Second Division"
+        }
+      ]
+    },
+    {
+      "name": "Czechia",
+      "leagues": [
+        {
+          "name": "Czech Bohemian Football League Group A"
+        },
+        {
+          "name": "Czech Bohemian Football League Group B"
+        },
+        {
+          "name": "Czech First League"
+        },
+        {
+          "name": "Czech Moravian-Silesian Football League"
+        },
+        {
+          "name": "Czech National Football League"
+        }
+      ]
+    },
+    {
+      "name": "Germany",
+      "leagues": [
+        {
+          "name": "DFB-Pokal"
+        },
+        {
+          "name": "DFB-Pokal Frauen"
+        },
+        {
+          "name": "German 2. Bundesliga"
+        },
+        {
+          "name": "German Bundesliga"
+        },
+        {
+          "name": "German Oberliga Baden-Württemberg"
+        }
+      ]
+    },
+    {
+      "name": "Denmark",
+      "leagues": [
+        {
+          "name": "Danish 1st Division"
+        },
+        {
+          "name": "Danish 2nd Division"
+        },
+        {
+          "name": "Danish Superliga"
+        },
+        {
+          "name": "Denmark 3 Division"
+        },
+        {
+          "name": "Denmark A-Liga"
+        }
+      ]
+    },
+    {
+      "name": "Dominican Republic",
+      "leagues": [
+        {
+          "name": "Dominican LDF"
+        }
+      ]
+    },
+    {
+      "name": "Algeria",
+      "leagues": [
+        {
+          "name": "Algerian League 2"
+        },
+        {
+          "name": "Algerian Ligue 1"
+        }
+      ]
+    },
+    {
+      "name": "Ecuador",
+      "leagues": [
+        {
+          "name": "Copa Ecuador"
+        },
+        {
+          "name": "Ecuadorian Serie A"
+        },
+        {
+          "name": "Ecuadorian Serie B"
+        },
+        {
+          "name": "Supercopa Ecuador"
+        }
+      ]
+    },
+    {
+      "name": "Estonia",
+      "leagues": [
+        {
+          "name": "Estonian Esiliiga"
+        },
+        {
+          "name": "Estonian Esiliiga B"
+        },
+        {
+          "name": "Estonian Meistriliiga"
+        }
+      ]
+    },
+    {
+      "name": "Egypt",
+      "leagues": [
+        {
+          "name": "Egypt League Cup"
+        },
+        {
+          "name": "Egyptian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Spain",
+      "leagues": [
+        {
+          "name": "Copa del Rey"
+        },
+        {
+          "name": "Primera División RFEF Group 1"
+        },
+        {
+          "name": "Primera División RFEF Group 2"
+        },
+        {
+          "name": "Spanish Copa Federacion"
+        },
+        {
+          "name": "Spanish La Liga"
+        }
+      ]
+    },
+    {
+      "name": "Finland",
+      "leagues": [
+        {
+          "name": "Finnish Cup"
+        },
+        {
+          "name": "Finnish League Cup"
+        },
+        {
+          "name": "Finnish Veikkausliiga"
+        },
+        {
+          "name": "Finnish Ykkönen"
+        },
+        {
+          "name": "Finnish Ykkösliiga"
+        }
+      ]
+    },
+    {
+      "name": "Fiji",
+      "leagues": [
+        {
+          "name": "Fijian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Faroe Islands",
+      "leagues": [
+        {
+          "name": "Faroe Islands 1. deild"
+        },
+        {
+          "name": "Faroe Islands Premier League"
+        }
+      ]
+    },
+    {
+      "name": "France",
+      "leagues": [
+        {
+          "name": "Coupe de France"
+        },
+        {
+          "name": "Coupe de la Ligue"
+        },
+        {
+          "name": "French Ligue 1"
+        },
+        {
+          "name": "French Ligue 2"
+        },
+        {
+          "name": "French Ligue 3"
+        }
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "leagues": [
+        {
+          "name": "Emirates Cup"
+        },
+        {
+          "name": "English Womens FA Cup"
+        },
+        {
+          "name": "English Womens Super League 2"
+        },
+        {
+          "name": "FA Community Shield"
+        },
+        {
+          "name": "FA Cup"
+        }
+      ]
+    },
+    {
+      "name": "Georgia",
+      "leagues": [
+        {
+          "name": "Georgian Erovnuli Liga"
+        },
+        {
+          "name": "Georgian Erovnuli Liga 2"
+        },
+        {
+          "name": "Georgian Liga 3"
+        },
+        {
+          "name": "Georgian Super Cup"
+        }
+      ]
+    },
+    {
+      "name": "Ghana",
+      "leagues": [
+        {
+          "name": "Ghanaian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Gibraltar",
+      "leagues": [
+        {
+          "name": "Gibraltarian National League"
+        },
+        {
+          "name": "Gibraltarian Rock Cup"
+        }
+      ]
+    },
+    {
+      "name": "Gambia",
+      "leagues": [
+        {
+          "name": "Gambia GFA League"
+        }
+      ]
+    },
+    {
+      "name": "Guinea",
+      "leagues": [
+        {
+          "name": "Guinea Ligue 1"
+        }
+      ]
+    },
+    {
+      "name": "Guadeloupe",
+      "leagues": [
+        {
+          "name": "Guadeloupe Division dHonneur"
+        }
+      ]
+    },
+    {
+      "name": "Greece",
+      "leagues": [
+        {
+          "name": "Greek Football Cup"
+        },
+        {
+          "name": "Greek Gamma Ethniki Group 1"
+        },
+        {
+          "name": "Greek Gamma Ethniki Group 10"
+        },
+        {
+          "name": "Greek Gamma Ethniki Group 2"
+        },
+        {
+          "name": "Greek Gamma Ethniki Group 3"
+        }
+      ]
+    },
+    {
+      "name": "Guatemala",
+      "leagues": [
+        {
+          "name": "Guatemala Liga Nacional"
+        }
+      ]
+    },
+    {
+      "name": "Honduras",
+      "leagues": [
+        {
+          "name": "Honduras Liga Nacional de Futbol"
+        }
+      ]
+    },
+    {
+      "name": "Croatia",
+      "leagues": [
+        {
+          "name": "Croatian Druga HNL"
+        },
+        {
+          "name": "Croatian First Football League"
+        },
+        {
+          "name": "Croatian Second Football League"
+        }
+      ]
+    },
+    {
+      "name": "Hungary",
+      "leagues": [
+        {
+          "name": "Hungarian Cup"
+        },
+        {
+          "name": "Hungarian NB I"
+        },
+        {
+          "name": "Hungarian NB II"
+        },
+        {
+          "name": "Hungarian NB III Northeast"
+        },
+        {
+          "name": "Hungarian NB III Northwest"
+        }
+      ]
+    },
+    {
+      "name": "Indonesia",
+      "leagues": [
+        {
+          "name": "Indonesian Championship"
+        },
+        {
+          "name": "Indonesian I-League Cup"
+        },
+        {
+          "name": "Indonesian Super League"
+        }
+      ]
+    },
+    {
+      "name": "Ireland",
+      "leagues": [
+        {
+          "name": "Irish FAI Cup"
+        },
+        {
+          "name": "Irish First Division"
+        },
+        {
+          "name": "Irish Premier Division"
+        }
+      ]
+    },
+    {
+      "name": "Israel",
+      "leagues": [
+        {
+          "name": "Israeli Liga Leumit"
+        },
+        {
+          "name": "Israeli Premier League"
+        }
+      ]
+    },
+    {
+      "name": "India",
+      "leagues": [
+        {
+          "name": "Indian Football League"
+        },
+        {
+          "name": "Indian I-League 2"
+        },
+        {
+          "name": "Indian Super League"
+        }
+      ]
+    },
+    {
+      "name": "Iraq",
+      "leagues": [
+        {
+          "name": "Iraqi Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Iran",
+      "leagues": [
+        {
+          "name": "Iranian Azadegan League"
+        },
+        {
+          "name": "Iranian Persian Gulf Pro League"
+        }
+      ]
+    },
+    {
+      "name": "Iceland",
+      "leagues": [
+        {
+          "name": "Icelandic 1 deild karla"
+        },
+        {
+          "name": "Icelandic 2 deild karla"
+        },
+        {
+          "name": "Icelandic Besta deild kvenna"
+        },
+        {
+          "name": "Icelandic Úrvalsdeild karla"
+        }
+      ]
+    },
+    {
+      "name": "Italy",
+      "leagues": [
+        {
+          "name": "Coppa Italia"
+        },
+        {
+          "name": "Coppa Italia Women"
+        },
+        {
+          "name": "Italian Coppa Italia Serie D"
+        },
+        {
+          "name": "Italian Serie A"
+        },
+        {
+          "name": "Italian Serie A Womens Cup"
+        }
+      ]
+    },
+    {
+      "name": "Jamaica",
+      "leagues": [
+        {
+          "name": "Jamaican Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Jordan",
+      "leagues": [
+        {
+          "name": "Jordanian Pro League"
+        }
+      ]
+    },
+    {
+      "name": "Cambodia",
+      "leagues": [
+        {
+          "name": "Cambodian Hun Sen Cup"
+        },
+        {
+          "name": "Cambodian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "South Korea",
+      "leagues": [
+        {
+          "name": "Korea Cup"
+        },
+        {
+          "name": "Korean K3 League"
+        },
+        {
+          "name": "South Korean K League 1"
+        },
+        {
+          "name": "South Korean K League 2"
+        },
+        {
+          "name": "South Korean K4 League"
+        }
+      ]
+    },
+    {
+      "name": "Kuwait",
+      "leagues": [
+        {
+          "name": "Kuwait Crown Prince Cup"
+        },
+        {
+          "name": "Kuwait Division 1"
+        },
+        {
+          "name": "Kuwait Emir Cup"
+        },
+        {
+          "name": "Kuwait Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Kazakhstan",
+      "leagues": [
+        {
+          "name": "Kazakhstan Cup"
+        },
+        {
+          "name": "Kazakhstan First League"
+        },
+        {
+          "name": "Kazakhstan Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Laos",
+      "leagues": [
+        {
+          "name": "Lao League 1"
+        }
+      ]
+    },
+    {
+      "name": "Lebanon",
+      "leagues": [
+        {
+          "name": "Lebanon Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Liechtenstein",
+      "leagues": [
+        {
+          "name": "Liechtenstein Cup"
+        }
+      ]
+    },
+    {
+      "name": "Liberia",
+      "leagues": [
+        {
+          "name": "Liberian LFA First Division"
+        }
+      ]
+    },
+    {
+      "name": "Lesotho",
+      "leagues": [
+        {
+          "name": "Lesotho Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Lithuania",
+      "leagues": [
+        {
+          "name": "Lithuanian Football Cup"
+        },
+        {
+          "name": "Lithuanian I Lyga"
+        },
+        {
+          "name": "Lithuanian Supercup"
+        },
+        {
+          "name": "Lithuanian TOPLYGA"
+        }
+      ]
+    },
+    {
+      "name": "Luxembourg",
+      "leagues": [
+        {
+          "name": "Luxembourg National Division"
+        }
+      ]
+    },
+    {
+      "name": "Latvia",
+      "leagues": [
+        {
+          "name": "Latvian Cup"
+        },
+        {
+          "name": "Latvian First League"
+        },
+        {
+          "name": "Latvian Higher League"
+        }
+      ]
+    },
+    {
+      "name": "Libya",
+      "leagues": [
+        {
+          "name": "Libyan Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Morocco",
+      "leagues": [
+        {
+          "name": "Moroccan Botola 2"
+        },
+        {
+          "name": "Moroccan Championship"
+        }
+      ]
+    },
+    {
+      "name": "Moldova",
+      "leagues": [
+        {
+          "name": "Moldovan National Division"
+        }
+      ]
+    },
+    {
+      "name": "Montenegro",
+      "leagues": [
+        {
+          "name": "Montenegrin Cup"
+        },
+        {
+          "name": "Montenegrin First League"
+        },
+        {
+          "name": "Montenegrin Second League"
+        }
+      ]
+    },
+    {
+      "name": "Mongolia",
+      "leagues": [
+        {
+          "name": "Mongolian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Mauritania",
+      "leagues": [
+        {
+          "name": "Mauritania Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Malta",
+      "leagues": [
+        {
+          "name": "Maltese Challenge League"
+        },
+        {
+          "name": "Maltese Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Mexico",
+      "leagues": [
+        {
+          "name": "Mexican Campeon de Campeones"
+        },
+        {
+          "name": "Mexican Liga de Expansión MX"
+        },
+        {
+          "name": "Mexican Liga Femenil"
+        },
+        {
+          "name": "Mexican Liga MX"
+        },
+        {
+          "name": "Mexican Liga Premier A"
+        }
+      ]
+    },
+    {
+      "name": "Malaysia",
+      "leagues": [
+        {
+          "name": "Malaysia Cup"
+        },
+        {
+          "name": "Malaysian Premier League"
+        },
+        {
+          "name": "Malaysian Super League"
+        }
+      ]
+    },
+    {
+      "name": "Nigeria",
+      "leagues": [
+        {
+          "name": "Nigerian NPFL"
+        }
+      ]
+    },
+    {
+      "name": "Nicaragua",
+      "leagues": [
+        {
+          "name": "Nicaragua Primera Division"
+        }
+      ]
+    },
+    {
+      "name": "Norway",
+      "leagues": [
+        {
+          "name": "Norway Toppserien"
+        },
+        {
+          "name": "Norwegian 1. Divisjon"
+        },
+        {
+          "name": "Norwegian Cupen"
+        },
+        {
+          "name": "Norwegian Eliteserien"
+        },
+        {
+          "name": "Norwegian Second Division Group 1"
+        }
+      ]
+    },
+    {
+      "name": "Nepal",
+      "leagues": [
+        {
+          "name": "Nepalese A Division"
+        }
+      ]
+    },
+    {
+      "name": "New Zealand",
+      "leagues": [
+        {
+          "name": "New Zealand Central League"
+        },
+        {
+          "name": "New Zealand National League Championship"
+        },
+        {
+          "name": "New Zealand Northern League"
+        },
+        {
+          "name": "New Zealand Southern League"
+        },
+        {
+          "name": "New-Zealand Football Championship"
+        }
+      ]
+    },
+    {
+      "name": "Oman",
+      "leagues": [
+        {
+          "name": "Oman FA Cup"
+        },
+        {
+          "name": "Oman Professional League"
+        }
+      ]
+    },
+    {
+      "name": "Panama",
+      "leagues": [
+        {
+          "name": "Panama Liga Panamena de Futbol"
+        }
+      ]
+    },
+    {
+      "name": "Peru",
+      "leagues": [
+        {
+          "name": "Peruvian Copa de la Liga"
+        },
+        {
+          "name": "Peruvian Primera Division"
+        },
+        {
+          "name": "Peruvian Segunda División"
+        }
+      ]
+    },
+    {
+      "name": "Philippines",
+      "leagues": [
+        {
+          "name": "Philippines Football League"
+        }
+      ]
+    },
+    {
+      "name": "Pakistan",
+      "leagues": [
+        {
+          "name": "Pakistan Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Portugal",
+      "leagues": [
+        {
+          "name": "Campeonato de Portugal Serie A"
+        },
+        {
+          "name": "Campeonato de Portugal Serie B"
+        },
+        {
+          "name": "Campeonato de Portugal Serie C"
+        },
+        {
+          "name": "Campeonato de Portugal Serie D"
+        },
+        {
+          "name": "Campeonato Nacional Feminino"
+        }
+      ]
+    },
+    {
+      "name": "Paraguay",
+      "leagues": [
+        {
+          "name": "Copa Paraguay"
+        },
+        {
+          "name": "Paraguayan División Intermedia"
+        },
+        {
+          "name": "Paraguayan Primera Division"
+        }
+      ]
+    },
+    {
+      "name": "Qatar",
+      "leagues": [
+        {
+          "name": "Emir of Qatar Cup"
+        },
+        {
+          "name": "Qatar QSL Cup"
+        },
+        {
+          "name": "Qatar Stars League"
+        },
+        {
+          "name": "Qatar Stars League 2"
+        }
+      ]
+    },
+    {
+      "name": "Romania",
+      "leagues": [
+        {
+          "name": "Romanian Liga I"
+        },
+        {
+          "name": "Romanian Liga I Feminin"
+        },
+        {
+          "name": "Romanian Liga II"
+        },
+        {
+          "name": "Romanian Liga III Seria I"
+        },
+        {
+          "name": "Romanian Liga III Seria II"
+        }
+      ]
+    },
+    {
+      "name": "Serbia",
+      "leagues": [
+        {
+          "name": "Serbian Prva Liga"
+        },
+        {
+          "name": "Serbian Super Liga"
+        }
+      ]
+    },
+    {
+      "name": "Rwanda",
+      "leagues": [
+        {
+          "name": "Rwandan National Soccer League"
+        }
+      ]
+    },
+    {
+      "name": "Saudi Arabia",
+      "leagues": [
+        {
+          "name": "Saudi First Division League"
+        },
+        {
+          "name": "Saudi King Cup"
+        },
+        {
+          "name": "Saudi Super Cup"
+        },
+        {
+          "name": "Saudi-Arabian Pro League"
+        }
+      ]
+    },
+    {
+      "name": "Sudan",
+      "leagues": [
+        {
+          "name": "Sudani Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Sweden",
+      "leagues": [
+        {
+          "name": "Svenska Cupen"
+        },
+        {
+          "name": "Sweden Damallsvenskan"
+        },
+        {
+          "name": "Swedish Allsvenskan"
+        },
+        {
+          "name": "Swedish Division 1 North"
+        },
+        {
+          "name": "Swedish Division 1 South"
+        }
+      ]
+    },
+    {
+      "name": "Singapore",
+      "leagues": [
+        {
+          "name": "Singapore Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Slovenia",
+      "leagues": [
+        {
+          "name": "Slovenia Cup"
+        },
+        {
+          "name": "Slovenian 1. SNL"
+        },
+        {
+          "name": "Slovenian 2 SNL"
+        }
+      ]
+    },
+    {
+      "name": "San Marino",
+      "leagues": [
+        {
+          "name": "San Marino Coppa Titano"
+        },
+        {
+          "name": "San-Marino Campionato"
+        }
+      ]
+    },
+    {
+      "name": "Senegal",
+      "leagues": [
+        {
+          "name": "Senegal Ligue 1"
+        }
+      ]
+    },
+    {
+      "name": "Somalia",
+      "leagues": [
+        {
+          "name": "Somali Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Suriname",
+      "leagues": [
+        {
+          "name": "Suriname Major League"
+        }
+      ]
+    },
+    {
+      "name": "El Salvador",
+      "leagues": [
+        {
+          "name": "El Salvador Primera Division"
+        }
+      ]
+    },
+    {
+      "name": "Syria",
+      "leagues": [
+        {
+          "name": "Syrian Premier League"
+        }
+      ]
+    },
+    {
+      "name": "Thailand",
+      "leagues": [
+        {
+          "name": "Thai League 1"
+        },
+        {
+          "name": "Thai League 2"
+        }
+      ]
+    },
+    {
+      "name": "Tajikistan",
+      "leagues": [
+        {
+          "name": "Tajikistan Vysshaya Liga"
+        }
+      ]
+    },
+    {
+      "name": "Turkmenistan",
+      "leagues": [
+        {
+          "name": "Turkmenistan Yokary Liga"
+        }
+      ]
+    },
+    {
+      "name": "Tunisia",
+      "leagues": [
+        {
+          "name": "Tunisian Ligue 1"
+        }
+      ]
+    },
+    {
+      "name": "Taiwan",
+      "leagues": [
+        {
+          "name": "Taiwan Football Premier League"
+        },
+        {
+          "name": "Taiwan Mulan Football League"
+        }
+      ]
+    },
+    {
+      "name": "Ukraine",
+      "leagues": [
+        {
+          "name": "Ukrainian First League"
+        },
+        {
+          "name": "Ukrainian Premier League"
+        },
+        {
+          "name": "Ukrainian Second League"
+        }
+      ]
+    },
+    {
+      "name": "Uganda",
+      "leagues": [
+        {
+          "name": "Ugandan Premier League"
+        }
+      ]
+    },
+    {
+      "name": "United States",
+      "leagues": [
+        {
+          "name": "American Major League Soccer"
+        },
+        {
+          "name": "American NASL"
+        },
+        {
+          "name": "American NWSL"
+        },
+        {
+          "name": "American NWSL Challenge Cup"
+        },
+        {
+          "name": "American USL Championship"
+        }
+      ]
+    },
+    {
+      "name": "Uruguay",
+      "leagues": [
+        {
+          "name": "Copa AUF Uruguay"
+        },
+        {
+          "name": "Copa de la Liga AUF"
+        },
+        {
+          "name": "Uruguayan Primera Division"
+        },
+        {
+          "name": "Uruguayan Segunda División"
+        }
+      ]
+    },
+    {
+      "name": "Uzbekistan",
+      "leagues": [
+        {
+          "name": "Uzbekistan Super League"
+        }
+      ]
+    },
+    {
+      "name": "Venezuela",
+      "leagues": [
+        {
+          "name": "Copa Venezuela"
+        },
+        {
+          "name": "Supercopa de Venezuela"
+        },
+        {
+          "name": "Venezuela Primera Division"
+        },
+        {
+          "name": "Venezuelan Segunda Division"
+        }
+      ]
+    },
+    {
+      "name": "Vietnam",
+      "leagues": [
+        {
+          "name": "Vietnam V.League 2"
+        },
+        {
+          "name": "Vietnamese Cup"
+        },
+        {
+          "name": "Vietnamese V.League 1"
+        }
+      ]
+    },
+    {
+      "name": "South Africa",
+      "leagues": [
+        {
+          "name": "COSAFA Cup"
+        },
+        {
+          "name": "South African Premier Soccer League"
+        },
+        {
+          "name": "South-Africa 8 Cup"
+        }
+      ]
+    },
+    {
+      "name": "England",
+      "leagues": [
+        {
+          "name": "EFL Cup"
+        },
+        {
+          "name": "EFL Trophy"
+        },
+        {
+          "name": "English Isthmian League North Division"
+        },
+        {
+          "name": "English Isthmian League Premier Division"
+        },
+        {
+          "name": "English Isthmian League South Central Division"
+        }
+      ]
+    },
+    {
+      "name": "Scotland",
+      "leagues": [
+        {
+          "name": "Scottish Challenge Cup"
+        },
+        {
+          "name": "Scottish Championship"
+        },
+        {
+          "name": "Scottish FA Cup"
+        },
+        {
+          "name": "Scottish Highland League"
+        },
+        {
+          "name": "Scottish League 1"
+        }
+      ]
+    },
+    {
+      "name": "Wales",
+      "leagues": [
+        {
+          "name": "Welsh Cymru North-South"
+        },
+        {
+          "name": "Welsh Cymru Premier"
+        },
+        {
+          "name": "Welsh League Cup"
+        }
+      ]
+    },
+    {
+      "name": "Northern Ireland",
+      "leagues": [
+        {
+          "name": "Northern Irish Championship"
+        },
+        {
+          "name": "Northern Irish Cup"
+        },
+        {
+          "name": "Northern Irish League Cup"
+        },
+        {
+          "name": "Northern Irish Premier Intermediate League"
+        },
+        {
+          "name": "Northern Irish Premiership"
+        }
+      ]
+    },
+    {
+      "name": "Ivory Coast",
+      "leagues": [
+        {
+          "name": "Ivory Coast Ligue 1"
+        }
+      ]
+    },
+    {
+      "name": "DR Congo",
+      "leagues": [
+        {
+          "name": "DR Congo Ligue 1"
+        }
+      ]
+    },
+    {
+      "name": "Hong Kong",
+      "leagues": [
+        {
+          "name": "Hong Kong FA Cup"
+        },
+        {
+          "name": "Hong Kong First Division"
+        },
+        {
+          "name": "Hong Kong Senior Shield"
+        },
+        {
+          "name": "Hong-Kong Premier League"
+        }
+      ]
+    }
+  ]
 }
