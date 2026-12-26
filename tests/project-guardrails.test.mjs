@@ -160,3 +160,19 @@ test('las estadísticas Premium identifican los récords de mejor valoración y 
   assert.ok(html.includes('Partido con más goles'), 'Debe mostrarse el partido con más goles');
   assert.ok(html.includes('Aún sin marcadores completos'), 'Debe existir un estado vacío cuando no hay resultados completos');
 });
+
+
+test('el menú lateral móvil conserva un único estado visible y accesible', async () => {
+  const html = await read('../index.html');
+  const sw = await read('../sw.js');
+  const stylesheetPosition = html.indexOf('matchday-redesign.css?v=2');
+  const hotfixPosition = html.indexOf('id="matchday-sidebar-runtime-fix"');
+  assert.ok(stylesheetPosition >= 0 && hotfixPosition > stylesheetPosition, 'El ajuste del menú debe cargarse después de la hoja visual');
+  assert.ok(html.includes('body.authenticated.sidebar-open nav#nav{transform:translate3d(0,0,0)!important}'), 'Abrir el menú debe mostrar el panel lateral');
+  assert.ok(html.includes('transform:translate3d(-105%,0,0)!important'), 'El menú debe quedar fuera de pantalla cuando está cerrado');
+  assert.ok(html.includes('body.authenticated.sidebar-open .sidebar-backdrop{opacity:1!important;pointer-events:auto!important}'), 'El fondo debe activarse al abrir el menú');
+  assert.ok(html.includes('aria-hidden="true"'), 'El menú debe empezar oculto para tecnologías de asistencia');
+  assert.ok(html.includes("nav.setAttribute('aria-hidden',String(!open))"), 'El estado accesible debe sincronizarse con la apertura');
+  assert.ok(html.includes("nav.setAttribute('aria-hidden','true')"), 'Cerrar el menú debe ocultarlo también a tecnologías de asistencia');
+  assert.ok(sw.includes('matchday-pwa-v176'), 'La PWA debe renovar su caché para recibir el arreglo');
+});
