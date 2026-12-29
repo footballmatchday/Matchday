@@ -3796,7 +3796,6 @@ function showAuth(message=''){
  setAuthMessage(message);
 }
 function hasPremiumAccess(){return true;}
-async function loadPremiumEntitlement(){return true;}
 let premiumMenuSelection='';
 function toggleSidebar(){const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);const toggle=$('menuToggle'),nav=$('nav');if(toggle){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');}if(nav)nav.setAttribute('aria-hidden',String(!open));if(open)$('nav')?.querySelector('.sidebar-close')?.focus();}
 function closeSidebar(){document.body.classList.remove('sidebar-open');const toggle=$('menuToggle'),nav=$('nav');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú');}if(nav)nav.setAttribute('aria-hidden','true');}
