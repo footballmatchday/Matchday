@@ -3816,7 +3816,7 @@ function updatePremiumNavActive(pageName){
  const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
  const navPage=['premium','stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
  document.querySelectorAll('#nav button, #bottomNav button').forEach(button=>{
-  const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage;
+  const selected=button.closest('#bottomNav')?(button.dataset.page===pageName||(pageName==='matchDetailsPage'&&button.dataset.page==='matches')):(button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage);
   button.classList.toggle('active',selected);
   if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  });
