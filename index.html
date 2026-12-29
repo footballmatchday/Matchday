@@ -3829,7 +3829,7 @@ async function activateSession(user){
  if(currentUser?.id===user.id&&(cloudReady||activatingUserId===user.id))return;
  activatingUserId=user.id;
  cloudReady=false;currentUser=user;KEY='matchday_collection_v8_user_'+user.id;
- await loadPremiumEntitlement(user);
+ 
  if(currentUser?.id!==user.id||activatingUserId!==user.id)return;
  $('accountEmail').textContent=user.email||'Cuenta conectada';
  let hasLocal=false;
@@ -4104,7 +4104,7 @@ function renderPremiumSeasonReports(){
  }).join('')+'</div>';
 }
 async function sharePremiumSeasonCard(startYear,button){
- if(!hasPremiumAccess()){openPremiumFeature('reports');return;}
+ 
  const start=Number(startYear);if(!Number.isInteger(start)||start<2000||start>2100)return;
  const matches=(data.matches||[]).filter(m=>{const date=String(m?.date||'');if(date.length!==10||date[4]!=='-'||date[7]!=='-')return false;const parts=date.split('-').map(Number),year=parts[0],month=parts[1];return (month>=7?year:year-1)===start;}).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  if(!matches.length){alert('Todavía no hay partidos para crear esta tarjeta.');return;}if(button)button.disabled=true;
