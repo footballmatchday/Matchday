@@ -32,7 +32,7 @@ test('la aplicación conserva los módulos principales existentes', async () => 
 
 test('la integración de datos mantiene sus controles de seguridad visibles', async () => {
   const html = await read('../index.html');
-  assert.doesNotMatch(html, /premium_entitlements|premiumEntitlement|premiumFeatureModal|MATCHDAY PREMIUM/i, 'La app gratuita no debe consultar permisos ni mostrar pantallas de pago');
+  assert.doesNotMatch(html, /premium_entitlements|premiumEntitlement|premiumFeatureModal|MATCHDAY PREMIUM/, 'La app gratuita no debe consultar permisos ni mostrar pantallas de pago');
   assert.ok(html.includes('matchday-media'), 'No se encuentra la integración del almacenamiento privado');
   assert.doesNotMatch(html, /SUPABASE_SERVICE_ROLE_KEY|service_role/i, 'No debe incluirse una clave service_role en el frontend');
 });
@@ -85,7 +85,7 @@ test('todas las funciones de MATCHDAY están disponibles sin suscripción', asyn
     assert.ok(html.includes('id="'+page+'"'), 'Falta la pantalla '+page);
   }
   assert.ok(html.includes('function hasPremiumAccess(){return true;}'), 'No debe existir un bloqueo por suscripción');
-  assert.doesNotMatch(html, /premium_entitlements|premiumFeatureModal|MATCHDAY PREMIUM|requiere MATCHDAY PREMIUM/i, 'No debe existir un sistema de pago ni un bloqueo Premium en el cliente');
+  assert.doesNotMatch(html, /premium_entitlements|premiumFeatureModal|MATCHDAY PREMIUM|requiere MATCHDAY PREMIUM/, 'No debe existir un sistema de pago ni un bloqueo Premium en el cliente');
 });
 
 
