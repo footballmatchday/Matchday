@@ -32,7 +32,7 @@ test('la aplicación conserva los módulos principales existentes', async () => 
 
 test('la integración de datos mantiene sus controles de seguridad visibles', async () => {
   const html = await read('../index.html');
-  assert.ok(html.includes('premium_entitlements'), 'No se encuentra la integración de permisos Premium');
+  assert.doesNotMatch(html, /premium_entitlements|premiumEntitlement|premiumFeatureModal|MATCHDAY PREMIUM/i, 'La app gratuita no debe consultar permisos ni mostrar pantallas de pago');
   assert.ok(html.includes('matchday-media'), 'No se encuentra la integración del almacenamiento privado');
   assert.doesNotMatch(html, /SUPABASE_SERVICE_ROLE_KEY|service_role/i, 'No debe incluirse una clave service_role en el frontend');
 });
@@ -78,12 +78,14 @@ test('la sincronización escribe partidos y planes asociados al usuario activo',
   assert.ok(html.includes("supabaseClient.from(table).upsert(row,{onConflict:'user_id'})"), 'La sincronización debe actualizar la fila del usuario sin crear duplicados');
 });
 
-test('Premium permanece bloqueado si no hay una autorización válida', async () => {
+test('todas las funciones de MATCHDAY están disponibles sin suscripción', async () => {
   const html = await read('../index.html');
-  assert.ok(html.includes('if(!currentUser||!premiumEntitlementLoaded||premiumEntitlementUserId!==currentUser.id||!premiumEntitlement)return false;'), 'Sin usuario o sin verificación no debe existir acceso Premium');
-  assert.ok(html.includes("premiumEntitlement.status!=='active'&&premiumEntitlement.status!=='grace_period'"), 'Solo deben aceptarse estados Premium autorizados');
-  assert.ok(html.includes("if(!Number.isFinite(expiry)||expiry<=Date.now())return false;"), 'Una autorización caducada o con fecha inválida debe bloquear el acceso');
-  assert.ok(html.includes('premiumEntitlement=null;premiumEntitlementLoaded=true;refreshPremiumUI();applyMatchdayPreferences();'), 'Si falla la consulta Premium, el acceso debe quedar cerrado');
+  for (const page of ['premiumStatsPage','premiumSeasonsPage','premiumReportsPage','premiumStadiumPage','premiumThemesPage']) {
+    assert.ok(html.includes('data-page="'+page+'"'), 'Falta el acceso gratuito a '+page);
+    assert.ok(html.includes('id="'+page+'"'), 'Falta la pantalla '+page);
+  }
+  assert.ok(html.includes('function hasPremiumAccess(){return true;}'), 'No debe existir un bloqueo por suscripción');
+  assert.doesNotMatch(html, /premium_entitlements|premiumFeatureModal|MATCHDAY PREMIUM|requiere MATCHDAY PREMIUM/i, 'No debe existir un sistema de pago ni un bloqueo Premium en el cliente');
 });
 
 
@@ -106,17 +108,17 @@ test('la función de datos futbolísticos exige cuota persistente antes de consu
 });
 
 
-test('los informes Premium permiten generar una tarjeta compartible sin modificar los datos guardados', async () => {
+test('los informes gratuitos permiten generar una tarjeta compartible sin modificar los datos guardados', async () => {
   const html = await read('../index.html');
   assert.ok(html.includes('async function sharePremiumSeasonCard(startYear,button)'), 'Falta el generador de tarjetas de temporada');
-  assert.ok(html.includes("if(!hasPremiumAccess()){openPremiumFeature('reports');return;}"), 'La generación de tarjetas debe estar protegida por Premium');
+  assert.ok(!html.includes("if(!hasPremiumAccess()){openPremiumFeature('reports');return;}"), 'La generación de tarjetas no debe estar bloqueada por una suscripción');
   assert.ok(html.includes('navigator.canShare({files:[file]})'), 'Debe ofrecer compartir la imagen en dispositivos compatibles');
   assert.ok(html.includes('link.download=filename'), 'Debe existir una alternativa de descarga');
   assert.ok(html.includes('data-season-start="\'+season.startYear+\'"'), 'Cada tarjeta debe usar la temporada correspondiente');
 });
 
 
-test('el pasaporte Premium resume destinos y desplazamientos sin modificar registros', async () => {
+test('el pasaporte resume destinos y desplazamientos sin modificar registros', async () => {
   const html = await read('../index.html');
   assert.ok(html.includes('function renderPremiumTravelInsights()'), 'Falta el resumen avanzado del pasaporte');
   assert.ok(html.includes("metrics.innerHTML=[['PAÍSES',countries.size],['DESTINOS',destinations.size],['KM REGISTRADOS'"), 'Debe mostrar métricas derivadas de los partidos guardados');
@@ -127,7 +129,7 @@ test('el pasaporte Premium resume destinos y desplazamientos sin modificar regis
 });
 
 
-test('las estadísticas Premium permiten filtrar por equipo, competición, estadio y rango de fechas', async () => {
+test('las estadísticas gratuitas permiten filtrar por equipo, competición, estadio y rango de fechas', async () => {
   const html = await read('../index.html');
   for (const id of ['premiumStatsTeam','premiumStatsCompetition','premiumStatsStadium','premiumStatsFrom','premiumStatsTo']) {
     assert.ok(html.includes('id="'+id+'"'), 'Falta el filtro '+id);
@@ -142,7 +144,7 @@ test('las estadísticas Premium permiten filtrar por equipo, competición, estad
 });
 
 
-test('las estadísticas Premium comparan las dos temporadas más recientes con datos registrados', async () => {
+test('las estadísticas comparan las dos temporadas más recientes con datos registrados', async () => {
   const html = await read('../index.html');
   assert.ok(html.includes('Comparativa de temporadas'), 'Falta el bloque comparativo');
   assert.ok(html.includes('const seasonGroups=new Map()'), 'Las temporadas deben agruparse desde los partidos filtrados');
@@ -152,7 +154,7 @@ test('las estadísticas Premium comparan las dos temporadas más recientes con d
 });
 
 
-test('las estadísticas Premium identifican los récords de mejor valoración y más goles con datos completos', async () => {
+test('las estadísticas identifican los récords de mejor valoración y más goles con datos completos', async () => {
   const html = await read('../index.html');
   assert.ok(html.includes('const ratedMatches=allMatches.filter'), 'El mejor partido debe usar solo valoraciones válidas y filtros activos');
   assert.ok(html.includes('const scoredMatches=allMatches.filter'), 'El récord de goles debe exigir ambos marcadores');
