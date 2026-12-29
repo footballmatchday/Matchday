@@ -593,7 +593,7 @@ body{background:
 .stadium-list .actions button{white-space:nowrap}
 
 
-/* MATCHDAY PREMIUM UI — renovación visual global sin modificar navegación ni funciones */
+/* MATCHDAY UI — renovación visual global sin modificar navegación ni funciones */
 .premium-locked-panel{display:flex;align-items:center;gap:18px;margin:18px 0 24px;padding:22px;border:1px solid var(--gold-soft);border-radius:18px;background:linear-gradient(130deg,#1b2639,#111b2b);box-shadow:var(--shadow-card)}
 .premium-locked-panel[hidden],.premium-groundhopper[hidden],.premium-stats-preview[hidden],.premium-season-preview[hidden],.premium-report-preview[hidden]{display:none!important}
 .premium-lock-icon{width:54px;height:54px;display:grid;place-items:center;flex:none;border-radius:16px;background:#c9a45c1c;font-size:25px}
@@ -3368,12 +3368,12 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 <button data-page="passport"><span class="nav-icon">◎</span><span>Pasaporte</span></button>
 <button data-page="calendar"><span class="nav-icon">▦</span><span>Agenda</span></button>
 <button data-page="collection"><span class="nav-icon">▧</span><span>Colección</span></button>
-<div class="sidebar-label premium-sidebar-label">MATCHDAY PREMIUM</div>
-<button class="premium-nav-item" data-page="premiumStatsPage" data-premium-feature="stats"><span class="nav-icon">▥</span><span>Estadísticas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
-<button class="premium-nav-item" data-page="premiumSeasonsPage" data-premium-feature="seasons"><span class="nav-icon">▤</span><span>Temporadas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
-<button class="premium-nav-item" data-page="premiumReportsPage" data-premium-feature="reports"><span class="nav-icon">▧</span><span>Informes</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
-<button class="premium-nav-item" data-page="premiumStadiumPage" data-premium-feature="stadiums"><span class="nav-icon">⌖</span><span>Estadios Premium</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
-<button class="premium-nav-item" data-page="premiumThemesPage" data-premium-feature="themes"><span class="nav-icon">✧</span><span>Temas</span><span class="premium-nav-lock" aria-hidden="true">🔒</span></button>
+<div class="sidebar-label">HERRAMIENTAS GRATUITAS</div>
+<button data-page="premiumStatsPage"><span class="nav-icon">▥</span><span>Estadísticas</span></button>
+<button data-page="premiumSeasonsPage"><span class="nav-icon">▤</span><span>Temporadas</span></button>
+<button data-page="premiumReportsPage"><span class="nav-icon">▧</span><span>Informes</span></button>
+<button data-page="premiumStadiumPage"><span class="nav-icon">⌖</span><span>Mapa de estadios</span></button>
+<button data-page="premiumThemesPage"><span class="nav-icon">✧</span><span>Temas</span></button>
 <div class="sidebar-spacer"></div>
 <div class="sidebar-label">DESCUBRIR</div>
 <button data-page="explore"><span class="nav-icon">✦</span><span>Explorar</span></button>
@@ -3504,74 +3504,6 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
  <div id="personalChallenges" class="personal-challenges" aria-live="polite"></div>
  <p class="challenge-footnote">Los retos se calculan a partir de tus partidos y estadios registrados. No modifican ni duplican tus datos.</p>
 </section>
-<section class="page" id="premium">
- <div class="premium-page">
-  <div class="premium-hero">
-   <div class="premium-orbit premium-orbit-one"></div><div class="premium-orbit premium-orbit-two"></div>
-   <div class="premium-hero-content">
-    <span class="premium-kicker">✦ UNA NUEVA FORMA DE VIVIR TU HISTORIA</span>
-    <div class="premium-wordmark">MATCHDAY <span>PREMIUM</span></div>
-    <h1>Tu pasión. <em>Sin límites.</em></h1>
-    <p>Más formas de descubrir, organizar y revivir cada experiencia futbolera.</p>
-    <span id="premiumAccountStatus" class="premium-status" role="status" aria-live="polite">COMPROBANDO TU CUENTA…</span>
-   </div>
-   <div class="premium-hero-ball" aria-hidden="true">⚽</div>
-  </div>
-  <div class="premium-section-heading premium-plans-heading"><div><span class="eyebrow">PRECIOS PREMIUM</span><h2>Elige cómo disfrutar Premium</h2></div><p class="muted">Mismas ventajas en los dos planes.</p></div>
-  <div class="premium-pricing-grid">
-   <article class="premium-price-card" data-plan-card="monthly"><span class="premium-plan-label">FLEXIBLE</span><h3>Mensual</h3><div class="premium-price">1,99 €<small>/ mes</small></div><p>Ideal si prefieres pagar mes a mes.</p><span class="premium-plan-foot">23,88 € por 12 meses</span><button type="button" class="secondary premium-plan-select" onclick="selectPremiumPlan('monthly')">Elegir mensual</button></article>
-   <article class="premium-price-card premium-price-featured" data-plan-card="annual"><span class="premium-plan-label">MEJOR PRECIO</span><h3>Anual</h3><div class="premium-price">14,99 €<small>/ año</small></div><p>Un único pago anual, equivalente a unos 1,25 € al mes.</p><span class="premium-savings">AHORRAS UN 37 % FRENTE AL PLAN MENSUAL</span><button type="button" class="premium-plan-select" onclick="selectPremiumPlan('annual')">Elegir anual</button></article>
-  </div>
-  <div class="premium-plan-selection" id="premiumPlanSelection" aria-live="polite"><p>Selecciona una tarifa para ver el resumen antes de continuar.</p><button type="button" id="premiumPlanContinue" disabled onclick="continuePremiumPlan()">Continuar</button></div>
-  <div class="premium-section-heading"><div><span class="eyebrow">VENTAJAS EXCLUSIVAS</span><h2>Tu historia, todavía más completa</h2></div><p class="muted">Estas son las funciones que estamos preparando para Premium.</p></div>
-  <div class="premium-feature-grid">
-   <article class="premium-feature-card"><span class="premium-feature-icon">▥</span><div><h3>Estadísticas avanzadas</h3><p>Récords personales, comparativas entre temporadas y análisis de tus partidos.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
-   <article class="premium-feature-card"><span class="premium-feature-icon">▤</span><div><h3>Álbumes por temporada</h3><p>Organiza tus partidos, fotografías y recuerdos en colecciones especiales.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
-   <article class="premium-feature-card"><span class="premium-feature-icon">✧</span><div><h3>Personalización exclusiva</h3><p>Más opciones visuales para que MATCHDAY tenga tu propio estilo.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
-   <article class="premium-feature-card"><span class="premium-feature-icon">⌖</span><div><h3>Mapa avanzado de estadios</h3><p>Explora tus visitas y descubre de un vistazo tu recorrido futbolero.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
-   <article class="premium-feature-card"><span class="premium-feature-icon">▧</span><div><h3>Informes de temporada</h3><p>Resúmenes visuales con tus partidos, estadios y experiencias del año.</p><span class="premium-coming">INCLUIDO EN PREMIUM</span></div></article>
-  </div>
-  <section id="premiumLockedFeatures" class="premium-locked-panel" hidden aria-live="polite"><div class="premium-lock-icon">🔒</div><div><span class="eyebrow">FUNCIONES PREMIUM</span><h2>Desbloquea todas las herramientas avanzadas</h2><p>Las estadísticas avanzadas, los álbumes e informes de temporada y el mapa avanzado se mostrarán aquí cuando esta cuenta tenga MATCHDAY PREMIUM activo.</p><span class="premium-lock-status">Acceso protegido por la cuenta</span></div></section>
-  <section class="premium-plan-comparison" aria-labelledby="premiumPlanComparisonTitle">
-   <div class="premium-section-heading"><div><span class="eyebrow">DOS FORMAS DE VIVIR MATCHDAY</span><h2 id="premiumPlanComparisonTitle">Elige tu experiencia</h2></div><p class="muted">Lo esencial siempre será gratuito. Premium añade herramientas para profundizar en tu historia futbolera.</p></div>
-   <div class="premium-plan-columns">
-    <article class="premium-plan-column premium-plan-free">
-     <div class="premium-plan-column-head"><span class="premium-plan-symbol">✓</span><div><h3>MATCHDAY Gratis</h3><span>Todo lo esencial para guardar tu historia.</span></div></div>
-     <ul>
-      <li>Registrar partidos y consultar la agenda.</li>
-      <li>Consultar tu colección básica.</li>
-      <li>Guardar fotos, entradas y recuerdos.</li>
-      <li>Buscar equipos y competiciones.</li>
-      <li>Consultar fichas básicas de estadios.</li>
-      <li>Copias de seguridad y recuperación.</li>
-      <li>Ajustes básicos de la aplicación.</li>
-     </ul>
-     <span class="premium-plan-access">SIEMPRE GRATIS</span>
-    </article>
-    <article class="premium-plan-column premium-plan-paid">
-     <div class="premium-plan-column-head"><span class="premium-plan-symbol">✦</span><div><h3>MATCHDAY Premium</h3><span>Más profundidad para cada experiencia.</span></div></div>
-     <ul>
-      <li>Estadísticas avanzadas y récords personales.</li>
-      <li>Álbumes completos organizados por temporada.</li>
-      <li>Informes detallados de cada temporada.</li>
-      <li>Mapa interactivo avanzado de estadios y visitas.</li>
-      <li>Temas y opciones de personalización exclusivos.</li>
-      <li>Experiencia sin anuncios cuando se incorporen.</li>
-     </ul>
-     <span class="premium-plan-access">VENTAJAS EXCLUSIVAS</span>
-    </article>
-   </div>
-   <div class="premium-preview-notice"><strong>Acceso en pruebas:</strong> algunas cuentas autorizadas conservan Premium mientras desarrollamos la verificación de compras. Todavía no hay suscripciones ni cobros activos.</div>
-   <p class="premium-data-promise">Tus partidos, fotos, entradas y recuerdos guardados seguirán siendo tuyos y permanecerán accesibles aunque algún día dejes de tener Premium.</p>
-  </section>
-  
-  
-  
-  
-  <div class="premium-notice"><span aria-hidden="true">ⓘ</span><p><strong>MATCHDAY PREMIUM está en desarrollo.</strong> Los precios previstos son 1,99 €/mes y 14,99 €/año. Aún no hay compras ni cobros activos; el acceso se concede únicamente a cuentas autorizadas para pruebas. La verificación de compras se conectará antes del lanzamiento.</p></div>
-  <div class="premium-bottom-action"><button class="secondary" type="button" onclick="showPage('home')">Volver a Inicio</button></div>
- </div>
-</section>
 <section class="page premium-feature-page" id="premiumStadiumPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY PREMIUM · ESTADIOS</div><h1>Mapa avanzado de estadios</h1><p class="muted">Consulta tus estadios, ubicaciones y recorridos en una pantalla dedicada.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><section id="premiumStadiumSection" class="premium-groundhopper" aria-labelledby="premiumGroundhopperTitle">
    <div class="premium-section-heading"><div><span class="eyebrow">TU RECORRIDO FUTBOLERO</span><h2 id="premiumGroundhopperTitle">Mapa avanzado de estadios</h2></div><p class="muted">Todos los campos que has visitado, reunidos en un mapa interactivo.</p></div>
    <div id="premiumGroundMetrics" class="premium-ground-metrics"></div>
@@ -3595,7 +3527,7 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
  <div class="page-heading"><div><div class="eyebrow">AJUSTES Y UTILIDADES</div><h1>Herramientas</h1><p class="muted">Aquí solo encontrarás utilidades de la aplicación. Tus partidos, estadios, pasaporte y colección tienen sus propias secciones en Explorar.</p></div></div>
  <div class="settings-grid">
   <section class="card settings-card"><div class="eyebrow">PERSONALIZACIÓN</div><h2>Aspecto de MATCHDAY</h2><p class="muted">Elige cómo quieres ver la aplicación. El cambio se guarda en este dispositivo.</p>
-   <label for="matchdayTheme">Estilo visual</label><select id="matchdayTheme" onchange="updateMatchdayPreference('theme',this.value)"><option value="dark">Oscuro clásico</option><option value="matte">Oscuro mate</option><option value="light">Claro</option><option value="pitch">Verde estadio</option><option value="electric">Azul eléctrico</option><option value="burgundy">Borgoña</option><option value="graphite">Grafito</option><option value="sunset">Atardecer</option><optgroup label="MATCHDAY PREMIUM · EN PRUEBAS"><option value="champions">Noche de Champions ✦</option><option value="retro">Fútbol clásico ✦</option><option value="neon">Neón de estadio ✦</option></optgroup></select><p class="settings-hint">Los tres estilos Premium están abiertos durante las pruebas. Sus opciones actuales no se eliminan ni se bloquean.</p>
+   <label for="matchdayTheme">Estilo visual</label><select id="matchdayTheme" onchange="updateMatchdayPreference('theme',this.value)"><option value="dark">Oscuro clásico</option><option value="matte">Oscuro mate</option><option value="light">Claro</option><option value="pitch">Verde estadio</option><option value="electric">Azul eléctrico</option><option value="burgundy">Borgoña</option><option value="graphite">Grafito</option><option value="sunset">Atardecer</option><optgroup label="MATCHDAY PREMIUM · EN PRUEBAS"><option value="champions">Noche de Champions ✦</option><option value="retro">Fútbol clásico ✦</option><option value="neon">Neón de estadio ✦</option></optgroup></select><p class="settings-hint">Todos los estilos están disponibles gratuitamente.</p>
    <label for="matchdayDensity">Tamaño de la interfaz</label><select id="matchdayDensity" onchange="updateMatchdayPreference('density',this.value)"><option value="comfortable">Cómodo</option><option value="compact">Compacto</option></select>
    <label class="settings-toggle"><input id="matchdayMotion" type="checkbox" onchange="updateMatchdayPreference('reducedMotion',this.checked)"> Reducir animaciones y movimientos</label>
   </section>
@@ -3620,19 +3552,6 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 <div class="toolbar"><button type="submit" id="deleteAccountSubmit" style="background:#b42318">Eliminar definitivamente</button><button type="button" class="secondary" onclick="closeModal('deleteAccountModal')">Cancelar</button></div>
 <div id="deleteAccountStatus" class="meta" role="status"></div>
 </form></div></div>
-<div class="modal" id="premiumFeatureModal" role="dialog" aria-modal="true" aria-labelledby="premiumFeatureModalTitle">
- <div class="modalbox premium-feature-modal">
-  <div class="modalhead"><h2 id="premiumFeatureModalTitle">Función Premium</h2><button class="close" type="button" onclick="closeModal('premiumFeatureModal')" aria-label="Cerrar">×</button></div>
-  <div class="eyebrow">🔒 CONTENIDO EXCLUSIVO</div>
-  <p id="premiumFeatureModalDescription">Esta función requiere MATCHDAY PREMIUM.</p>
-  <div class="premium-paywall-prices">
-   <div class="premium-paywall-price"><strong>1,99 €</strong><span>por mes</span></div>
-   <div class="premium-paywall-price"><strong>14,99 €</strong><span>por año</span></div>
-  </div>
-  <p class="premium-paywall-note">Precios previstos. Las compras todavía no están activas; podrás suscribirte cuando se habilite el sistema de pago.</p>
-  <div class="toolbar"><button type="button" onclick="showPremiumPlans()">Ver planes y ventajas</button><button type="button" class="secondary" onclick="closeModal('premiumFeatureModal')">Ahora no</button></div>
- </div>
-</div>
 <footer>MATCHDAY 8.0 · Cada partido merece quedarse contigo</footer>
 <div class="modal" id="matchModal"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Añadir partido</h2><button class="close" onclick="closeModal('matchModal')">×</button></div>
 <div class="match-search-panel">
@@ -3674,8 +3593,6 @@ const SUPABASE_URL='https://qfbfpjqbqtchwnrsrgya.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rytB13MFhkh98MfcWbo3IA_Ks3t-Rof';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,cloudReady=false,syncTimer=null,syncBusy=false,syncRequested=false,activatingUserId=null,accountDeletionInProgress=false;
-let premiumEntitlement=null,premiumEntitlementLoaded=false,premiumEntitlementUserId=null;
-const PREMIUM_THEME_VALUES=new Set(['champions','retro','neon']);
 let localCacheAvailable=true;
 let data={matches:[],plans:[],favoriteTeam:'',deletedMatches:[],deletedPlans:[]}, map=null, markers=[], passportMap=null, passportMarkers=[], premiumMap=null, premiumMapMarkers=[];
 const $=id=>document.getElementById(id);
@@ -3878,32 +3795,12 @@ function setAuthMessage(message){const el=$('authMsg');if(el)el.textContent=mess
 function showAuth(message=''){
  document.body.classList.remove('authenticated');
  cloudReady=false;currentUser=null;
- premiumEntitlement=null;premiumEntitlementLoaded=false;premiumEntitlementUserId=null;
- refreshPremiumUI();applyMatchdayPreferences();
+ applyMatchdayPreferences();
  setAuthMessage(message);
 }
-function hasPremiumAccess(){
- if(!currentUser||!premiumEntitlementLoaded||premiumEntitlementUserId!==currentUser.id||!premiumEntitlement)return false;
- if(premiumEntitlement.status!=='active'&&premiumEntitlement.status!=='grace_period')return false;
- if(premiumEntitlement.expires_at){const expiry=Date.parse(premiumEntitlement.expires_at);if(!Number.isFinite(expiry)||expiry<=Date.now())return false;}
- return true;
-}
-async function loadPremiumEntitlement(user){
- premiumEntitlement=null;premiumEntitlementLoaded=false;premiumEntitlementUserId=user?.id||null;refreshPremiumUI();
- if(!user?.id)return false;
- try{
-  const {data:row,error}=await supabaseClient.from('premium_entitlements').select('status,source,product_id,expires_at,last_verified_at').eq('user_id',user.id).maybeSingle();
-  if(currentUser?.id!==user.id)return false;
-  if(error)throw error;
-  premiumEntitlement=row||null;premiumEntitlementLoaded=true;refreshPremiumUI();applyMatchdayPreferences();
-  return hasPremiumAccess();
- }catch(error){
-  if(currentUser?.id===user.id){premiumEntitlement=null;premiumEntitlementLoaded=true;refreshPremiumUI();applyMatchdayPreferences();console.warn('No se pudo verificar el acceso Premium; se mantiene bloqueado por seguridad.',error);}
-  return false;
- }
-}
+function hasPremiumAccess(){return true;}
+async function loadPremiumEntitlement(){return true;}
 let premiumMenuSelection='';
-let selectedPremiumPlan='';
 function toggleSidebar(){const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);const toggle=$('menuToggle'),nav=$('nav');if(toggle){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');}if(nav)nav.setAttribute('aria-hidden',String(!open));if(open)$('nav')?.querySelector('.sidebar-close')?.focus();}
 function closeSidebar(){document.body.classList.remove('sidebar-open');const toggle=$('menuToggle'),nav=$('nav');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú');}if(nav)nav.setAttribute('aria-hidden','true');}
 function selectPremiumPlan(plan){if(!['monthly','annual'].includes(plan))return;selectedPremiumPlan=plan;document.querySelectorAll('[data-plan-card]').forEach(card=>card.classList.toggle('selected',card.dataset.planCard===plan));const summary=$('premiumPlanSelection');const button=$('premiumPlanContinue');if(summary){const label=plan==='monthly'?'Mensual · 1,99 € cada mes':'Anual · 14,99 € cada año';summary.querySelector('p').innerHTML='Tarifa seleccionada: <strong>'+label+'</strong>. Todavía no se realizará ningún cobro.';}if(button)button.disabled=false;}
@@ -3919,31 +3816,16 @@ function updatePremiumNavActive(pageName){
   if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  });
 }
-function openPremiumFeature(key){
- const feature=PREMIUM_MENU_FEATURES[key];if(!feature)return;premiumMenuSelection=key;
- if(!hasPremiumAccess()){updatePremiumNavActive(document.querySelector('.page.active')?.id||'home');$('premiumFeatureModalTitle').textContent=feature.title;$('premiumFeatureModalDescription').textContent=feature.description+' Esta función requiere MATCHDAY PREMIUM.';openRouteModal('premiumFeatureModal');return;}
- showPage(feature.page,key);
-}
-function showPremiumPlans(){
- const modal=$('premiumFeatureModal');if(modal)modal.classList.remove('open');
- const currentPage=document.querySelector('.page.active')?.id||'home';
- if(history.state&&history.state.matchday&&history.state.type==='modal'&&history.state.modal==='premiumFeatureModal')history.replaceState({matchday:true,type:'root',page:currentPage},'',location.href);
- premiumMenuSelection='';showPage('premium');setTimeout(()=>document.querySelector('#premium .premium-pricing-grid')?.scrollIntoView({behavior:'smooth',block:'start'}),120);
-}
+function openPremiumFeature(key){const feature=PREMIUM_MENU_FEATURES[key];if(feature)showPage(feature.page,key);}
 function setPremiumTheme(theme){
- if(!hasPremiumAccess()){openPremiumFeature('themes');return;}
  updateMatchdayPreference('theme',theme);
  const status=$('premiumThemeStatus');if(status)status.textContent='Tema aplicado: '+({champions:'Noche de Champions',retro:'Fútbol clásico',neon:'Neón de estadio'}[theme]||theme)+'.';
  document.querySelectorAll('.premium-theme-option button').forEach(button=>button.textContent=button.getAttribute('onclick')?.includes("'"+theme+"'")?'Tema aplicado':'Aplicar tema');
 }
 function refreshPremiumUI(){
- const entitled=hasPremiumAccess(),accountStatus=$('premiumAccountStatus');
- if(accountStatus)accountStatus.textContent=entitled?'PREMIUM ACTIVO · ACCESO DE PRUEBA':(premiumEntitlementLoaded?'LANZAMIENTO EN PREPARACIÓN':'COMPROBANDO TU CUENTA…');
- ['.premium-groundhopper','.premium-stats-preview','.premium-season-preview','.premium-report-preview'].forEach(selector=>{const section=document.querySelector(selector);if(section)section.hidden=!entitled;});
- const lock=$('premiumLockedFeatures');if(lock)lock.hidden=entitled;
- document.querySelectorAll('#nav [data-premium-feature]').forEach(button=>{const lockIcon=button.querySelector('.premium-nav-lock');if(lockIcon)lockIcon.hidden=entitled;button.classList.toggle('premium-nav-unlocked',entitled);const label=button.textContent.replace('🔒','').trim();button.setAttribute('aria-label',entitled?label:label+'; requiere MATCHDAY PREMIUM');});
- const themeSelect=$('matchdayTheme');if(themeSelect)[...themeSelect.options].forEach(option=>{if(PREMIUM_THEME_VALUES.has(option.value))option.disabled=!entitled;});
- const hint=document.querySelector('#more .settings-card .settings-hint');if(hint)hint.textContent=entitled?'Premium está activo en esta cuenta. Tus temas exclusivos también están disponibles en Temas.':'Los temas exclusivos requieren MATCHDAY PREMIUM. Tus preferencias guardadas no se eliminan.';
+ ['.premium-groundhopper','.premium-stats-preview','.premium-season-preview','.premium-report-preview'].forEach(selector=>{const section=document.querySelector(selector);if(section)section.hidden=false;});
+ const lock=$('premiumLockedFeatures');if(lock)lock.remove();
+ const themeSelect=$('matchdayTheme');if(themeSelect)[...themeSelect.options].forEach(option=>{option.disabled=false;});
 }
 async function activateSession(user){
  if(!user)return;
@@ -4294,13 +4176,11 @@ function focusPremiumStadium(key){
 }
 function renderPage(name){
  const premiumEntry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===name);
- if(premiumEntry&&!hasPremiumAccess()){openPremiumFeature(premiumEntry[0]);return;}
- if(!['premium','more'].includes(name)&&!premiumEntry)premiumMenuSelection='';
- if(name==='premium')refreshPremiumUI();
+ if(!premiumEntry)premiumMenuSelection='';
  if(name==='premiumStatsPage')renderPremiumStats();
  if(name==='premiumSeasonsPage')renderPremiumSeasonAlbums();
  if(name==='premiumReportsPage')renderPremiumSeasonReports();
- if(name==='premiumStadiumPage')setTimeout(()=>{if(hasPremiumAccess())renderPremiumStadiumMap();},120);
+ if(name==='premiumStadiumPage')setTimeout(renderPremiumStadiumMap,120);
  if(name==='premiumThemesPage'){applyMatchdayPreferences();const theme=readMatchdayPreferences().theme,status=$('premiumThemeStatus');if(status)status.textContent='Tema actual: '+({champions:'Noche de Champions',retro:'Fútbol clásico',neon:'Neón de estadio'}[theme]||'Otro estilo')+'.';document.querySelectorAll('.premium-theme-option button').forEach(button=>button.textContent=button.getAttribute('onclick')?.includes("'"+theme+"'")?'Tema aplicado':'Aplicar tema');}
  if(name==='more')applyMatchdayPreferences();if(name==='favoriteTeam')renderFavoriteTeam();
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));updatePremiumNavActive(name);
@@ -4309,11 +4189,10 @@ function renderPage(name){
 }
 function showPage(name,premiumFeatureKey=''){
  if(!document.getElementById(name))return;
- const premiumEntry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===name);if(premiumEntry&&!hasPremiumAccess()){openPremiumFeature(premiumEntry[0]);return;}
- premiumMenuSelection=premiumFeatureKey;const current=document.querySelector('.page.active')?.id||'home';if(current===name){updatePremiumNavActive(name);return;}
+  premiumMenuSelection=premiumFeatureKey;const current=document.querySelector('.page.active')?.id||'home';if(current===name){updatePremiumNavActive(name);return;}
  history.pushState({matchday:true,type:'page',page:name},'',location.href);renderPage(name);
 }
-document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{closeSidebar();b.dataset.premiumFeature?openPremiumFeature(b.dataset.premiumFeature):showPage(b.dataset.page);});
+document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{closeSidebar();showPage(b.dataset.page);});
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
  const menuPages=['home','matches','favoriteTeam','stadiums','passport','calendar','collection','explore'];
