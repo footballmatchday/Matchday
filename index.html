@@ -3311,6 +3311,7 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 </style>
 
  <link rel="stylesheet" href="./matchday-redesign.css?v=2">
+ <link rel="stylesheet" href="./matchday-dark-green.css?v=1">
 <style id="matchday-sidebar-runtime-fix">
 /* Este bloque va DESPUÉS de matchday-redesign.css para que el menú móvil tenga una única regla final. */
 @media(max-width:760px){
@@ -3379,6 +3380,13 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 <button data-page="explore"><span class="nav-icon">✦</span><span>Explorar</span></button>
 <div class="sidebar-footer">TU HISTORIA EN LOS ESTADIOS</div>
 </nav><button type="button" id="sidebarBackdrop" class="sidebar-backdrop" aria-label="Cerrar menú" onclick="closeSidebar()"></button>
+<nav id="bottomNav" class="bottom-nav" aria-label="Navegación inferior">
+ <button type="button" data-page="matches" onclick="showPage('matches')"><span>⚽</span><small>Partidos</small></button>
+ <button type="button" data-page="stadiums" onclick="showPage('stadiums')"><span>⌖</span><small>Estadios</small></button>
+ <button type="button" class="bottom-add" aria-label="Añadir partido" onclick="openMatch()"><span>＋</span><small>Añadir</small></button>
+ <button type="button" data-page="premiumStatsPage" onclick="showPage('premiumStatsPage')"><span>▥</span><small>Estadísticas</small></button>
+ <button type="button" data-page="more" onclick="showPage('more')"><span>•••</span><small>Más</small></button>
+</nav>
 <main>
 <section class="page active" id="home">
  <div class="dashboard-topline"><span class="dashboard-kicker">MATCHDAY <i>·</i> TU VIDA EN EL FÚTBOL</span><span class="dashboard-live"><span></span> TU ARCHIVO PERSONAL</span></div>
@@ -3417,6 +3425,7 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
  <div class="page-heading"><div><div class="eyebrow">TU HISTORIAL EN DIRECTO</div><h1>Mis partidos</h1><p class="muted">Cada encuentro, resultado y recuerdo en orden. Busca y filtra tu historial sin perder de vista tus cifras.</p></div><div class="actions"><button onclick="openMatch()">＋ Añadir partido</button></div></div>
  
  <div class="section-experience match-experience"><span class="experience-index">01 / MATCH ARCHIVE</span><div><b>Tu grada, tu historia.</b><p>Cada jornada queda guardada. Encuentra partidos, revive resultados y vuelve a cada recuerdo.</p></div><span class="experience-mark">90’</span></div>
+ <div id="seasonTabs" class="season-tabs" aria-label="Temporadas"></div>
  <div id="matchOverview" class="stat-strip"></div>
  <div class="match-tools"><div class="toolbar"><input id="matchSearch" placeholder="Buscar equipo, estadio o ciudad…" oninput="renderMatches()"><select id="seasonFilter" onchange="renderMatches()"><option value="">Todas las temporadas</option></select><select id="resultFilter" onchange="renderMatches()"><option value="">Todos los resultados</option><option value="win">Victoria local</option><option value="draw">Empate</option><option value="loss">Derrota local</option><option value="fav">Favoritos</option></select></div><div id="matchSummary" class="section-note" style="margin-top:10px"></div></div>
  <div class="matches-layout"><div class="matches-main"><div id="matchList"></div></div><aside class="matches-aside"><div class="card"><div class="eyebrow">TUS RIVALES FRECUENTES</div><h2 style="margin-top:7px">Equipos que más has visto</h2><div id="teamRanking" class="ranking-list"></div></div></aside></div>
@@ -3806,7 +3815,7 @@ const PREMIUM_MENU_FEATURES={stats:{title:'Estadísticas avanzadas',description:
 function updatePremiumNavActive(pageName){
  const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
  const navPage=['premium','stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
- document.querySelectorAll('#nav button').forEach(button=>{
+ document.querySelectorAll('#nav button, #bottomNav button').forEach(button=>{
   const selected=button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage;
   button.classList.toggle('active',selected);
   if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
@@ -4996,6 +5005,11 @@ async function hydrateMissingMatchCrests(){
  }catch(error){console.warn('No se pudieron completar todos los escudos automáticamente',error)}
  finally{matchCrestHydrationRunning=false}
 }
+function selectMatchSeason(year){const select=$('seasonFilter');if(select){select.value=year;renderMatches();}}
+function renderSeasonTabs(years,selectedYear){
+ const host=$('seasonTabs');if(!host)return;
+ const all=[...years];host.innerHTML='<button type="button" class="'+(!selectedYear?'active':'')+'" onclick="selectMatchSeason(\'\')">Todas</button>'+all.map(y=>'<button type="button" class="'+(y===selectedYear?'active':'')+'" onclick="selectMatchSeason(\''+esc(y)+'\')">'+esc(y)+'</button>').join('');
+}
 function renderMatches(){
  let q=($('matchSearch')?.value||'').toLowerCase(),season=$('seasonFilter')?.value||'',rf=$('resultFilter')?.value||'';
  let all=data.matches||[];
@@ -5008,12 +5022,14 @@ function renderMatches(){
  const tiles=[['PARTIDOS',all.length],['CON RESULTADO',completed.length],['FAVORITOS',all.filter(m=>m.favorite).length],['CON FOTO',all.filter(m=>m.photo).length]];
  $('matchOverview').innerHTML=tiles.map(x=>'<div class="stat-tile"><strong>'+x[1]+'</strong><span>'+x[0]+'</span></div>').join('');
  $('matchSummary').textContent='Mostrando '+ms.length+' de '+all.length+' partidos guardados';
- $('matchList').innerHTML=ms.length?ms.map(matchHTML).join(''):'<div class="empty">No hay partidos que coincidan con estos filtros.</div>';
+ const competitionGroups={};ms.forEach(m=>{const key=String(m.competition||'Sin competición').trim()||'Sin competición';(competitionGroups[key]||(competitionGroups[key]=[])).push(m);});
+ $('matchList').innerHTML=ms.length?Object.entries(competitionGroups).map(([name,items],index)=>'<details class="competition-group" '+(index===0?'open':'')+'><summary><span>'+esc(name)+'</span><small>'+items.length+' '+(items.length===1?'partido':'partidos')+'</small></summary><div class="competition-matches">'+items.map(matchHTML).join('')+'</div></details>').join(''):'<div class="empty">No hay partidos que coincidan con estos filtros.</div>';
  if(!matchCrestHydrationRunning)hydrateMissingMatchCrests();
  renderTeamRanking();
  let years=[...new Set(all.map(m=>(m.date||'').slice(0,4)).filter(Boolean))].sort().reverse(),selectedYear=season;
  $('seasonFilter').innerHTML='<option value="">Todas las temporadas</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
  $('seasonFilter').value=years.includes(selectedYear)?selectedYear:'';
+ renderSeasonTabs(years,selectedYear);
 }
 function stats(){let ms=data.matches,stad=getStadiums().length,countries=0,goals=ms.reduce((n,m)=>n+(+m.homeGoals||0)+(+m.awayGoals||0),0);return {games:ms.length,stad,goals,photos:ms.filter(m=>m.photo).length}}
 function renderSeasonSummary(){
