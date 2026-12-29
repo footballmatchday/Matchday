@@ -176,5 +176,5 @@ test('el menú lateral móvil conserva un único estado visible y accesible', as
   assert.ok(html.includes('aria-hidden="true"'), 'El menú debe empezar oculto para tecnologías de asistencia');
   assert.ok(html.includes("nav.setAttribute('aria-hidden',String(!open))"), 'El estado accesible debe sincronizarse con la apertura');
   assert.ok(html.includes("nav.setAttribute('aria-hidden','true')"), 'Cerrar el menú debe ocultarlo también a tecnologías de asistencia');
-  assert.ok(sw.includes('matchday-pwa-v176'), 'La PWA debe renovar su caché para recibir el arreglo');
+  assert.ok(sw.includes('matchday-pwa-v177'), 'La PWA debe renovar su caché para recibir las funciones gratuitas');
 });
