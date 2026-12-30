@@ -141,3 +141,20 @@ footer{color:#666!important}
  main{padding-bottom:100px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Fichas de partido: marcador y datos principales */
+#matchDetailsPage .match-detail-hero-v2{background:radial-gradient(ellipse at 50% 0%,#173b28 0%,#171717 68%)!important;border:1px solid #31563c!important;border-radius:18px!important;padding:16px!important}
+#matchDetailsPage .match-detail-kicker{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--md-green);font-size:10px;font-weight:900;letter-spacing:1px}
+#matchDetailsPage .match-detail-date{color:var(--md-muted);font-weight:700;letter-spacing:0}
+#matchDetailsPage .match-detail-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:20px 0 16px}
+#matchDetailsPage .match-detail-club{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px}
+#matchDetailsPage .match-detail-club .crest,#matchDetailsPage .match-detail-club .initial{width:54px!important;height:58px!important;object-fit:contain!important}
+#matchDetailsPage .match-detail-club b{font-size:13px;overflow-wrap:anywhere;line-height:1.25}
+#matchDetailsPage .match-detail-club small{color:var(--md-muted);font-size:9px;letter-spacing:1px}
+#matchDetailsPage .match-detail-score{font-size:clamp(23px,6vw,34px);font-weight:950;white-space:nowrap;font-variant-numeric:tabular-nums}
+#matchDetailsPage .match-detail-score.no-score{font-size:17px;color:var(--md-muted)}
+#matchDetailsPage .match-detail-score i{font-style:normal;color:var(--md-green);padding:0 3px}
+#matchDetailsPage .match-detail-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;border-top:1px solid #ffffff16;padding-top:12px}
+#matchDetailsPage .match-detail-chips span{background:#ffffff0b;border:1px solid #ffffff14;border-radius:30px;padding:6px 9px;color:#d0d0d0;font-size:10px}
+@media(max-width:420px){#matchDetailsPage .match-detail-scoreboard{gap:6px;padding:16px 0 12px}#matchDetailsPage .match-detail-club .crest,#matchDetailsPage .match-detail-club .initial{width:43px!important;height:48px!important}#matchDetailsPage .match-detail-club b{font-size:11px}}
