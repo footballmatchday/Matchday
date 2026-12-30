@@ -5013,7 +5013,7 @@ function renderSeasonTabs(years,selectedYear){
 function renderMatches(){
  let q=($('matchSearch')?.value||'').toLowerCase(),season=$('seasonFilter')?.value||'',rf=$('resultFilter')?.value||'';
  let all=data.matches||[];
- let ms=[...all].filter(m=>(!season||(m.date||'').startsWith(season))&&[m.homeTeam,m.awayTeam,m.stadium,m.city].join(' ').toLowerCase().includes(q)).filter(m=>{
+ let ms=[...all].filter(m=>(!season||(m.date||'').startsWith(season))&&[m.homeTeam,m.awayTeam,m.competition,m.stadium,m.city,m.date,m.memory].join(' ').toLowerCase().includes(q)).filter(m=>{
   if(rf==='fav')return !!m.favorite;
   if(!hasMatchScore(m))return !['win','draw','loss'].includes(rf);
   let a=+m.homeGoals,b=+m.awayGoals;return rf==='win'?a>b:rf==='draw'?a===b:rf==='loss'?a<b:true
