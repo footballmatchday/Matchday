@@ -3381,10 +3381,10 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
 <div class="sidebar-footer">TU HISTORIA EN LOS ESTADIOS</div>
 </nav><button type="button" id="sidebarBackdrop" class="sidebar-backdrop" aria-label="Cerrar menú" onclick="closeSidebar()"></button>
 <nav id="bottomNav" class="bottom-nav" aria-label="Navegación inferior">
+ <button type="button" data-page="home" onclick="showPage('home')"><span>⌂</span><small>Inicio</small></button>
  <button type="button" data-page="matches" onclick="showPage('matches')"><span>⚽</span><small>Partidos</small></button>
- <button type="button" data-page="stadiums" onclick="showPage('stadiums')"><span>⌖</span><small>Estadios</small></button>
  <button type="button" class="bottom-add" aria-label="Añadir partido" onclick="openMatch()"><span>＋</span><small>Añadir</small></button>
- <button type="button" data-page="premiumStatsPage" onclick="showPage('premiumStatsPage')"><span>▥</span><small>Estadísticas</small></button>
+ <button type="button" data-page="stadiums" onclick="showPage('stadiums')"><span>⌖</span><small>Estadios</small></button>
  <button type="button" data-page="more" onclick="showPage('more')"><span>•••</span><small>Más</small></button>
 </nav>
 <main>
@@ -3533,7 +3533,20 @@ body nav#nav .sidebar-footer{display:block!important;flex:0 0 auto!important}
    <div id="premiumSeasonReports"><div class="premium-report-empty">Preparando tus informes…</div></div>
   </section></section><section class="page premium-feature-page" id="premiumThemesPage"><div class="page-heading premium-feature-heading"><div><div class="eyebrow">MATCHDAY · PERSONALIZACIÓN</div><h1>Temas disponibles</h1><p class="muted">Dale a MATCHDAY una identidad visual propia con estilos especiales.</p></div><button class="secondary premium-back-button" type="button" onclick="showPage('explore')">← Explorar</button></div><div class="premium-theme-options"><article class="card premium-theme-option"><div class="premium-theme-swatch champions-swatch">✦</div><div><span class="eyebrow">ELEGANTE · DORADO</span><h2>Noche de Champions</h2><p class="muted">Una estética nocturna con detalles dorados.</p><button type="button" onclick="setPremiumTheme('champions')">Aplicar tema</button></div></article><article class="card premium-theme-option"><div class="premium-theme-swatch retro-swatch">⚽</div><div><span class="eyebrow">CLÁSICO · VINTAGE</span><h2>Fútbol clásico</h2><p class="muted">Una apariencia inspirada en el fútbol de siempre.</p><button type="button" onclick="setPremiumTheme('retro')">Aplicar tema</button></div></article><article class="card premium-theme-option"><div class="premium-theme-swatch neon-swatch">✧</div><div><span class="eyebrow">ELÉCTRICO · NOCTURNO</span><h2>Neón de estadio</h2><p class="muted">Contrastes luminosos para una experiencia diferente.</p><button type="button" onclick="setPremiumTheme('neon')">Aplicar tema</button></div></article></div><p id="premiumThemeStatus" class="premium-theme-status" role="status" aria-live="polite">Elige un estilo para personalizar tu MATCHDAY.</p></section>
 <section class="page" id="more">
- <div class="page-heading"><div><div class="eyebrow">AJUSTES Y UTILIDADES</div><h1>Herramientas</h1><p class="muted">Aquí solo encontrarás utilidades de la aplicación. Tus partidos, estadios, pasaporte y colección tienen sus propias secciones en Explorar.</p></div></div>
+ <div class="page-heading"><div><div class="eyebrow">ACCESO RÁPIDO</div><h1>Más secciones</h1><p class="muted">Accede directamente a todas las partes de MATCHDAY desde aquí.</p></div></div>
+ <div class="mobile-shortcuts-grid" aria-label="Accesos directos a las secciones">
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('favoriteTeam')"><span class="mobile-shortcut-icon">♜</span><span><b>Mi equipo</b><small>Tu club favorito</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('passport')"><span class="mobile-shortcut-icon">◎</span><span><b>Pasaporte</b><small>Tu recorrido por estadios</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('calendar')"><span class="mobile-shortcut-icon">▦</span><span><b>Agenda</b><small>Próximos partidos</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('collection')"><span class="mobile-shortcut-icon">▧</span><span><b>Colección</b><small>Entradas y recuerdos</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('premiumStatsPage')"><span class="mobile-shortcut-icon">▥</span><span><b>Estadísticas</b><small>Datos de tu historial</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('premiumSeasonsPage')"><span class="mobile-shortcut-icon">▤</span><span><b>Temporadas</b><small>Álbumes por temporada</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('premiumReportsPage')"><span class="mobile-shortcut-icon">▧</span><span><b>Informes</b><small>Resúmenes de actividad</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('premiumStadiumPage')"><span class="mobile-shortcut-icon">⌖</span><span><b>Mapa de estadios</b><small>Todos tus campos</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('premiumThemesPage')"><span class="mobile-shortcut-icon">✧</span><span><b>Temas</b><small>Personaliza MATCHDAY</small></span><span class="mobile-shortcut-arrow">›</span></button>
+  <button type="button" class="secondary mobile-shortcut" onclick="showPage('explore')"><span class="mobile-shortcut-icon">✦</span><span><b>Explorar</b><small>Descubre más fútbol</small></span><span class="mobile-shortcut-arrow">›</span></button>
+ </div>
+ <div class="page-heading mobile-settings-heading"><div><div class="eyebrow">PERSONALIZACIÓN Y UTILIDADES</div><h2>Configuración</h2><p class="muted">Ajusta el aspecto, el idioma y tus copias de seguridad.</p></div></div>
  <div class="settings-grid">
   <section class="card settings-card"><div class="eyebrow">PERSONALIZACIÓN</div><h2>Aspecto de MATCHDAY</h2><p class="muted">Elige cómo quieres ver la aplicación. El cambio se guarda en este dispositivo.</p>
    <label for="matchdayTheme">Estilo visual</label><select id="matchdayTheme" onchange="updateMatchdayPreference('theme',this.value)"><option value="dark">Oscuro clásico</option><option value="matte">Oscuro mate</option><option value="light">Claro</option><option value="pitch">Verde estadio</option><option value="electric">Azul eléctrico</option><option value="burgundy">Borgoña</option><option value="graphite">Grafito</option><option value="sunset">Atardecer</option><optgroup label="Temas disponibles"><option value="champions">Noche de Champions ✦</option><option value="retro">Fútbol clásico ✦</option><option value="neon">Neón de estadio ✦</option></optgroup></select><p class="settings-hint">Todos los estilos están disponibles gratuitamente.</p>
@@ -3813,10 +3826,15 @@ function continuePremiumPlan(){if(!selectedPremiumPlan)return;const label=select
 
 const PREMIUM_MENU_FEATURES={stats:{title:'Estadísticas avanzadas',description:'Desbloquea récords personales, comparativas y análisis detallados de tus partidos.',page:'premiumStatsPage'},seasons:{title:'Álbumes por temporada',description:'Organiza tus partidos, fotografías y recuerdos en álbumes futboleros por temporada.',page:'premiumSeasonsPage'},reports:{title:'Informes de temporada',description:'Consulta resúmenes detallados de tus partidos, goles, estadios y actividad.',page:'premiumReportsPage'},stadiums:{title:'Mapa avanzado de estadios',description:'Descubre en un mapa interactivo los estadios que has visitado y tus recorridos.',page:'premiumStadiumPage'},themes:{title:'Temas disponibles',description:'Personaliza MATCHDAY con los estilos Noche de Champions, Fútbol clásico y Neón de estadio.',page:'premiumThemesPage'}};
 function updatePremiumNavActive(pageName){
- const entry=Object.entries(PREMIUM_MENU_FEATURES).find(([,feature])=>feature.page===pageName),selectedKey=entry?entry[0]:'';
- const navPage=['premium','stadiums','passport','teamSearch','favoriteTeam','matches','more','matchDetailsPage'].includes(pageName)?'explore':pageName;
- document.querySelectorAll('#nav button, #bottomNav button').forEach(button=>{
-  const selected=button.closest('#bottomNav')?(button.dataset.page===pageName||(pageName==='matchDetailsPage'&&button.dataset.page==='matches')):(button.dataset.premiumFeature?button.dataset.premiumFeature===selectedKey:button.dataset.page===navPage);
+ const sidebarPage=pageName==='matchDetailsPage'?'matches':pageName;
+ const bottomPage=['home','matches','stadiums'].includes(sidebarPage)?sidebarPage:'more';
+ document.querySelectorAll('#nav button[data-page]').forEach(button=>{
+  const selected=button.dataset.page===sidebarPage;
+  button.classList.toggle('active',selected);
+  if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
+ document.querySelectorAll('#bottomNav button[data-page]').forEach(button=>{
+  const selected=button.dataset.page===bottomPage;
   button.classList.toggle('active',selected);
   if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  });
@@ -4204,7 +4222,7 @@ function showPage(name,premiumFeatureKey=''){
 document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{closeSidebar();showPage(b.dataset.page);});
 /* Navegación por gestos: arrastre visible, umbral adaptable y prioridad al scroll vertical */
 (()=>{
- const menuPages=['home','matches','favoriteTeam','stadiums','passport','calendar','collection','explore'];
+ const menuPages=['home','matches','favoriteTeam','stadiums','passport','calendar','collection','premiumStatsPage','premiumSeasonsPage','premiumReportsPage','premiumStadiumPage','premiumThemesPage','explore','more'];
  const area=document;
  if(!area)return;
  let gesture=null;
@@ -4229,7 +4247,7 @@ document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{cl
   const now=performance.now(),dt=Math.max(1,now-gesture.lastTime);
   gesture.velocity=(e.clientX-gesture.lastX)/dt;
   gesture.lastX=e.clientX;gesture.lastTime=now;
-  const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  const current=activePage()?.id||'home';
   if(!menuPages.includes(current)){reset();return;}
   const index=menuPages.indexOf(current);
   const atEdge=(dx>0&&index===0)||(dx<0&&index===menuPages.length-1);
@@ -4244,7 +4262,7 @@ document.querySelectorAll('#nav button[data-page]').forEach(b=>b.onclick=()=>{cl
   const threshold=Math.max(54,document.documentElement.clientWidth*.14);
   const committed=Math.abs(dx)>=threshold||(Math.abs(dx)>28&&speed>.48);
   const horizontal=Math.abs(dx)>Math.abs(dy)*1.2;
-  const current=document.querySelector('nav button.active')?.dataset.page||'home';
+  const current=activePage()?.id||'home';
   if(!menuPages.includes(current)){reset();return;}
   const index=menuPages.indexOf(current);
   const next=committed&&horizontal?menuPages[index+(dx<0?1:-1)]:null;
