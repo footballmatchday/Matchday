@@ -5013,7 +5013,8 @@ function renderSeasonTabs(years,selectedYear){
 function renderMatches(){
  let q=($('matchSearch')?.value||'').toLowerCase(),season=$('seasonFilter')?.value||'',rf=$('resultFilter')?.value||'';
  let all=data.matches||[];
- let ms=[...all].filter(m=>(!season||(m.date||'').startsWith(season))&&[m.homeTeam,m.awayTeam,m.competition,m.stadium,m.city,m.date,m.memory].join(' ').toLowerCase().includes(q)).filter(m=>{
+ const seasonStart=date=>{const d=String(date||'');if(!/^\d{4}-\d{2}-\d{2}/.test(d))return '';const year=Number(d.slice(0,4)),month=Number(d.slice(5,7));return String(month>=7?year:year-1);};
+ let ms=[...all].filter(m=>(!season||seasonStart(m.date)===season)&&[m.homeTeam,m.awayTeam,m.competition,m.stadium,m.city,m.date,m.memory].join(' ').toLowerCase().includes(q)).filter(m=>{
   if(rf==='fav')return !!m.favorite;
   if(!hasMatchScore(m))return !['win','draw','loss'].includes(rf);
   let a=+m.homeGoals,b=+m.awayGoals;return rf==='win'?a>b:rf==='draw'?a===b:rf==='loss'?a<b:true
@@ -5026,8 +5027,8 @@ function renderMatches(){
  $('matchList').innerHTML=ms.length?Object.entries(competitionGroups).map(([name,items],index)=>'<details class="competition-group" '+(index===0?'open':'')+'><summary><span>'+esc(name)+'</span><small>'+items.length+' '+(items.length===1?'partido':'partidos')+'</small></summary><div class="competition-matches">'+items.map(matchHTML).join('')+'</div></details>').join(''):'<div class="empty">No hay partidos que coincidan con estos filtros.</div>';
  if(!matchCrestHydrationRunning)hydrateMissingMatchCrests();
  renderTeamRanking();
- let years=[...new Set(all.map(m=>(m.date||'').slice(0,4)).filter(Boolean))].sort().reverse(),selectedYear=season;
- $('seasonFilter').innerHTML='<option value="">Todas las temporadas</option>'+years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+ let years=[...new Set(all.map(m=>seasonStart(m.date)).filter(Boolean))].sort().reverse(),selectedYear=season;
+ $('seasonFilter').innerHTML='<option value="">Todas las temporadas</option>'+years.map(y=>'<option value="'+y+'">'+y+'/'+String(Number(y)+1).slice(-2)+'</option>').join('');
  $('seasonFilter').value=years.includes(selectedYear)?selectedYear:'';
  renderSeasonTabs(years,selectedYear);
 }
